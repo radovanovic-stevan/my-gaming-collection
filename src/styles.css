@@ -7817,6 +7817,11 @@ button.tl-chip:hover,
   animation: ss-slide 0.7s ease both;
 }
 
+/* The Game of the Month has the big panel beside the list; phones hide the panel and show it here instead. */
+.ss-marquee-list li.is-gotm {
+  display: none;
+}
+
 @keyframes ss-slide {
   from {
     opacity: 0;
@@ -7895,6 +7900,10 @@ button.tl-chip:hover,
 
   .ss-marquee-star {
     display: none;
+  }
+
+  .ss-marquee-list li.is-gotm {
+    display: flex;
   }
 
   .ss-btn {

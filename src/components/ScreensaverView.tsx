@@ -257,7 +257,7 @@ function SegmentView({ seg }: { seg: Segment }) {
           )}
           <ul className="ss-marquee-list">
             {seg.played.map((p, i) => (
-              <li key={`${p.game.id}-${i}`} style={{ animationDelay: `${0.25 + i * 0.12}s` }}>
+              <li key={`${p.game.id}-${i}`} className={p.isGotm ? 'is-gotm' : undefined} style={{ animationDelay: `${0.25 + i * 0.12}s` }}>
                 <img src={coverUrl(p.game)!} alt="" />
                 <span>
                   <strong>{p.game.title}</strong>

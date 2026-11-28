@@ -1,6 +1,13 @@
 import type { Game, GotmMonth, PlayStatus } from '../types';
 import { acquiredSortKey, coverUrl, formatDate, formatMonthYear, hasPart } from './format';
-import { monthPlayed } from './gotm';
+import { monthPlayed, sameRef } from './gotm';
+
+export interface MarqueeGame {
+  game: Game;
+  status: PlayStatus | null;
+  /** The month's Game of the Month: shown in the big panel, and in the list only where that panel is hidden. */
+  isGotm: boolean;
+}
 
 /**
  * The programme behind the Screensaver: an endless run of short segments built from the collection itself.
@@ -11,7 +18,7 @@ export type Segment =
   | { kind: 'closeup'; seconds: number; game: Game; lines: string[] }
   | { kind: 'drift'; seconds: number; columns: Game[][] }
   | { kind: 'mosaic'; seconds: number; games: Game[]; value: string; caption: string }
-  | { kind: 'marquee'; seconds: number; eyebrow: string; month: string; headline: Game | null; played: { game: Game; status: PlayStatus | null }[] };
+  | { kind: 'marquee'; seconds: number; eyebrow: string; month: string; headline: Game | null; played: MarqueeGame[] };
 
 /** The caption under the channel mark, so the corner always says what's on. */
 export function segmentCaption(seg: Segment): string {
@@ -195,10 +202,12 @@ export function createProgramme(games: Game[], months: GotmMonth[], link: (ref: 
       case 'marquee': {
         if (!marqueeMonths.length) return build('closeup');
         const month = pick(marqueeMonths);
-        const played = monthPlayed(month.gameOfTheMonth, month.played)
-          .map((p) => ({ game: link(p), status: p.status }))
-          .filter((p): p is { game: Game; status: PlayStatus | null } => !!p.game)
-          .slice(0, 5);
+        // The Game of the Month stays in the list, marked, so the list can hide it where the big panel already shows it.
+        const all = monthPlayed(month.gameOfTheMonth, month.played)
+          .map((p) => ({ game: link(p), status: p.status, isGotm: sameRef(p, month.gameOfTheMonth) }))
+          .filter((p): p is MarqueeGame => !!p.game);
+        const others = all.filter((p) => !p.isGotm).slice(0, 5);
+        const played = all.filter((p) => p.isGotm || others.includes(p));
         const headline = link(month.gameOfTheMonth);
         if (!headline && !played.length) return build('closeup');
         remember([headline, ...played.map((p) => p.game)].filter((g): g is Game => !!g));
