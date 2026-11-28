@@ -7602,7 +7602,7 @@ button.tl-chip:hover,
 
 .ss-closeup-text {
   position: relative;
-  max-width: 22ch;
+  min-width: 0;
 }
 
 .ss-closeup-text h2 {
@@ -7611,6 +7611,9 @@ button.tl-chip:hover,
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.02em;
+  /* Measured in the title's own size: about two lines for a long name, balanced. */
+  max-width: 18ch;
+  text-wrap: balance;
 }
 
 .ss-closeup-text p {
@@ -7618,6 +7621,7 @@ button.tl-chip:hover,
   font-size: clamp(12px, 1.4vw, 19px);
   line-height: 1.5;
   opacity: 0.72;
+  max-width: 44ch;
 }
 
 .ss-score {
@@ -7870,8 +7874,9 @@ button.tl-chip:hover,
     justify-self: center;
   }
 
-  .ss-closeup-text {
-    max-width: 30ch;
+  .ss-closeup-text h2,
+  .ss-closeup-text p {
+    margin-inline: auto;
   }
 
   .ss-score {
