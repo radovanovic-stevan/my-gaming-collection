@@ -129,7 +129,7 @@
     },
     {
       "lastPlayed" : "2026-11-29",
-      "minutes" : 116,
+      "minutes" : 250,
       "platform" : "PS2",
       "search" : "Harry Potter and the Order of Phoenix",
       "title" : "Harry Potter and the Order of the Phoenix",
@@ -141,11 +141,13 @@
         },
         {
           "detail" : "Collect 590 Discovery Points.",
-          "title" : "Discovery Level 4"
+          "title" : "Discovery Level 4",
+          "unlocked" : "2026-11-29"
         },
         {
           "detail" : "Collect 1,320 Discovery Points.",
-          "title" : "Discovery Level 7"
+          "title" : "Discovery Level 7",
+          "unlocked" : "2026-11-29"
         },
         {
           "detail" : "Collect 2,420 Discovery Points.",
@@ -173,7 +175,8 @@
         },
         {
           "detail" : "Find all the house ghosts of Hogwarts.",
-          "title" : "Ghost Hunter"
+          "title" : "Ghost Hunter",
+          "unlocked" : "2026-11-29"
         },
         {
           "detail" : "Find all the flying creatures of Hogwarts.",
