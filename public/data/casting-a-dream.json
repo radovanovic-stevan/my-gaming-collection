@@ -128,11 +128,109 @@
       "title" : "Gran Turismo"
     },
     {
-      "lastPlayed" : "2026-11-22",
-      "minutes" : 4,
+      "lastPlayed" : "2026-11-29",
+      "minutes" : 116,
       "platform" : "PS2",
       "search" : "Harry Potter and the Order of the Phoenix",
-      "title" : "Harry Potter and the Order of the Phoenix"
+      "title" : "Harry Potter and the Order of the Phoenix",
+      "trophies" : [
+        {
+          "detail" : "Collect 70 Discovery Points.",
+          "title" : "Discovery Level 1",
+          "unlocked" : "2026-11-29"
+        },
+        {
+          "detail" : "Collect 590 Discovery Points.",
+          "title" : "Discovery Level 4"
+        },
+        {
+          "detail" : "Collect 1.320 Discovery Points.",
+          "title" : "Discovery Level 7"
+        },
+        {
+          "detail" : "Collect 2.420 Discovery Points.",
+          "title" : "Discovery Level 10"
+        },
+        {
+          "detail" : "Discover all known areas of Hogwarts (4.360 Discovery Points).",
+          "title" : "Discovery Level 13"
+        },
+        {
+          "detail" : "Meet all 58 characters in the game.",
+          "title" : "Who's Who"
+        },
+        {
+          "detail" : "Visit all 20 known locations in Hogwarts.",
+          "title" : "Explorer"
+        },
+        {
+          "detail" : "Win every fight in the story.",
+          "title" : "Duellist"
+        },
+        {
+          "detail" : "Discover the password for every shortcut portrait in Hogwarts.",
+          "title" : "Password Keeper"
+        },
+        {
+          "detail" : "Find all the house ghosts of Hogwarts.",
+          "title" : "Ghost Hunter"
+        },
+        {
+          "detail" : "Find all the flying creatures of Hogwarts.",
+          "title" : "Ornithologist"
+        },
+        {
+          "detail" : "Complete all the teacher mini-quests.",
+          "title" : "Teacher's Pet"
+        },
+        {
+          "detail" : "Get an 'O' in Charms, Herbology and Potions.",
+          "title" : "Outstanding"
+        },
+        {
+          "detail" : "Beat all the wizard chess champions.",
+          "title" : "Grand Master"
+        },
+        {
+          "detail" : "Beat all the Exploding Snap champions.",
+          "title" : "Snap!"
+        },
+        {
+          "detail" : "Beat all the Gobstones champions.",
+          "title" : "Golden Gobstone"
+        },
+        {
+          "detail" : "Find all of Luna's lost belongings.",
+          "title" : "Friend of Luna"
+        },
+        {
+          "detail" : "Uncover all the hidden Hogwarts symbols.",
+          "title" : "School Pride"
+        },
+        {
+          "detail" : "Find all of Fred and George's hidden parcels.",
+          "title" : "Smuggler"
+        },
+        {
+          "detail" : "Find all the secret wizard chess statues of Hogwarts.",
+          "title" : "Secret Statues"
+        },
+        {
+          "detail" : "Find all the hidden wizard plaques around Hogwarts.",
+          "title" : "Plaque Hunter"
+        },
+        {
+          "detail" : "Find all the rare creature tracks hidden in Hogwarts.",
+          "title" : "Nature Trail"
+        },
+        {
+          "detail" : "Tidy up Hogwarts.",
+          "title" : "Tidy Up"
+        },
+        {
+          "secret" : true
+        }
+      ]
     },
     {
       "platform" : "Wii",

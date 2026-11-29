@@ -17674,12 +17674,12 @@
   "title": "Resident Evil Director’s Cut",
   "platform": "PS Classic",
   "acquired": "2023-11-07",
-  "completed": null,
-  "status": "Not Completed",
-  "rating": null,
-  "timesCompleted": 0,
+  "completed": "2026-11-28",
+  "status": "Completed",
+  "rating": 73,
+  "timesCompleted": 1,
   "percent": null,
-  "playtime": null,
+  "playtime": 336,
   "genres": [
    "Horror",
    "Adventure"
@@ -17688,7 +17688,9 @@
    "Built-in Console"
   ],
   "edition": "",
+  "trophies": null,
   "boughtIn": "Serbia",
+  "playsVia": null,
   "images": [
    "ps-classic-angle-9e1097f5.jpg",
    "ps-classic-front-ec851835.jpg"

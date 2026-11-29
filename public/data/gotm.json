@@ -2,7 +2,7 @@
  {
   "month": "2026-11",
   "gameOfTheMonth": null,
-  "completed": 8,
+  "completed": 9,
   "bought": null,
   "played": [
    {
@@ -78,6 +78,11 @@
    {
     "title": "Resident Evil Director’s Cut",
     "platform": "PS Classic",
+    "status": "completed"
+   },
+   {
+    "title": "Harry Potter and the Order of Phoenix",
+    "platform": "PS2",
     "status": "in-progress"
    }
   ]
