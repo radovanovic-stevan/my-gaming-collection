@@ -2,7 +2,8 @@ import type { BlogPost, ChecklistSeries, Game, GalleryEntry, GotcYear, GameConso
 
 export type GameInput = Omit<Game, 'id' | 'images' | 'cover'>;
 /** A new picture needs a dataUrl; when editing, one replaces the picture. */
-export type VinylInput = Pick<Vinyl, 'artist' | 'title' | 'acquired' | 'listens'>;
+/** discogsId takes an id or a pasted release link; leaving it out keeps the saved one. */
+export type VinylInput = Pick<Vinyl, 'artist' | 'title' | 'acquired' | 'listens'> & { discogsId?: number | string | null };
 export type SeriesInput = Omit<ChecklistSeries, 'id'> & { position?: number };
 export type GalleryInput = Omit<GalleryEntry, 'id' | 'image'> & { dataUrl?: string };
 export type ConsoleInput = Omit<GameConsole, 'id' | 'images' | 'cover'>;

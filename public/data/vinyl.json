@@ -50,7 +50,16 @@
    "vinyl-3-69e7f244.jpg"
   ],
   "cover": "vinyl-3-69e7f244.jpg",
-  "listens": [],
+  "listens": [
+   {
+    "side": "1",
+    "date": "2026-11-29"
+   },
+   {
+    "side": "2",
+    "date": "2026-11-30"
+   }
+  ],
   "discogsId": 33764952
  },
  {
@@ -76,7 +85,7 @@
     "date": "2026-11-02"
    }
   ],
-  "discogsId": null
+  "discogsId": 2114017
  },
  {
   "id": 5,
@@ -121,7 +130,7 @@
     "date": "2026-11-24"
    }
   ],
-  "discogsId": null
+  "discogsId": 26870150
  },
  {
   "id": 6,
@@ -170,7 +179,7 @@
     "date": "2026-11-29"
    }
   ],
-  "discogsId": null
+  "discogsId": 31699214
  },
  {
   "id": 7,
@@ -432,7 +441,7 @@
     "date": "2026-11-12"
    }
   ],
-  "discogsId": null
+  "discogsId": 3442602
  },
  {
   "id": 15,
@@ -481,7 +490,7 @@
     "date": "2026-11-02"
    }
   ],
-  "discogsId": null
+  "discogsId": 783395
  },
  {
   "id": 16,
@@ -562,7 +571,7 @@
     "date": "2026-11-24"
    }
   ],
-  "discogsId": null
+  "discogsId": 14210644
  },
  {
   "id": 17,
@@ -616,7 +625,7 @@
     "date": "2026-11-15"
    }
   ],
-  "discogsId": null
+  "discogsId": 376152
  },
  {
   "id": 19,
@@ -698,7 +707,7 @@
     "date": "2026-11-02"
    }
   ],
-  "discogsId": null
+  "discogsId": 4883505
  },
  {
   "id": 21,
@@ -787,7 +796,7 @@
     "date": "2026-11-25"
    }
   ],
-  "discogsId": null
+  "discogsId": 3354383
  },
  {
   "id": 22,
@@ -927,7 +936,7 @@
     "date": "2026-11-04"
    }
   ],
-  "discogsId": null
+  "discogsId": 2721434
  },
  {
   "id": 26,
@@ -944,7 +953,7 @@
     "date": "2026-11-05"
    }
   ],
-  "discogsId": null
+  "discogsId": 4503102
  },
  {
   "id": 27,
@@ -969,7 +978,7 @@
     "date": "2026-11-20"
    }
   ],
-  "discogsId": null
+  "discogsId": 2672585
  },
  {
   "id": 28,
@@ -1002,7 +1011,7 @@
     "date": "2026-11-03"
    }
   ],
-  "discogsId": null
+  "discogsId": 10400186
  },
  {
   "id": 30,
@@ -1039,6 +1048,6 @@
     "date": "2026-11-28"
    }
   ],
-  "discogsId": null
+  "discogsId": 5170805
  }
 ]

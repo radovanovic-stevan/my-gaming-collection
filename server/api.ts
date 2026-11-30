@@ -510,7 +510,7 @@ async function handleCollections(parts: string[], method: string, req: IncomingM
 
 type Vinyl = { id: number; artist: string; title: string; acquired: string | null; discogsId: number | null; images: string[]; cover: string | null; listens: { side: string; date: string | null }[] };
 
-function sanitizeVinyl(input: Record<string, unknown>): Pick<Vinyl, 'artist' | 'title' | 'acquired' | 'discogsId' | 'listens'> {
+function sanitizeVinyl(input: Record<string, unknown>): Pick<Vinyl, 'artist' | 'title' | 'acquired' | 'listens'> & { discogsId?: number | null } {
   const artist = str(input.artist);
   const title = str(input.title);
   if (!artist) throw new HttpError(400, 'Artist is required');
@@ -525,8 +525,10 @@ function sanitizeVinyl(input: Record<string, unknown>): Pick<Vinyl, 'artist' | '
   const acquired = nullableStr(input.acquired);
   if (acquired !== null && !/^\d{4}-\d{2}-\d{2}$/.test(acquired)) throw new HttpError(400, 'Acquired must look like 2026-09-28');
   // A pasted discogs.com/release/12345 link counts: the id is the part that matters.
+  // Left out entirely means "unchanged", so a save that doesn't know about the pin can't wipe it.
   const raw = input.discogsId;
-  const discogsId = raw === null || raw === undefined || raw === '' ? null : Number(String(raw).match(/\d+/)?.[0]);
+  if (raw === undefined) return { artist, title, acquired, listens };
+  const discogsId = raw === null || raw === '' ? null : Number(String(raw).match(/\d+/)?.[0]);
   if (discogsId !== null && !Number.isInteger(discogsId)) throw new HttpError(400, 'Discogs release must be an id or a release link');
   return { artist, title, acquired, discogsId, listens };
 }
@@ -554,7 +556,7 @@ async function handleVinyl(parts: string[], method: string, req: IncomingMessage
     const fields = sanitizeVinyl(await readBody(req));
     const created = await exclusive(async () => {
       const records = await loadJson<Vinyl[]>(VINYL_FILE);
-      const record: Vinyl = { id: Math.max(0, ...records.map((r) => r.id)) + 1, ...fields, images: [], cover: null };
+      const record: Vinyl = { id: Math.max(0, ...records.map((r) => r.id)) + 1, discogsId: null, ...fields, images: [], cover: null };
       await saveJson(VINYL_FILE, sortVinyl([...records, record]));
       return record;
     });
