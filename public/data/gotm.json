@@ -1,9 +1,26 @@
 [
  {
-  "month": "2026-11",
+  "month": "2026-12",
   "gameOfTheMonth": null,
-  "completed": 9,
+  "completed": 1,
   "bought": null,
+  "played": [
+   {
+    "title": "Harry Potter and the Order of Phoenix",
+    "platform": "PS2",
+    "status": "completed"
+   }
+  ]
+ },
+ {
+  "month": "2026-11",
+  "gameOfTheMonth": {
+   "title": "WarioWare: Smooth Moves",
+   "platform": "Wii",
+   "status": "completed"
+  },
+  "completed": 9,
+  "bought": 16,
   "played": [
    {
     "title": "Grand Theft Auto V",
