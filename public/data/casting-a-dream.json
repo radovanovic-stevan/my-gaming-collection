@@ -129,7 +129,7 @@
     },
     {
       "lastPlayed" : "2026-12-02",
-      "minutes" : 543,
+      "minutes" : 574,
       "platform" : "PS2",
       "search" : "Harry Potter and the Order of Phoenix",
       "title" : "Harry Potter and the Order of the Phoenix",
@@ -184,7 +184,8 @@
         },
         {
           "detail" : "Find all the flying creatures of Hogwarts.",
-          "title" : "Ornithologist"
+          "title" : "Ornithologist",
+          "unlocked" : "2026-12-02"
         },
         {
           "detail" : "Complete all the teacher mini-quests.",
@@ -215,7 +216,8 @@
         },
         {
           "detail" : "Uncover all the hidden Hogwarts symbols.",
-          "title" : "School Pride"
+          "title" : "School Pride",
+          "unlocked" : "2026-12-02"
         },
         {
           "detail" : "Find all of Fred and George's hidden parcels.",
