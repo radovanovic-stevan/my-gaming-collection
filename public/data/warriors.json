@@ -3,7 +3,7 @@
  "kanji": "無双",
  "mark": "無",
  "eyebrow": "Omega Force · Koei Tecmo",
- "note": "Every Musou game Omega Force has made: the Warriors line and the crossovers built on it. Digital-only releases are left out — there's nothing to put on a shelf.",
+ "note": "Every Musou game Omega Force has made: the Warriors line, the crossovers built on it, and Kessen and Dynasty Tactics. Digital-only releases are left out — there's nothing to put on a shelf.",
  "series": [
   {
    "id": "dynasty",
@@ -724,6 +724,59 @@
      "year": 2022,
      "platforms": [
       "Switch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kessen",
+   "kanji": "決戦",
+   "name": "Kessen",
+   "note": "Sekigahara, the Three Kingdoms, Nobunaga",
+   "games": [
+    {
+     "title": "Kessen",
+     "year": 2000,
+     "platforms": [
+      "PS2"
+     ],
+     "note": "Sekigahara, the battle Samurai Warriors keeps returning to"
+    },
+    {
+     "title": "Kessen II",
+     "year": 2001,
+     "platforms": [
+      "PS2"
+     ],
+     "note": "The Three Kingdoms, with musou-style charges"
+    },
+    {
+     "title": "Kessen III",
+     "year": 2004,
+     "platforms": [
+      "PS2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tactics",
+   "kanji": "三國志戦記",
+   "name": "Dynasty Tactics",
+   "note": "Sangokushi Senki",
+   "games": [
+    {
+     "title": "Dynasty Tactics",
+     "year": 2002,
+     "platforms": [
+      "PS2"
+     ]
+    },
+    {
+     "title": "Dynasty Tactics 2",
+     "year": 2003,
+     "platforms": [
+      "PS2"
      ]
     }
    ]
