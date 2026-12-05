@@ -20,6 +20,7 @@ import { BlogView } from './components/BlogView';
 import { CastingADreamView } from './components/CastingADreamView';
 import { Rules } from './components/Rules';
 import { WhatsNew } from './components/WhatsNew';
+import { Snow } from './components/Snow';
 // The map carries the world's country shapes, so it's only loaded when opened.
 const MapView = lazy(() => import('./components/MapView'));
 const StatsView = lazy(() => import('./components/StatsView'));
@@ -107,6 +108,12 @@ export default function App() {
   const [storedGames, setGames] = useState<Game[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState<Query>(() => paramsToQuery(location.search));
+  // Snow is a choice the visitor makes once; it's remembered on this browser.
+  const [snow, setSnowState] = useState(() => localStorage.getItem('snow') === 'on');
+  const setSnow = (on: boolean) => {
+    setSnowState(on);
+    localStorage.setItem('snow', on ? 'on' : 'off');
+  };
   const [modal, setModal] = useState<Modal>(null);
   const [editable, setEditable] = useState(false);
   const [editingChecked, setEditingChecked] = useState(false);
@@ -419,20 +426,26 @@ export default function App() {
             </p>
           </div>
         )}
-        {editable && (
-          <div className="header-actions">
+        <div className="header-actions">
+          {editable && (
             <span className="edit-pill" title="Changes are written to public/data and public/images">Local editing on</span>
+          )}
+          <button className={`btn snow-toggle ${snow ? 'snow-on' : ''}`} aria-pressed={snow} onClick={() => setSnow(!snow)} title={snow ? 'Stop the snow' : 'Let it snow'}>
+            ❄ Snow {snow ? 'on' : 'off'}
+          </button>
+          {editable && (
             <button className="btn" onClick={publish} disabled={publishing} title='Commit public/data and public/images as "Regular Updates" and push to GitHub'>
               {publishing ? 'Publishing…' : 'Publish'}
             </button>
-            {tab === 'collection' && (
-              <button className="btn primary" onClick={() => setModal({ kind: 'new' })}>
-                + Add game
-              </button>
-            )}
-          </div>
-        )}
+          )}
+          {editable && tab === 'collection' && (
+            <button className="btn primary" onClick={() => setModal({ kind: 'new' })}>
+              + Add game
+            </button>
+          )}
+        </div>
       </header>
+      {snow && <Snow />}
 
       {/* Desktop: the game sections that fit, then More for the rest of them. The other collections stay pinned. */}
       <nav className="tabs-bar" aria-label="Sections">

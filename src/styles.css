@@ -1405,8 +1405,9 @@ div.gallery-main {
   position: relative;
 }
 
+/* Fixed, not absolute: a hidden row wider than the window must not give the page a horizontal scroll. */
 .tabs.tabs-measure {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: max-content;
@@ -7923,4 +7924,26 @@ button.tl-chip:hover,
   .ss-closeup-art img {
     animation: none;
   }
+}
+
+/* Snow: a canvas over the whole site that the pointer passes through */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.snow-toggle {
+  /* The label changes between on and off; the button shouldn't change width with it. */
+  min-width: 108px;
+  justify-content: center;
+}
+
+.snow-toggle.snow-on {
+  border-color: #8fb4dc;
+  background: color-mix(in srgb, #8fb4dc 18%, var(--bg-elev));
 }
