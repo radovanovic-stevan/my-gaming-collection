@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 /** Width of one column of the pile, in CSS pixels. */
 const COL = 3;
 /** The pile never grows past this share of the window. */
-const MAX_PILE = 0.16;
+const MAX_PILE = 0.95;
 
 interface Flake {
   x: number;
