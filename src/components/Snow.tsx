@@ -21,6 +21,9 @@ interface Puff {
   vy: number;
   r: number;
   life: number;
+  /** Clumps are drawn as a few lumps together; dust is a single dot. */
+  clump: boolean;
+  spin: number;
 }
 
 /**
@@ -92,14 +95,42 @@ export function Snow() {
       const down = y - lastY;
       lastY = y;
       if (down <= 0) return;
-      // Scrolling down knocks snow off the pile, a little of it puffing back up.
-      const loss = Math.min(40, down * 0.35);
+      // Scrolling down doesn't wipe the pile at once: it's knocked loose, and crumbles away over the next frames.
+      knock = Math.min(h * MAX_PILE, knock + down * 0.35);
+      jolt = Math.min(1, jolt + down / 120);
+    };
+
+    /** How much more of the pile is still to crumble, and how hard the last scroll was (0–1). */
+    let knock = 0;
+    let jolt = 0;
+
+    /** Take a slice off the top of the pile and throw it up as clumps and powder. */
+    const crumble = (dt: number) => {
+      if (knock <= 0) return;
+      const step = Math.min(knock, Math.max(0.6, knock * 9 * dt));
+      knock -= step;
       for (let j = 0; j < pile.length; j++) {
-        if (pile[j] <= 0) continue;
-        if (Math.random() < 0.04 && puffs.length < 120) {
-          puffs.push({ x: j * COL, y: h - pile[j], vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 80, r: 1 + Math.random() * 1.6, life: 1 });
+        const took = Math.min(pile[j], step);
+        if (took <= 0) continue;
+        const top = h - pile[j];
+        pile[j] -= took;
+        // About one bit of snow for every 26px² knocked off, so a bigger pile makes a bigger burst.
+        let n = (took * COL) / 26;
+        while (n > 0 && puffs.length < 600) {
+          if (n < 1 && Math.random() > n) break;
+          n -= 1;
+          const clump = Math.random() < 0.3;
+          puffs.push({
+            x: j * COL + Math.random() * COL,
+            y: top + Math.random() * took,
+            vx: (Math.random() - 0.5) * (clump ? 70 : 120),
+            vy: -(50 + Math.random() * 110) * (0.5 + jolt),
+            r: clump ? 2 + Math.random() * 2.2 : 0.7 + Math.random() * 1.2,
+            life: 0.8 + Math.random() * 0.5,
+            clump,
+            spin: Math.random() * Math.PI * 2,
+          });
         }
-        pile[j] = Math.max(0, pile[j] - loss);
       }
     };
 
@@ -135,19 +166,45 @@ export function Snow() {
         ctx.fill();
       }
 
+      crumble(dt);
+      jolt = Math.max(0, jolt - dt * 2);
       for (let i = puffs.length - 1; i >= 0; i--) {
         const p = puffs[i];
-        p.vy += 220 * dt;
+        // Clumps are heavy and drop fast; powder hangs in the air and drifts.
+        p.vy += (p.clump ? 520 : 260) * dt;
+        p.vx *= 1 - (p.clump ? 0.4 : 1.6) * dt;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.life -= dt * 1.2;
-        if (p.life <= 0 || p.y > h) {
+        p.spin += p.vx * 0.02 * dt;
+        p.life -= dt * (p.clump ? 0.9 : 1.3);
+        // A clump that falls back to the ground breaks into powder.
+        if (p.clump && p.vy > 0 && p.y >= h - 2) {
+          for (let k = 0; k < 3 && puffs.length < 650; k++) {
+            puffs.push({ x: p.x, y: h - 2, vx: (Math.random() - 0.5) * 90, vy: -30 - Math.random() * 60, r: 0.6 + Math.random() * 0.9, life: 0.5, clump: false, spin: 0 });
+          }
+          p.life = 0;
+        }
+        if (p.life <= 0 || p.y > h + 6) {
           puffs.splice(i, 1);
           continue;
         }
-        ctx.globalAlpha = p.life;
+        // Melting: shrinks and fades in its last moments.
+        const fade = Math.min(1, p.life * 2);
+        ctx.globalAlpha = fade;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        if (p.clump) {
+          const r = p.r * (0.6 + 0.4 * fade);
+          for (let k = 0; k < 3; k++) {
+            const a = p.spin + (k * Math.PI * 2) / 3;
+            // Lobes that overlap most of the way read as one lumpy clod, not a clover.
+            const cx = p.x + Math.cos(a) * r * 0.3;
+            const cy = p.y + Math.sin(a) * r * 0.3;
+            ctx.moveTo(cx + r * (0.75 + k * 0.08), cy);
+            ctx.arc(cx, cy, r * (0.75 + k * 0.08), 0, Math.PI * 2);
+          }
+        } else {
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
       ctx.globalAlpha = 1;
