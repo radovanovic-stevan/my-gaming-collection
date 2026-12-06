@@ -28274,10 +28274,10 @@
   "title": "Little Deviants",
   "platform": "VITA",
   "acquired": "2026-10-17",
-  "completed": null,
-  "status": "Not Completed",
-  "rating": null,
-  "timesCompleted": 0,
+  "completed": "2026-12-04",
+  "status": "Completed",
+  "rating": 56,
+  "timesCompleted": 1,
   "percent": null,
   "playtime": null,
   "genres": [
@@ -28289,7 +28289,7 @@
    "Cover"
   ],
   "edition": "",
-  "trophies": null,
+  "trophies": "https://psnprofiles.com/trophies/1298-little-deviants/StevanMcfc",
   "boughtIn": "Serbia",
   "playsVia": null,
   "images": [
@@ -28836,7 +28836,7 @@
   "acquired": "2026-11-27",
   "completed": null,
   "status": "Not Completed",
-  "rating": null,
+  "rating": 58,
   "timesCompleted": 0,
   "percent": null,
   "playtime": null,
