@@ -42,11 +42,16 @@
   "platform": "PS3",
   "acquired": "April 2019",
   "notes": "",
-  "models": [],
-  "images": [
-   "console-3-ca010f49.jpg"
+  "models": [
+   {
+    "name": "Slim",
+    "image": "console-3-364d1bdd.jpg"
+   }
   ],
-  "cover": "console-3-ca010f49.jpg"
+  "images": [
+   "console-3-364d1bdd.jpg"
+  ],
+  "cover": "console-3-364d1bdd.jpg"
  },
  {
   "id": 4,
@@ -112,11 +117,16 @@
   "platform": "GBA",
   "acquired": "Summer of 2018",
   "notes": "",
-  "models": [],
-  "images": [
-   "console-8-e60eb82e.jpg"
+  "models": [
+   {
+    "name": "White",
+    "image": "console-8-338ef242.jpg"
+   }
   ],
-  "cover": "console-8-e60eb82e.jpg"
+  "images": [
+   "console-8-338ef242.jpg"
+  ],
+  "cover": "console-8-338ef242.jpg"
  },
  {
   "id": 9,
