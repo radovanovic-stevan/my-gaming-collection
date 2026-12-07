@@ -7937,13 +7937,108 @@ button.tl-chip:hover,
   z-index: 9000;
 }
 
-.snow-toggle {
-  /* The label changes between on and off; the button shouldn't change width with it. */
+.effects-menu {
+  position: relative;
+}
+
+.effects-toggle {
+  /* The label grows with the effect's name; a floor keeps it from jumping between short names. */
   min-width: 108px;
   justify-content: center;
 }
 
-.snow-toggle.snow-on {
+.effects-toggle.effects-active {
   border-color: #8fb4dc;
   background: color-mix(in srgb, #8fb4dc 18%, var(--bg-elev));
+}
+
+.popover.effects-list {
+  left: auto;
+  right: 0;
+  display: grid;
+  min-width: 170px;
+  padding: 6px;
+  /* Above the effects themselves, so the menu is never snowed over. */
+  z-index: 9100;
+}
+
+.effects-list button {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: none;
+  text-align: left;
+}
+
+.effects-list button:hover {
+  background: color-mix(in srgb, var(--fg-muted) 12%, transparent);
+}
+
+.effects-list button.picked {
+  font-weight: 600;
+}
+
+.effects-icon {
+  text-align: center;
+}
+
+.effects-check {
+  color: var(--accent);
+}
+
+/* CRT effect */
+
+.fx-crt {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.13) 2px 3px),
+    repeating-linear-gradient(to right, rgb(255 0 0 / 0.035) 0 1px, rgb(0 255 0 / 0.035) 1px 2px, rgb(0 0 255 / 0.035) 2px 3px);
+  animation: fx-crt-flicker 0.12s steps(2) infinite;
+}
+
+/* The curved glass: dark corners and a vignette towards the edges. */
+.fx-crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px / 22px;
+  box-shadow:
+    0 0 0 40px #0b0b0b,
+    inset 0 0 90px rgb(0 0 0 / 0.38);
+  background: radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.22) 100%);
+}
+
+/* A soft band of light that rolls down the screen every few seconds. */
+.fx-crt-roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18vh;
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.05), transparent);
+  animation: fx-crt-roll 7s linear infinite;
+}
+
+@keyframes fx-crt-flicker {
+  0% { opacity: 0.94; }
+  100% { opacity: 1; }
+}
+
+@keyframes fx-crt-roll {
+  from { transform: translateY(-20vh); }
+  to { transform: translateY(110vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-crt,
+  .fx-crt-roll {
+    animation: none;
+  }
 }
