@@ -29026,5 +29026,453 @@
    "1108-2ea36ee0.jpg"
   ],
   "cover": "1108-2ea36ee0.jpg"
+ },
+ {
+  "id": 1109,
+  "title": "Banjo-Kazooie",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Platformer",
+   "Adventure"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1110,
+  "title": "Conker's Pocket Tales",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1111,
+  "title": "Battletoads in Battlemaniacs",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1112,
+  "title": "Battletoads",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "Platformer"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1113,
+  "title": "Cobra Triangle",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Racing",
+   "Action"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1114,
+  "title": "R.C. Pro-Am II",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Racing"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1115,
+  "title": "Slalom",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Sports"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1116,
+  "title": "Snake Rattle 'n' Roll",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Platformer"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1117,
+  "title": "Solar Jetman: Hunt for the Golden Warpship",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1118,
+  "title": "Atic Atac",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1119,
+  "title": "Jetpac",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Null",
+  "rating": null,
+  "timesCompleted": null,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1120,
+  "title": "Lunar Jetman",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1121,
+  "title": "Knight Lore",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Adventure",
+   "Puzzle"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1122,
+  "title": "Gunfright",
+  "platform": "Evercade",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action"
+  ],
+  "condition": [
+   "Built-in Console"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1123,
+  "title": "White Knight Chronicles: Origins",
+  "platform": "PSP",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "RPG"
+  ],
+  "condition": [
+   "Box",
+   "Cover",
+   "Manual"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1124,
+  "title": "Headhunter",
+  "platform": "PS2",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "Adventure"
+  ],
+  "condition": [
+   "Box",
+   "Cover",
+   "Manual"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1125,
+  "title": "Samurai Warriors 3",
+  "platform": "Wii",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "H&S"
+  ],
+  "condition": [
+   "Box",
+   "Cover",
+   "Manual"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1126,
+  "title": "Namco Museum Battle Collection",
+  "platform": "PSP",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Null",
+  "rating": null,
+  "timesCompleted": null,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Party"
+  ],
+  "condition": [
+   "Box",
+   "Cover",
+   "Manual"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
  }
 ]

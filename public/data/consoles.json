@@ -215,5 +215,23 @@
    "console-14-87a39573.jpg"
   ],
   "cover": "console-14-87a39573.jpg"
+ },
+ {
+  "id": 15,
+  "name": "Evercade Super Pocket",
+  "maker": "HyperMegaTech",
+  "platform": "Evercade",
+  "acquired": "December 2026",
+  "notes": "Rare Edition: red with yellow buttons, 14 Rare games built in. Plays Evercade cartridges.",
+  "models": [
+   {
+    "name": "Rare Edition",
+    "image": "console-15-c0797cd1.jpg"
+   }
+  ],
+  "images": [
+   "console-15-c0797cd1.jpg"
+  ],
+  "cover": "console-15-c0797cd1.jpg"
  }
 ]

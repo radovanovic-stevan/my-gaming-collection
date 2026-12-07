@@ -24,6 +24,7 @@ const PLATFORM_NAMES: [string, string][] = [
   ['PSP', 'PSP Games'],
   ['VITA', 'VITA Games'],
   ['Atari FB3', 'Atari FB Games'],
+  ['Evercade', 'Evercade Games'],
   ['PC', 'PC Games'],
 ];
 const GENRE_NAMES: [string, string][] = [

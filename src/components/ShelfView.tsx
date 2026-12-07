@@ -41,13 +41,14 @@ const SMALL_PLATFORM = 10;
 
 /**
  * Roughly the shape of each console with games built in, as it stands on the shelf (width × height).
- * Game & Watch is a handheld standing upright.
+ * Game & Watch and the Evercade Super Pocket are handhelds standing upright.
  */
 const CONSOLE_SIZE: Record<string, [number, number]> = {
   'Atari FB3': [150, 58],
   'SNES Classic': [118, 46],
   'PS Classic': [108, 40],
   'G&W': [58, 88],
+  Evercade: [56, 100],
 };
 const DEFAULT_CONSOLE: [number, number] = [120, 50];
 
