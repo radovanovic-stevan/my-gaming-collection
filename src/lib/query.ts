@@ -57,8 +57,8 @@ export const DEFAULT_QUERY: Query = {
   asOf: null,
   cover: 'any',
   sort: [
-    { key: 'rating', dir: 'desc' },
-    { key: 'title', dir: 'asc' },
+    { key: 'acquired', dir: 'desc' },
+    { key: 'id', dir: 'desc' },
   ],
   view: 'grid',
 };
