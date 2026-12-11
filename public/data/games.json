@@ -29350,11 +29350,11 @@
   "title": "Gunfright",
   "platform": "Evercade",
   "acquired": "2026-12-07",
-  "completed": null,
-  "status": "Not Completed",
-  "rating": null,
-  "timesCompleted": 0,
-  "percent": null,
+  "completed": "2026-12-09",
+  "status": "Completed",
+  "rating": 62,
+  "timesCompleted": 1,
+  "percent": 100,
   "playtime": null,
   "genres": [
    "Action"
@@ -29471,6 +29471,31 @@
   "edition": "",
   "trophies": null,
   "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1127,
+  "title": "Warriors Orochi 2",
+  "platform": "PS2",
+  "acquired": "2026-12-10",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "H&S",
+   "Action"
+  ],
+  "condition": [
+   "Box"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": null,
   "playsVia": null,
   "images": [],
   "cover": null
