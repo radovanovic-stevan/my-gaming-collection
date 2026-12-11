@@ -29513,6 +29513,34 @@
  },
  {
   "id": 1127,
+  "title": "Worms",
+  "platform": "PS1",
+  "acquired": "2026-12-07",
+  "completed": null,
+  "status": "Null",
+  "rating": null,
+  "timesCompleted": null,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Strategy"
+  ],
+  "condition": [
+   "Box",
+   "Cover",
+   "Manual"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Germany",
+  "playsVia": null,
+  "images": [
+   "1127-807ab9c4.jpg"
+  ],
+  "cover": "1127-807ab9c4.jpg"
+ },
+ {
+  "id": 1128,
   "title": "Warriors Orochi 2",
   "platform": "PS2",
   "acquired": "2026-12-10",
@@ -29533,7 +29561,9 @@
   "trophies": null,
   "boughtIn": null,
   "playsVia": null,
-  "images": [],
-  "cover": null
+  "images": [
+   "1128-85e2405e.jpg"
+  ],
+  "cover": "1128-85e2405e.jpg"
  }
 ]
