@@ -1,5 +1,85 @@
 [
  {
+  "id": 67,
+  "image": "gallery-67-a9fa60b4.jpg",
+  "date": "2026-12-07",
+  "description": "An amazing haul from Germany, thanks to my dear friend Hussy",
+  "games": [
+   {
+    "title": "White Knight Chronicles: Origins",
+    "platform": "PSP"
+   },
+   {
+    "title": "Namco Museum Battle Collection",
+    "platform": "PSP"
+   },
+   {
+    "title": "Samurai Warriors 3",
+    "platform": "Wii"
+   },
+   {
+    "title": "Headhunter",
+    "platform": "PS2"
+   },
+   {
+    "title": "Banjo-Kazooie",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Conker's Pocket Tales",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Battletoads in Battlemaniacs",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Battletoads",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Cobra Triangle",
+    "platform": "Evercade"
+   },
+   {
+    "title": "R.C. Pro-Am II",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Slalom",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Snake Rattle 'n' Roll",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Solar Jetman: Hunt for the Golden Warpship",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Atic Atac",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Jetpac",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Lunar Jetman",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Knight Lore",
+    "platform": "Evercade"
+   },
+   {
+    "title": "Gunfright",
+    "platform": "Evercade"
+   }
+  ]
+ },
+ {
   "id": 66,
   "image": "gallery-66-5fce881a.jpg",
   "date": "2026-11-27",
