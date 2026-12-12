@@ -2,7 +2,7 @@
  {
   "month": "2026-12",
   "gameOfTheMonth": null,
-  "completed": 3,
+  "completed": 4,
   "bought": null,
   "played": [
    {
@@ -33,7 +33,7 @@
    {
     "title": "R.C. Pro-Am II",
     "platform": "Evercade",
-    "status": "in-progress"
+    "status": "completed"
    }
   ]
  },
