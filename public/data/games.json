@@ -28416,8 +28416,8 @@
   "acquired": "2026-10-24",
   "completed": null,
   "status": "Null",
-  "rating": null,
-  "timesCompleted": 0,
+  "rating": 60,
+  "timesCompleted": null,
   "percent": null,
   "playtime": null,
   "genres": [
@@ -28431,6 +28431,7 @@
   "edition": "Platinum",
   "trophies": null,
   "boughtIn": "Serbia",
+  "playsVia": null,
   "images": [
    "1087-8e333f26.jpg"
   ],
@@ -29518,7 +29519,7 @@
   "acquired": "2026-12-07",
   "completed": null,
   "status": "Null",
-  "rating": null,
+  "rating": 66,
   "timesCompleted": null,
   "percent": null,
   "playtime": null,
