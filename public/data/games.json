@@ -20864,7 +20864,7 @@
   "acquired": "2024-12-10",
   "completed": null,
   "status": "Null",
-  "rating": null,
+  "rating": 38,
   "timesCompleted": null,
   "percent": null,
   "playtime": null,
@@ -20877,7 +20877,9 @@
    "Manual"
   ],
   "edition": "",
+  "trophies": null,
   "boughtIn": "Serbia",
+  "playsVia": null,
   "images": [
    "795-b39e4187.jpg"
   ],
@@ -21222,7 +21224,7 @@
  },
  {
   "id": 809,
-  "title": "Ghost Recon: Jungle Storm",
+  "title": "Tom Clancy's Ghost Recon: Jungle Storm",
   "platform": "PS2",
   "acquired": "2024-12-10",
   "completed": null,
@@ -21241,7 +21243,9 @@
    "Manual"
   ],
   "edition": "",
+  "trophies": null,
   "boughtIn": "Serbia",
+  "playsVia": null,
   "images": [
    "809-4aa98147.jpg"
   ],
