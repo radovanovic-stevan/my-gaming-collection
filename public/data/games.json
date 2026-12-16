@@ -24803,7 +24803,7 @@
   "acquired": "2025-10-28",
   "completed": null,
   "status": "Not Completed",
-  "rating": null,
+  "rating": 65.5,
   "timesCompleted": 0,
   "percent": null,
   "playtime": null,
@@ -24816,7 +24816,9 @@
    "Manual"
   ],
   "edition": "",
+  "trophies": null,
   "boughtIn": "Serbia",
+  "playsVia": null,
   "images": [
    "949-530704dd.jpg"
   ],
