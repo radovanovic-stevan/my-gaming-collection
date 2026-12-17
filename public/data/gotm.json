@@ -54,6 +54,11 @@
     "title": "Vegas Casino 2",
     "platform": "PS2",
     "status": "played"
+   },
+   {
+    "title": "Battletoads in Battlemaniacs",
+    "platform": "Evercade",
+    "status": "in-progress"
    }
   ]
  },
