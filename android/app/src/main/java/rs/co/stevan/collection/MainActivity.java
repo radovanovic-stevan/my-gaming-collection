@@ -85,9 +85,8 @@ public class MainActivity extends Activity {
     private static final String OFFLINE_PAGE =
         "<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
         + "<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;"
-        + "justify-content:center;gap:16px;font-family:sans-serif;background:#f4f3f0;color:#333}"
-        + "a{background:#5b4cf0;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none}"
-        + "@media (prefers-color-scheme:dark){body{background:#111114;color:#ecebe8}a{background:#8f84ff;color:#111114}}</style>"
+        + "justify-content:center;gap:16px;font-family:sans-serif;background:#111114;color:#ecebe8}"
+        + "a{background:#8f84ff;color:#111114;padding:12px 24px;border-radius:8px;text-decoration:none}</style>"
         + "</head><body><div style='font-size:48px'>🎮</div><div>Can't reach the collection.</div>"
         + "<a href='" + HOME + "'>Try again</a></body></html>";
 }
