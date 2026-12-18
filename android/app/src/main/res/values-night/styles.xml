@@ -1,0 +1,10 @@
+<resources>
+    <!-- Dark when the phone is dark. WebView passes the theme's lightness to the page
+         as prefers-color-scheme, and the site picks its colours from that. -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
