@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A game controller, centred in the 108dp adaptive-icon canvas (safe zone is the middle 66dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,38 L68,38 C78,38 84,44 86,54 L89,68 C90,74 86,78 81,77 C77,76 75,73 72,68 L69,64 L39,64 L36,68 C33,73 31,76 27,77 C22,78 18,74 19,68 L22,54 C24,44 30,38 40,38 Z" />
+    <!-- d-pad -->
+    <path
+        android:fillColor="#5B4CF0"
+        android:pathData="M36,45 L40,45 L40,49 L44,49 L44,53 L40,53 L40,57 L36,57 L36,53 L32,53 L32,49 L36,49 Z" />
+    <!-- buttons -->
+    <path
+        android:fillColor="#5B4CF0"
+        android:pathData="M71,47 m-3,0 a3,3 0,1 0,6 0 a3,3 0,1 0,-6 0 M77,53 m-3,0 a3,3 0,1 0,6 0 a3,3 0,1 0,-6 0 M65,53 m-3,0 a3,3 0,1 0,6 0 a3,3 0,1 0,-6 0 M71,59 m-3,0 a3,3 0,1 0,6 0 a3,3 0,1 0,-6 0" />
+</vector>

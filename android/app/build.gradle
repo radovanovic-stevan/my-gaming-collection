@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'rs.co.stevan.collection'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'rs.co.stevan.collection'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // One committed key, so every build (here or in CI) installs over the last one.
+    // The app holds no secrets: it only shows the public site.
+    signingConfigs {
+        shared {
+            storeFile file('collection.keystore')
+            storePassword 'android'
+            keyAlias 'collection'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+        debug {
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
