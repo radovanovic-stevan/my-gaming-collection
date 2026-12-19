@@ -2,7 +2,7 @@
  {
   "month": "2026-12",
   "gameOfTheMonth": null,
-  "completed": 4,
+  "completed": 5,
   "bought": null,
   "played": [
    {
@@ -68,7 +68,7 @@
    {
     "title": "Zathura",
     "platform": "PS2",
-    "status": "in-progress"
+    "status": "completed"
    }
   ]
  },

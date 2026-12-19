@@ -19184,10 +19184,10 @@
   "title": "Zathura",
   "platform": "PS2",
   "acquired": "2024-05-30",
-  "completed": null,
-  "status": "Not Completed",
-  "rating": null,
-  "timesCompleted": 0,
+  "completed": "2026-12-19",
+  "status": "Completed",
+  "rating": 67.5,
+  "timesCompleted": 1,
   "percent": null,
   "playtime": null,
   "genres": [
@@ -19200,7 +19200,9 @@
    "Manual"
   ],
   "edition": "",
+  "trophies": null,
   "boughtIn": "Serbia",
+  "playsVia": null,
   "images": [
    "732-fd6aca94.jpg"
   ],
