@@ -1018,6 +1018,12 @@ select {
   gap: 10px;
 }
 
+.btn.contribute {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
 .edit-pill {
   white-space: nowrap;
   font-size: 12px;

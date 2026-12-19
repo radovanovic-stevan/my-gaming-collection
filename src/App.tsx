@@ -51,6 +51,7 @@ import { findChanges, loadSnapshot, saveSnapshot, type ChangeGroup, type ChangeT
 type GameTab = 'collection' | 'backlog' | 'gotm' | 'gotc' | 'stats' | 'timeline' | 'gallery' | 'map' | 'consoles' | 'blog' | 'casting-a-dream' | 'warriors' | 'pantheon' | 'room' | 'screensaver' | 'memory-card' | 'guess';
 /** Collections that aren't games. Each one is public/data/<id>.json. */
 /** The owner's PriceCharting collection, linked from the header. */
+const CONTRIBUTE_URL = 'https://www.paypal.me/StevanRadovanovic';
 const PRICECHARTING_URL = 'https://www.pricecharting.com/offers?seller=dv636ks6lcmgdlb7pcyszkqvi4&status=collection';
 
 const OTHER_COLLECTIONS = [
@@ -433,6 +434,12 @@ export default function App() {
             <span className="edit-pill" title="Changes are written to public/data and public/images">Local editing on</span>
           )}
           <EffectsMenu effect={effect} onChange={setEffect} />
+          {!import.meta.env.DEV && (
+            <a className="btn contribute" href={CONTRIBUTE_URL} target="_blank" rel="noopener noreferrer" title="Contribute to the collection with PayPal (opens in a new tab)">
+              <span aria-hidden="true">♥</span>
+              Contribute
+            </a>
+          )}
           {editable && (
             <button className="btn" onClick={publish} disabled={publishing} title='Commit public/data and public/images as "Regular Updates" and push to GitHub'>
               {publishing ? 'Publishing…' : 'Publish'}
