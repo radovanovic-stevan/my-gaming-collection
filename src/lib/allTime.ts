@@ -81,6 +81,15 @@ export function buildAllTime(games: Game[]): AllTimeRanking[] {
   };
 
   add('Overall', 'All-Time List', () => true);
+  // One game per franchise: the series is the title before any subtitle, without its number or edition.
+  const series = (g: Game) =>
+    g.title
+      .split(':')[0]
+      .replace(/\s+(game of the year edition|hd|remastered)$/i, '')
+      .replace(/\s+(\d+|[ivx]+)$/i, '')
+      .toLowerCase();
+  const seen = new Set<string>();
+  add('Overall', 'All-Time List (1 per Franchise)', (g) => !seen.has(series(g)) && !!seen.add(series(g)));
   add('Overall', 'Games from Slavica', (g) => g.genres.includes('<3'));
 
   const years = new Set(rated.flatMap((g) => [acquiredYear(g), completedYear(g)]).filter((y): y is string => y !== null));

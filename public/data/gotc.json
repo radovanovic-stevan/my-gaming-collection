@@ -2234,6 +2234,672 @@
      }
     ]
    }
+  },
+  {
+   "year": 2018,
+   "awards": [
+    {
+     "category": "Game of the Year Winner",
+     "winner": {
+      "title": "Rune Factory 2",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Game of the Year Runner-Up",
+     "winner": {
+      "title": "Super Metroid",
+      "platform": "SNES Classic"
+     }
+    },
+    {
+     "category": "Game of the Year Third Place",
+     "winner": {
+      "title": "Super Mario RPG: Legend Of The Seven Stars",
+      "platform": "SNES Classic"
+     }
+    },
+    {
+     "category": "Best Game of Q1",
+     "winner": {
+      "title": "Mario Party DS",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Best Game of Q2",
+     "winner": {
+      "title": "Another Code: Two Memories",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Best Game of Q3",
+     "winner": {
+      "title": "Rune Factory 2",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Best Game of Q4",
+     "winner": {
+      "title": "The Sniper 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "PS2 GOTY",
+     "winner": {
+      "title": "The Sniper 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "DS GOTY",
+     "winner": {
+      "title": "Rune Factory 2",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "GBA GOTY",
+     "winner": {
+      "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+      "platform": "GBA"
+     }
+    },
+    {
+     "category": "SNES Classic GOTY",
+     "winner": {
+      "title": "Super Metroid",
+      "platform": "SNES Classic"
+     }
+    },
+    {
+     "category": "PSP GOTY",
+     "winner": {
+      "title": "God of War: Ghost of Sparta",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "FPS GOTY",
+     "winner": {
+      "title": "The Sniper 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Racing Game GOTY",
+     "winner": {
+      "title": "Mario Kart DS",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Fighting Game GOTY",
+     "winner": {
+      "title": "Guilty Gear X2 #Reload",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "RPG GOTY",
+     "winner": {
+      "title": "Rune Factory 2",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Platformer GOTY",
+     "winner": {
+      "title": "Super Metroid",
+      "platform": "SNES Classic"
+     }
+    },
+    {
+     "category": "Action Game GOTY",
+     "winner": {
+      "title": "God of War: Ghost of Sparta",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Adventure Game GOTY",
+     "winner": {
+      "title": "Another Code: Two Memories",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Hack&Slash Game GOTY",
+     "winner": {
+      "title": "God of War: Ghost of Sparta",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Puzzle Game GOTY",
+     "winner": {
+      "title": "Another Code: Two Memories",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Party Game GOTY",
+     "winner": {
+      "title": "Mario Party DS",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Open World GOTY",
+     "winner": {
+      "title": "Rune Factory 2",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Games from Slavica GOTY",
+     "winner": {
+      "title": "The Sniper 2",
+      "platform": "PS2"
+     }
+    }
+   ],
+   "stats": {
+    "gamesCompleted": 23,
+    "gamesBought": 62
+   }
+  },
+  {
+   "year": 2017,
+   "awards": [
+    {
+     "category": "Game of the Year Winner",
+     "winner": {
+      "title": "Half-Life",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Game of the Year Runner-Up",
+     "winner": {
+      "title": "Ratchet & Clank 3",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Game of the Year Third Place",
+     "winner": {
+      "title": "God of War II",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Best Game of Q1",
+     "winner": {
+      "title": "Jade Empire: Special Edition",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Best Game of Q2",
+     "winner": {
+      "title": "Silent Hill: Origins",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Best Game of Q3",
+     "winner": {
+      "title": "Half-Life",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Best Game of Q4",
+     "winner": {
+      "title": "Football Manager 2010 Handheld",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "PS2 GOTY",
+     "winner": {
+      "title": "Ratchet & Clank 3",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "PSP GOTY",
+     "winner": {
+      "title": "Silent Hill: Origins",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "FPS GOTY",
+     "winner": {
+      "title": "Half-Life",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "TPS GOTY",
+     "winner": {
+      "title": "Resistance: Retribution",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Horror GOTY",
+     "winner": {
+      "title": "Silent Hill: Origins",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Fighting Game GOTY",
+     "winner": {
+      "title": "Naruto: Ultimate Ninja",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "RPG GOTY",
+     "winner": {
+      "title": "Jade Empire: Special Edition",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Platformer GOTY",
+     "winner": {
+      "title": "Crash: Mind Over Mutant",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Action Game GOTY",
+     "winner": {
+      "title": "Ratchet & Clank 3",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Adventure Game GOTY",
+     "winner": {
+      "title": "Ratchet & Clank 3",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Hack&Slash Game GOTY",
+     "winner": {
+      "title": "God of War II",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Puzzle Game GOTY",
+     "winner": {
+      "title": "Puzzle Quest: Galactrix",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Strategy Game GOTY",
+     "winner": {
+      "title": "Scarface: Money. Power. Respect.",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Sports Game GOTY",
+     "winner": {
+      "title": "Football Manager 2010 Handheld",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Party Game GOTY",
+     "winner": {
+      "title": "FLOW: Urban Dance Uprising",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Open World GOTY",
+     "winner": {
+      "title": "Jade Empire: Special Edition",
+      "platform": "PC"
+     }
+    }
+   ],
+   "stats": {
+    "gamesCompleted": 27,
+    "gamesBought": 36
+   }
+  },
+  {
+   "year": 2016,
+   "awards": [
+    {
+     "category": "Game of the Year Winner",
+     "winner": {
+      "title": "Neverwinter Nights",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Game of the Year Runner-Up",
+     "winner": {
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Game of the Year Third Place",
+     "winner": {
+      "title": "Resident Evil - Code: Veronica X",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Best Game of Q1",
+     "winner": {
+      "title": "Crash Bandicoot 2: Cortex Strikes Back",
+      "platform": "PS1"
+     }
+    },
+    {
+     "category": "Best Game of Q2",
+     "winner": {
+      "title": "Resident Evil - Code: Veronica X",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Best Game of Q3",
+     "winner": {
+      "title": "Neverwinter Nights",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Best Game of Q4",
+     "winner": {
+      "title": "Midnight Club: L.A. Remix",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "PS1 GOTY",
+     "winner": {
+      "title": "Crash Bandicoot 2: Cortex Strikes Back",
+      "platform": "PS1"
+     }
+    },
+    {
+     "category": "PS2 GOTY",
+     "winner": {
+      "title": "Resident Evil - Code: Veronica X",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Wii GOTY",
+     "winner": {
+      "title": "Skylanders: Giants",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "PSP GOTY",
+     "winner": {
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "FPS GOTY",
+     "winner": {
+      "title": "Painkiller: Black Edition",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "TPS GOTY",
+     "winner": {
+      "title": "Bionicle Heroes",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Horror GOTY",
+     "winner": {
+      "title": "Resident Evil - Code: Veronica X",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Racing Game GOTY",
+     "winner": {
+      "title": "Midnight Club: L.A. Remix",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "RPG GOTY",
+     "winner": {
+      "title": "Neverwinter Nights",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Platformer GOTY",
+     "winner": {
+      "title": "Crash Bandicoot 2: Cortex Strikes Back",
+      "platform": "PS1"
+     }
+    },
+    {
+     "category": "Action Game GOTY",
+     "winner": {
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Adventure Game GOTY",
+     "winner": {
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Stealth Game GOTY",
+     "winner": {
+      "title": "Tom Clancy's Splinter Cell: Chaos Theory",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Strategy Game GOTY",
+     "winner": {
+      "title": "Tom Clancy's Rainbow Six",
+      "platform": "PS1"
+     }
+    },
+    {
+     "category": "Open World GOTY",
+     "winner": {
+      "title": "Neverwinter Nights",
+      "platform": "PC"
+     }
+    }
+   ],
+   "stats": {
+    "gamesCompleted": 21,
+    "gamesBought": 36
+   }
+  },
+  {
+   "year": 2015,
+   "awards": [
+    {
+     "category": "Game of the Year Winner",
+     "winner": {
+      "title": "Professor Layton and the Curious Village",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Game of the Year Runner-Up",
+     "winner": {
+      "title": "Ratchet & Clank 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Game of the Year Third Place",
+     "winner": {
+      "title": "Half-Life 2",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "Best Game of Q1",
+     "winner": {
+      "title": "Syphon Filter: Dark Mirror",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Best Game of Q2",
+     "winner": {
+      "title": "Professor Layton and the Curious Village",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Best Game of Q3",
+     "winner": {
+      "title": "Professor Layton and the Pandora's Box",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Best Game of Q4",
+     "winner": {
+      "title": "Ratchet & Clank 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "PS2 GOTY",
+     "winner": {
+      "title": "Ratchet & Clank 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Wii GOTY",
+     "winner": {
+      "title": "New Super Mario Bros. Wii",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "DS GOTY",
+     "winner": {
+      "title": "Professor Layton and the Curious Village",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "PSP GOTY",
+     "winner": {
+      "title": "Syphon Filter: Dark Mirror",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "FPS GOTY",
+     "winner": {
+      "title": "Half-Life 2",
+      "platform": "PC"
+     }
+    },
+    {
+     "category": "TPS GOTY",
+     "winner": {
+      "title": "Syphon Filter: Dark Mirror",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "Racing Game GOTY",
+     "winner": {
+      "title": "Burnout Revenge",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Platformer GOTY",
+     "winner": {
+      "title": "New Super Mario Bros. Wii",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "Action Game GOTY",
+     "winner": {
+      "title": "Ratchet & Clank 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Adventure Game GOTY",
+     "winner": {
+      "title": "Ratchet & Clank 2",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Puzzle Game GOTY",
+     "winner": {
+      "title": "Professor Layton and the Curious Village",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "Sports Game GOTY",
+     "winner": {
+      "title": "Mario & Sonic at the Olympic Winter Games",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "Party Game GOTY",
+     "winner": {
+      "title": "Mario Party 8",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "Open World GOTY",
+     "winner": {
+      "title": "Driver '76",
+      "platform": "PSP"
+     }
+    }
+   ],
+   "stats": {
+    "gamesCompleted": 30,
+    "gamesBought": 55
+   }
   }
  ],
  "notes": {
