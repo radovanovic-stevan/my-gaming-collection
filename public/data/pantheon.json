@@ -1,6 +1,6 @@
 {
  "title": "The Pantheon",
- "eyebrow": "Ten series, end to end",
+ "eyebrow": "Twelve series, end to end",
  "theme": "marble",
  "note": "The long series, laid out whole: every game in each one, and which of them are here. Digital-only releases and collections are left out — a collection is the games on this wall in one box — and a remaster sits in the same niche as the game it remasters.",
  "series": [
@@ -1525,6 +1525,489 @@
       "XSX"
      ],
      "note": "Due 19 November 2026"
+    }
+   ]
+  },
+  {
+   "id": "call-of-duty",
+   "name": "Call of Duty",
+   "note": "Activision · 2003–",
+   "games": [
+    {
+     "title": "Call of Duty",
+     "year": 2003,
+     "platforms": [
+      "PC"
+     ]
+    },
+    {
+     "title": "Call of Duty: United Offensive",
+     "year": 2004,
+     "platforms": [
+      "PC"
+     ],
+     "note": "An expansion, sold on its own"
+    },
+    {
+     "title": "Call of Duty: Finest Hour",
+     "year": 2004,
+     "platforms": [
+      "PS2",
+      "XBOX",
+      "GCN"
+     ]
+    },
+    {
+     "title": "Call of Duty 2",
+     "year": 2005,
+     "platforms": [
+      "PC",
+      "X360"
+     ]
+    },
+    {
+     "title": "Call of Duty 2: Big Red One",
+     "year": 2005,
+     "platforms": [
+      "PS2",
+      "XBOX",
+      "GCN"
+     ]
+    },
+    {
+     "title": "Call of Duty 3",
+     "year": 2006,
+     "platforms": [
+      "PS2",
+      "PS3",
+      "XBOX",
+      "X360",
+      "Wii"
+     ]
+    },
+    {
+     "title": "Call of Duty 4: Modern Warfare",
+     "year": 2007,
+     "platforms": [
+      "PC",
+      "PS3",
+      "X360",
+      "NDS",
+      "Wii",
+      "PS4",
+      "XB1"
+     ],
+     "aliases": [
+      "Call of Duty: Modern Warfare: Reflex Edition",
+      "Call of Duty: Modern Warfare Remastered"
+     ],
+     "note": "Reflex Edition on Wii, then Remastered in 2016"
+    },
+    {
+     "title": "Call of Duty: Roads to Victory",
+     "year": 2007,
+     "platforms": [
+      "PSP"
+     ]
+    },
+    {
+     "title": "Call of Duty: World at War",
+     "year": 2008,
+     "platforms": [
+      "PC",
+      "PS3",
+      "X360",
+      "Wii",
+      "NDS"
+     ]
+    },
+    {
+     "title": "Call of Duty: World at War - Final Fronts",
+     "year": 2008,
+     "platforms": [
+      "PS2"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare 2",
+     "year": 2009,
+     "platforms": [
+      "PC",
+      "PS3",
+      "X360"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare: Mobilized",
+     "year": 2009,
+     "platforms": [
+      "NDS"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops",
+     "year": 2010,
+     "platforms": [
+      "PC",
+      "PS3",
+      "X360",
+      "Wii",
+      "NDS"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare 3",
+     "year": 2011,
+     "platforms": [
+      "PC",
+      "PS3",
+      "X360",
+      "Wii"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare 3: Defiance",
+     "year": 2011,
+     "platforms": [
+      "NDS"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops: Declassified",
+     "year": 2012,
+     "platforms": [
+      "VITA"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops II",
+     "year": 2012,
+     "platforms": [
+      "PC",
+      "PS3",
+      "X360",
+      "Wii U"
+     ]
+    },
+    {
+     "title": "Call of Duty: Ghosts",
+     "year": 2013,
+     "platforms": [
+      "PC",
+      "PS3",
+      "PS4",
+      "X360",
+      "XB1",
+      "Wii U"
+     ]
+    },
+    {
+     "title": "Call of Duty: Advanced Warfare",
+     "year": 2014,
+     "platforms": [
+      "PC",
+      "PS3",
+      "PS4",
+      "X360",
+      "XB1"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops III",
+     "year": 2015,
+     "platforms": [
+      "PC",
+      "PS3",
+      "PS4",
+      "X360",
+      "XB1"
+     ]
+    },
+    {
+     "title": "Call of Duty: Infinite Warfare",
+     "year": 2016,
+     "platforms": [
+      "PC",
+      "PS4",
+      "XB1"
+     ]
+    },
+    {
+     "title": "Call of Duty: WWII",
+     "year": 2017,
+     "platforms": [
+      "PC",
+      "PS4",
+      "XB1"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops 4",
+     "year": 2018,
+     "platforms": [
+      "PC",
+      "PS4",
+      "XB1"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare",
+     "year": 2019,
+     "platforms": [
+      "PC",
+      "PS4",
+      "XB1"
+     ],
+     "note": "The reboot"
+    },
+    {
+     "title": "Call of Duty: Black Ops Cold War",
+     "year": 2020,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Call of Duty: Vanguard",
+     "year": 2021,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare II",
+     "year": 2022,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Call of Duty: Modern Warfare III",
+     "year": 2023,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops 6",
+     "year": 2024,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Call of Duty: Black Ops 7",
+     "year": 2025,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assassins-creed",
+   "name": "Assassin's Creed",
+   "note": "Ubisoft · 2007–",
+   "games": [
+    {
+     "title": "Assassin's Creed",
+     "year": 2007,
+     "platforms": [
+      "PS3",
+      "X360",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed: Altaïr's Chronicles",
+     "year": 2008,
+     "platforms": [
+      "NDS"
+     ]
+    },
+    {
+     "title": "Assassin's Creed II",
+     "year": 2009,
+     "platforms": [
+      "PS3",
+      "X360",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed II: Discovery",
+     "year": 2009,
+     "platforms": [
+      "NDS"
+     ]
+    },
+    {
+     "title": "Assassin's Creed: Bloodlines",
+     "year": 2009,
+     "platforms": [
+      "PSP"
+     ]
+    },
+    {
+     "title": "Assassin's Creed: Brotherhood",
+     "year": 2010,
+     "platforms": [
+      "PS3",
+      "X360",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed: Revelations",
+     "year": 2011,
+     "platforms": [
+      "PS3",
+      "X360",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed III",
+     "year": 2012,
+     "platforms": [
+      "PS3",
+      "X360",
+      "Wii U",
+      "PC",
+      "PS4",
+      "XB1",
+      "Switch"
+     ],
+     "aliases": [
+      "Assassin's Creed III Remastered"
+     ],
+     "note": "Remastered in 2019"
+    },
+    {
+     "title": "Assassin's Creed III: Liberation",
+     "year": 2012,
+     "platforms": [
+      "VITA"
+     ]
+    },
+    {
+     "title": "Assassin's Creed IV: Black Flag",
+     "year": 2013,
+     "platforms": [
+      "PS3",
+      "PS4",
+      "X360",
+      "XB1",
+      "Wii U",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Unity",
+     "year": 2014,
+     "platforms": [
+      "PS4",
+      "XB1",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Rogue",
+     "year": 2014,
+     "platforms": [
+      "PS3",
+      "X360",
+      "PC",
+      "PS4",
+      "XB1"
+     ],
+     "aliases": [
+      "Assassin's Creed Rogue Remastered"
+     ],
+     "note": "Remastered in 2018"
+    },
+    {
+     "title": "Assassin's Creed Syndicate",
+     "year": 2015,
+     "platforms": [
+      "PS4",
+      "XB1",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Origins",
+     "year": 2017,
+     "platforms": [
+      "PS4",
+      "XB1",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Odyssey",
+     "year": 2018,
+     "platforms": [
+      "PS4",
+      "XB1",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Valhalla",
+     "year": 2020,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Mirage",
+     "year": 2023,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "XB1",
+      "XSX",
+      "PC"
+     ]
+    },
+    {
+     "title": "Assassin's Creed Shadows",
+     "year": 2025,
+     "platforms": [
+      "PS5",
+      "XSX",
+      "PC",
+      "Switch 2"
+     ]
     }
    ]
   }
