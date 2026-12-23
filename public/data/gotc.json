@@ -34,7 +34,10 @@
     },
     {
      "category": "Co-op GOTY",
-     "winner": null
+     "winner": {
+      "title": "Harvest Moon: Mad Dash",
+      "platform": "PS4"
+     }
     },
     {
      "category": "Biggest Surprise",
@@ -72,7 +75,10 @@
     },
     {
      "category": "Best Game in 🐥 Opinion",
-     "winner": null
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
     },
     {
      "category": "Best Game of Q1",
