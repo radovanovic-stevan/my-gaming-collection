@@ -5267,11 +5267,28 @@ button.tl-chip:hover,
   background: #fff;
 }
 
-.yr-close {
+.yr-top {
   position: absolute;
   top: 18px;
   right: 10px;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yr-share {
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.yr-close {
   width: 34px;
   height: 34px;
   border: 0;
@@ -5601,6 +5618,30 @@ button.tl-chip:hover,
   font-weight: 600;
 }
 
+/* On its own page (/review/<year>/): nothing behind it, and the way into the collection below the card. */
+.yr-page {
+  background: #0b0b10;
+  backdrop-filter: none;
+  padding-bottom: 76px;
+}
+
+.yr-page .yr-story {
+  height: min(800px, 100dvh - 92px);
+}
+
+.yr-visit {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.yr-page-note {
+  color: #fff;
+}
+
 .yr-button.ghost {
   background: none;
   color: #fff;
@@ -5675,6 +5716,9 @@ button.tl-chip:hover,
     width: 100vw;
     height: 100dvh;
     border-radius: 0;
+  }
+  .yr-page .yr-story {
+    height: calc(100dvh - 76px);
   }
   .yr-side {
     display: none;

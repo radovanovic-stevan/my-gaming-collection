@@ -26,6 +26,9 @@ GitHub Pages at collection.stevan.co.rs. The README is only the cards described 
   and totals. Pictures are embedded, scaled down with `sharp` (a dev dependency) but not cropped: the owner
   wants the photos as taken, white backdrop included. Cards side by side in the README share a height.
 
+- `plugins/reviewPages.ts` writes `dist/review/<year>/index.html` for every awards year: the Year in Review on a
+  page of its own, for sharing, with its own link preview. The picture leaves out the top three on purpose.
+
 ## The owner's preferences
 - Stats, Timeline and Year in Review cover games only; Vinyl and Dylan Dog are separate collections.
 - Shelf view: no cover art. Spines are dark with white titles; the band on top is the platform's real box colour

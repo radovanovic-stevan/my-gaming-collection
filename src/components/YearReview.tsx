@@ -3,6 +3,7 @@ import type { AwardValue, Game, GameConsole, GameRef, GotcYear } from '../types'
 import { isConsoleRef, isGameRef } from '../lib/links';
 import { ConsoleCover } from './ConsolesView';
 import { CONSOLE_AWARD, PODIUM, isGenreAward, isPlatformAward, isQuarter } from '../lib/awards';
+import { shareReview } from '../lib/review';
 import { RefCover } from './GameRefView';
 
 interface Props {
@@ -12,7 +13,10 @@ interface Props {
   link: (ref: GameRef) => Game | null;
   /** For the Console of the Year; null until loaded. */
   consoles: GameConsole[] | null;
-  onClose: () => void;
+  /** Closes the review; missing on its own page, where there's nothing behind it. */
+  onClose?: () => void;
+  /** On its own page: where the button to the collection goes. */
+  collectionUrl?: string;
   /** Starts the review of another year (the one before), when there is one. */
   onOpenYear?: (year: number) => void;
 }
@@ -328,7 +332,27 @@ function buildSlides(year: GotcYear, previous: GotcYear | null, link: Props['lin
   return slides.map((slide, i) => ({ ...slide, tone: TONES[i % TONES.length] }));
 }
 
-export function YearReview({ year, previous, link, consoles, onClose, onOpenYear }: Props) {
+/** Shares the link to this year's own page, and says so when it was copied. */
+function ShareButton({ year, className, children }: { year: number; className: string; children: React.ReactNode }) {
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (!note) return;
+    const t = setTimeout(() => setNote(null), 2000);
+    return () => clearTimeout(t);
+  }, [note]);
+  const share = async () => {
+    const result = await shareReview(year);
+    if (result === 'copied') setNote('Link copied');
+    else if (result === 'failed') setNote("Couldn't copy");
+  };
+  return (
+    <button className={className} onClick={share} aria-label={`Share ${year} in review`}>
+      {note ? <span role="status">{note}</span> : children}
+    </button>
+  );
+}
+
+export function YearReview({ year, previous, link, consoles, onClose, collectionUrl, onOpenYear }: Props) {
   const slides = useMemo(() => {
     const built = buildSlides(year, previous, link, consoles);
     built.push({
@@ -339,9 +363,14 @@ export function YearReview({ year, previous, link, consoles, onClose, onOpenYear
           <span className="yr-kicker">That was</span>
           <span className="yr-huge">{year.year}</span>
           <div className="yr-actions">
-            <button className="yr-button" onClick={onClose}>
-              See all the {year.year} awards
-            </button>
+            {onClose && (
+              <button className="yr-button" onClick={onClose}>
+                See all the {year.year} awards
+              </button>
+            )}
+            <ShareButton year={year.year} className={`yr-button ${onClose ? 'ghost' : ''}`}>
+              Share this review
+            </ShareButton>
             {previous && onOpenYear && (
               <button className="yr-button ghost" onClick={() => onOpenYear(previous.year)}>
                 ◀ {previous.year} in review
@@ -360,7 +389,9 @@ export function YearReview({ year, previous, link, consoles, onClose, onOpenYear
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onClose?.();
+      // Space on a focused button presses it.
+      else if (e.key === ' ' && (e.target as HTMLElement).closest?.('button, a')) return;
       else if (e.key === 'ArrowRight' || e.key === ' ') (e.preventDefault(), go(1));
       else if (e.key === 'ArrowLeft') go(-1);
     };
@@ -383,7 +414,7 @@ export function YearReview({ year, previous, link, consoles, onClose, onOpenYear
   };
 
   return (
-    <div className="yr-backdrop" role="dialog" aria-modal="true" aria-label={`${year.year} in review`}>
+    <div className={`yr-backdrop ${onClose ? '' : 'yr-page'}`} role={onClose ? 'dialog' : 'main'} aria-modal={onClose ? true : undefined} aria-label={`${year.year} in review`}>
       <button className="yr-side prev" onClick={() => go(-1)} disabled={index === 0} aria-label="Previous">
         ‹
       </button>
@@ -393,9 +424,16 @@ export function YearReview({ year, previous, link, consoles, onClose, onOpenYear
             <span key={s.key} className={i < index ? 'done' : i === index ? 'now' : ''} />
           ))}
         </div>
-        <button className="yr-close" onClick={onClose} aria-label="Close">
-          ×
-        </button>
+        <div className="yr-top">
+          <ShareButton year={year.year} className="yr-share">
+            Share
+          </ShareButton>
+          {onClose && (
+            <button className="yr-close" onClick={onClose} aria-label="Close">
+              ×
+            </button>
+          )}
+        </div>
         <div className="yr-slide" key={slide.key} onClick={onTap} aria-live="polite">
           {slide.celebrate && (
             <div className="yr-confetti" aria-hidden="true">
@@ -413,6 +451,11 @@ export function YearReview({ year, previous, link, consoles, onClose, onOpenYear
       <button className="yr-side next" onClick={() => go(1)} disabled={index === slides.length - 1} aria-label="Next">
         ›
       </button>
+      {collectionUrl && (
+        <a className="yr-button yr-visit" href={collectionUrl}>
+          Open the collection
+        </a>
+      )}
     </div>
   );
 }
