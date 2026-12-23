@@ -13,7 +13,7 @@ interface Props {
   games: Game[];
   link: (ref: PickerValue) => Game | null;
   placeholder?: string;
-  /** Award winners may be plain text (a console, a moment), so the platform is optional there. */
+  /** Award winners may be plain text (a moment), so the platform is optional there. */
   platformOptional?: boolean;
   autoFocus?: boolean;
 }

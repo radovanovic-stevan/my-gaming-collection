@@ -177,7 +177,7 @@ export default function App() {
   const gallery = useDataFile<GalleryEntry[]>('gallery.json', tab === 'gallery' || tab === 'timeline' || checkChanges);
   const dylanDog = useDataFile<ChecklistCollection>('dylan-dog.json', tab === 'dylan-dog' || checkChanges);
   const vinyl = useDataFile<Vinyl[]>('vinyl.json', tab === 'vinyl' || checkChanges);
-  const consoles = useDataFile<GameConsole[]>('consoles.json', tab === 'consoles' || checkChanges);
+  const consoles = useDataFile<GameConsole[]>('consoles.json', tab === 'consoles' || tab === 'gotc' || checkChanges);
   const blog = useDataFile<BlogPost[]>('blog.json', tab === 'blog' || tab === 'timeline' || checkChanges);
   // Always loaded: the launcher's play time replaces the recorded one for the games it plays.
   const castingADream = useDataFile<CastingADream>('casting-a-dream.json', true);
@@ -565,6 +565,8 @@ export default function App() {
             editable={editable}
             games={games}
             months={gotm.data}
+            consoles={consoles.data}
+            onOpenConsole={(id) => (goTo('consoles'), setFocus({ tab: 'consoles', id }))}
             onChange={gotc.setData}
             focus={focusOn<number>('gotc')}
             onFocused={clearFocus}

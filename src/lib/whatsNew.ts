@@ -149,9 +149,10 @@ function gotm(before: GotmMonth[], after: GotmMonth[]): Change[] {
   });
 }
 
-const winnerName = (v: AwardValue | null) => (v ? ('title' in v ? v.title : v.text) : null);
+const winnerName = (v: AwardValue | null, consoles: GameConsole[]) =>
+  !v ? null : 'title' in v ? v.title : 'console' in v ? (consoles.find((c) => c.id === v.console)?.name ?? null) : v.text;
 
-function gotc(before: GotcData, after: GotcData): Change[] {
+function gotc(before: GotcData, after: GotcData, consolesBefore: GameConsole[], consolesAfter: GameConsole[]): Change[] {
   const changes = diffList(before.years, after.years, (y) => y.year, (y, old) => {
     const change: Change = { title: `${y.year} awards`, isNew: !old, details: [], itemId: y.year };
     const d = change.details;
@@ -161,7 +162,7 @@ function gotc(before: GotcData, after: GotcData): Change[] {
     }
     for (const award of y.awards) {
       const was = old.awards.find((a) => a.category === award.category);
-      field(d, award.category, winnerName(was?.winner ?? null), winnerName(award.winner));
+      field(d, award.category, winnerName(was?.winner ?? null, consolesBefore), winnerName(award.winner, consolesAfter));
     }
     if (!same(old.stats, y.stats)) d.push('Stats updated');
     return change;
@@ -275,7 +276,7 @@ export function findChanges(before: Snapshot, after: Snapshot): ChangeGroup[] {
   const groups: ChangeGroup[] = [
     { tab: 'collection', label: 'Collection', changes: games(before.games, after.games) },
     { tab: 'gotm', label: 'Game of the Month', changes: gotm(before.gotm, after.gotm) },
-    { tab: 'gotc', label: 'Awards', changes: gotc(before.gotc, after.gotc) },
+    { tab: 'gotc', label: 'Awards', changes: gotc(before.gotc, after.gotc, before.consoles, after.consoles) },
     { tab: 'gallery', label: 'Gallery', changes: gallery(before.gallery, after.gallery) },
     { tab: 'consoles', label: 'Consoles', changes: consoles(before.consoles, after.consoles) },
     { tab: 'blog', label: 'Blog', changes: blog(before.blog, after.blog) },

@@ -1887,6 +1887,20 @@ div.gallery-main {
   aspect-ratio: 5 / 7;
 }
 
+/* Console photos are shown whole, on their own white backdrop. */
+.award-console .award-cover {
+  width: 64px;
+  aspect-ratio: 1;
+  background: #fff;
+}
+
+.award-console .cover,
+.yr-console-picture .cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* Too small for a readable title: show just the platform colour. */
 .award-small .cover-placeholder span,
 .rank-thumb .cover-placeholder span {
@@ -2161,6 +2175,7 @@ div.gallery-main {
 .award-editor .field textarea,
 .award-editor select,
 .award-row-category,
+.award-row > select,
 .change-row input,
 .model-row > input,
 .picker input {
@@ -5541,6 +5556,15 @@ button.tl-chip:hover,
 
 .yr-delta .down {
   color: #ff9a8a;
+}
+
+.yr-console-picture {
+  width: min(280px, 66vw);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
 }
 
 .yr-console {

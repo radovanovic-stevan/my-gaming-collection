@@ -15,6 +15,7 @@ GitHub Pages at collection.stevan.co.rs. The README is only the cards described 
 - Game of the Month, awards, gallery and launcher entries point to games by title and platform, not by id
   (`createLinker` in `src/lib/links.ts`, `matchLauncherGames` in `src/lib/castingADream.ts`). Renaming a game
   can quietly unlink it.
+- The Console of the Year award is the exception: it stores a console's id from `consoles.json` (`{"console": 4}`).
 - The game status `Null` means a game with no ending (sports, party, arcade); `Built-in Console` in a game's
   condition means it's built into a console like the SNES Classic.
 

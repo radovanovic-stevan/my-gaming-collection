@@ -89,4 +89,5 @@ export function createLinker(games: Game[]) {
   };
 }
 
+export const isConsoleRef = (v: unknown): v is { console: number } => typeof v === 'object' && v !== null && 'console' in v;
 export const isGameRef = (v: unknown): v is GameRef => typeof v === 'object' && v !== null && 'title' in v;

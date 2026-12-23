@@ -5,6 +5,9 @@ export const PODIUM = ['Game of the Year Winner', 'Game of the Year Runner-Up', 
 
 export const PLATFORM_WORDS = /^(PS1|PS Classic|PS2|PS3|PS4|Wii|3DS|DS|GBA|GCN|SNES Classic|G&W|PSP|VITA|Atari FB|Evercade)\b/;
 
+/** Won by a console from the Consoles tab, not a game. */
+export const CONSOLE_AWARD = 'Console of the Year';
+
 export const isQuarter = (c: string) => /^Best Game of Q\d/.test(c);
 export const isPlatformAward = (c: string) => PLATFORM_WORDS.test(c) && c.endsWith('GOTY');
 export const isGenreAward = (c: string) => c.endsWith('GOTY') && !PLATFORM_WORDS.test(c) && !c.startsWith('Games from') && !c.startsWith('Co-op');

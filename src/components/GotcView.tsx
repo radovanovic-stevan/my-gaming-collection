@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { AwardValue, Game, GameRef, GotcData, GotcYear, GotmMonth } from '../types';
-import { isGameRef } from '../lib/links';
+import type { AwardValue, Game, GameConsole, GameRef, GotcData, GotcYear, GotmMonth } from '../types';
+import { isConsoleRef, isGameRef } from '../lib/links';
+import { ConsoleCover } from './ConsolesView';
 import { RefCover, RefTitle } from './GameRefView';
 import { MomentNotes } from './MomentNotes';
 import { YearEditor } from './YearEditor';
@@ -18,6 +19,9 @@ interface Props {
   games: Game[];
   /** Game of the Month data, used to fill in a year's stats while editing. */
   months: GotmMonth[] | null;
+  /** For the Console of the Year; null until loaded. */
+  consoles: GameConsole[] | null;
+  onOpenConsole: (id: number) => void;
   onChange: (data: GotcData) => void;
   /** An item picked in the What's new pop-up, to show once. */
   focus?: number;
@@ -43,6 +47,7 @@ function groupBy<T>(items: T[], groups: Group[], category: (item: T) => string) 
 
 function Award({ value, link, onOpen, size = 'small' }: { value: AwardValue | null; link: Props['link']; onOpen: Props['onOpen']; size?: 'small' | 'large' }) {
   if (!value) return <span className="muted">No winner</span>;
+  if (isConsoleRef(value)) return null; // Shown by ConsoleAward.
   if (!isGameRef(value)) return <span className="award-text">{value.text}</span>;
   const game = link(value);
   return (
@@ -51,6 +56,22 @@ function Award({ value, link, onOpen, size = 'small' }: { value: AwardValue | nu
         <RefCover entry={value} game={game} />
       </button>
       <RefTitle entry={value} game={game} onOpen={onOpen} />
+    </div>
+  );
+}
+
+/** A console that won, with its picture; opens it in the Consoles tab. */
+function ConsoleAward({ id, consoles, onOpen }: { id: number; consoles: GameConsole[] | null; onOpen: (id: number) => void }) {
+  const item = consoles?.find((c) => c.id === id);
+  if (!item) return <span className="muted">{consoles ? 'Not in the consoles any more' : 'Loading…'}</span>;
+  return (
+    <div className="award-game award-small award-console">
+      <button className="award-cover" onClick={() => onOpen(id)} aria-label={item.name}>
+        <ConsoleCover item={item} />
+      </button>
+      <button className="ref-link" onClick={() => onOpen(id)} title="Open in Consoles">
+        <span className="ref-title">{item.name}</span>
+      </button>
     </div>
   );
 }
@@ -127,7 +148,7 @@ function YearStats({ year, link, onOpen, children }: { year: GotcYear; link: Pro
   );
 }
 
-export function GotcView({ data, link, onOpen, editable, games, months, onChange, focus, onFocused }: Props) {
+export function GotcView({ data, link, onOpen, editable, games, months, consoles, onOpenConsole, onChange, focus, onFocused }: Props) {
   const [mode, setMode] = useState<'yearly' | 'all-time'>('yearly');
   const [yearNo, setYearNo] = useState<number | undefined>(data.years[0]?.year);
   const year: GotcYear | undefined = data.years.find((y) => y.year === yearNo) ?? data.years[0];
@@ -253,7 +274,11 @@ export function GotcView({ data, link, onOpen, editable, games, months, onChange
                       {group.items.map((a) => (
                         <li key={a.category} className="award-card">
                           <span className="award-category">{a.category}</span>
-                          <Award value={a.winner} link={link} onOpen={onOpen} />
+                          {isConsoleRef(a.winner) ? (
+                            <ConsoleAward id={a.winner.console} consoles={consoles} onOpen={onOpenConsole} />
+                          ) : (
+                            <Award value={a.winner} link={link} onOpen={onOpen} />
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -312,6 +337,7 @@ export function GotcView({ data, link, onOpen, editable, games, months, onChange
           // Years are newest first, so the one before is next in the list.
           previous={data.years.find((y) => y.year < reviewYear.year) ?? null}
           link={link}
+          consoles={consoles}
           onClose={closeReview}
           onOpenYear={setReviewing}
         />
@@ -324,6 +350,7 @@ export function GotcView({ data, link, onOpen, editable, games, months, onChange
           notes={data.notes}
           months={months}
           games={games}
+          consoles={consoles ?? []}
           link={link}
           onSaved={onYearSaved}
           onDeleted={onYearDeleted}

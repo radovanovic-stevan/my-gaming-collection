@@ -2,6 +2,358 @@
  "about": "The \"GOTC\" sheet is a comprehensive catalog documenting the Game of the Year (GOTY) awards across various years and categories. The sheet provides a structured overview of outstanding games that have earned prestigious honors in their respective genres. It's consistently kept up-to-date, and a new GOTY entry is added once a year. Each entry is accompanied with a game icon, that's created from scratch.",
  "years": [
   {
+   "year": 2026,
+   "awards": [
+    {
+     "category": "Game of the Year Winner",
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Game of the Year Runner-Up",
+     "winner": {
+      "title": "Batman: Arkham Knight",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Game of the Year Third Place",
+     "winner": {
+      "title": "Grand Theft Auto V",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Favourite Platinum",
+     "winner": {
+      "title": "The Council",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Co-op GOTY",
+     "winner": null
+    },
+    {
+     "category": "Biggest Surprise",
+     "winner": {
+      "title": "Harry Potter and the Order of Phoenix",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "Biggest Dissapointment",
+     "winner": {
+      "title": "Assassin's Creed III Liberation",
+      "platform": "VITA"
+     }
+    },
+    {
+     "category": "Console of the Year",
+     "winner": {
+      "console": 4
+     }
+    },
+    {
+     "category": "Best Non-English Game",
+     "winner": {
+      "title": "Taiko no Tatsujin: V Version",
+      "platform": "VITA"
+     }
+    },
+    {
+     "category": "Best Game Not Finished",
+     "winner": {
+      "title": "Minecraft",
+      "platform": "VITA"
+     }
+    },
+    {
+     "category": "Best Game in 🐥 Opinion",
+     "winner": null
+    },
+    {
+     "category": "Best Game of Q1",
+     "winner": {
+      "title": "Batman: Arkham Knight",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Best Game of Q2",
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Best Game of Q3",
+     "winner": {
+      "title": "Silent Hill 3 HD",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "Best Game of Q4",
+     "winner": {
+      "title": "Grand Theft Auto V",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Most Memorable Moment",
+     "winner": {
+      "title": "Ghost of Tsushima - Yuriko Mission",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Best Cover Art",
+     "winner": {
+      "title": "Agarest: Generations of War Zero",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "PS1 GOTY",
+     "winner": {
+      "title": "Worms",
+      "platform": "PS1"
+     }
+    },
+    {
+     "category": "PS Classic GOTY",
+     "winner": {
+      "title": "Resident Evil Director’s Cut",
+      "platform": "PS Classic"
+     }
+    },
+    {
+     "category": "PS2 GOTY",
+     "winner": {
+      "title": "Harry Potter and the Order of Phoenix",
+      "platform": "PS2"
+     }
+    },
+    {
+     "category": "PS3 GOTY",
+     "winner": {
+      "title": "Silent Hill 3 HD",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "PS4 GOTY",
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Wii GOTY",
+     "winner": {
+      "title": "WarioWare: Smooth Moves",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "3DS GOTY",
+     "winner": {
+      "title": "Mario Kart 7",
+      "platform": "3DS"
+     }
+    },
+    {
+     "category": "DS GOTY",
+     "winner": {
+      "title": "Mystery Tales: Time Travel",
+      "platform": "NDS"
+     }
+    },
+    {
+     "category": "GBA GOTY",
+     "winner": {
+      "title": "American Dragon: Jake Long",
+      "platform": "GBA"
+     }
+    },
+    {
+     "category": "GCN GOTY",
+     "winner": null
+    },
+    {
+     "category": "SNES Classic GOTY",
+     "winner": null
+    },
+    {
+     "category": "G&W GOTY",
+     "winner": null
+    },
+    {
+     "category": "PSP GOTY",
+     "winner": {
+      "title": "Dante's Inferno",
+      "platform": "PSP"
+     }
+    },
+    {
+     "category": "VITA GOTY",
+     "winner": {
+      "title": "Touch My Katamari",
+      "platform": "VITA"
+     }
+    },
+    {
+     "category": "Atari FB GOTY",
+     "winner": {
+      "title": "Basketball",
+      "platform": "Atari FB3"
+     }
+    },
+    {
+     "category": "Evercade GOTY",
+     "winner": {
+      "title": "R.C. Pro-Am II",
+      "platform": "Evercade"
+     }
+    },
+    {
+     "category": "FPS GOTY",
+     "winner": {
+      "title": "Far Cry 4",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "TPS GOTY",
+     "winner": {
+      "title": "The Evil Within",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Horror GOTY",
+     "winner": {
+      "title": "Silent Hill 3 HD",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "Racing Game GOTY",
+     "winner": {
+      "title": "Mario Kart 7",
+      "platform": "3DS"
+     }
+    },
+    {
+     "category": "Fighting Game GOTY",
+     "winner": {
+      "title": "Virtua Fighter 5",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "RPG GOTY",
+     "winner": {
+      "title": "Borderlands: The Pre-Sequel!",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Platformer GOTY",
+     "winner": {
+      "title": "Sonic Colours",
+      "platform": "Wii"
+     }
+    },
+    {
+     "category": "Action Game GOTY",
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Adventure Game GOTY",
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Stealth Game GOTY",
+     "winner": {
+      "title": "Dishonored: Death of the Outsider",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Hack&Slash Game GOTY",
+     "winner": {
+      "title": "Devil May Cry 5",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Puzzle Game GOTY",
+     "winner": {
+      "title": "Touch My Katamari",
+      "platform": "VITA"
+     }
+    },
+    {
+     "category": "Strategy Game GOTY",
+     "winner": {
+      "title": "Dynasty Warriors 6 Empires",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "Sports Game GOTY",
+     "winner": {
+      "title": "NBA 2K12",
+      "platform": "PS3"
+     }
+    },
+    {
+     "category": "Party Game GOTY",
+     "winner": {
+      "title": "Taiko no Tatsujin: V Version",
+      "platform": "VITA"
+     }
+    },
+    {
+     "category": "Open World GOTY",
+     "winner": {
+      "title": "Ghost of Tsushima",
+      "platform": "PS4"
+     }
+    },
+    {
+     "category": "Games from Slavica GOTY",
+     "winner": {
+      "title": "NBA 2K12",
+      "platform": "PS3"
+     }
+    }
+   ],
+   "stats": {
+    "gamesCompleted": 61,
+    "gamesBought": 147,
+    "consolesBought": [
+     "Evercade Super Pocket"
+    ],
+    "honorableMentions": [
+     "GTA 5 Final Police Chase",
+     "Binary Domain Spider Boss",
+     "Tsushima - Beginning",
+     "Tsushima - Ending"
+    ]
+   }
+  },
+  {
    "year": 2025,
    "awards": [
     {
@@ -56,7 +408,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "PlayStation 4"
+      "console": 4
      }
     },
     {
@@ -420,7 +772,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "PlayStation 3"
+      "console": 3
      }
     },
     {
@@ -755,7 +1107,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "PlayStation 3"
+      "console": 3
      }
     },
     {
@@ -1114,7 +1466,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "PlayStation 3"
+      "console": 3
      }
     },
     {
@@ -1421,7 +1773,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "Nintendo Wii"
+      "console": 11
      }
     },
     {
@@ -1720,7 +2072,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "PlayStation 3"
+      "console": 3
      }
     },
     {
@@ -2004,7 +2356,7 @@
     {
      "category": "Console of the Year",
      "winner": {
-      "text": "PlayStation 3"
+      "console": 3
      }
     },
     {

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { AwardValue, Game, GameRef, GotcYear } from '../types';
-import { isGameRef } from '../lib/links';
-import { PODIUM, isGenreAward, isPlatformAward, isQuarter } from '../lib/awards';
+import type { AwardValue, Game, GameConsole, GameRef, GotcYear } from '../types';
+import { isConsoleRef, isGameRef } from '../lib/links';
+import { ConsoleCover } from './ConsolesView';
+import { CONSOLE_AWARD, PODIUM, isGenreAward, isPlatformAward, isQuarter } from '../lib/awards';
 import { RefCover } from './GameRefView';
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
   /** The year before, for comparing the numbers; null for the first year. */
   previous: GotcYear | null;
   link: (ref: GameRef) => Game | null;
+  /** For the Console of the Year; null until loaded. */
+  consoles: GameConsole[] | null;
   onClose: () => void;
   /** Starts the review of another year (the one before), when there is one. */
   onOpenYear?: (year: number) => void;
@@ -60,7 +63,7 @@ function GameCard({ value, link, size = 'medium', label }: { value: GameRef; lin
   );
 }
 
-function buildSlides(year: GotcYear, previous: GotcYear | null, link: Props['link']): Slide[] {
+function buildSlides(year: GotcYear, previous: GotcYear | null, link: Props['link'], consoles: GameConsole[] | null): Slide[] {
   const award = (category: string): AwardValue | null => year.awards.find((a) => a.category === category)?.winner ?? null;
   const game = (category: string): GameRef | null => {
     const v = award(category);
@@ -278,14 +281,18 @@ function buildSlides(year: GotcYear, previous: GotcYear | null, link: Props['lin
     });
   }
 
-  const consoleOfTheYear = award('Console of the Year');
-  if (consoleOfTheYear && !isGameRef(consoleOfTheYear)) {
+  const consoleWinner = award(CONSOLE_AWARD);
+  const consoleOfTheYear = isConsoleRef(consoleWinner) ? consoles?.find((c) => c.id === consoleWinner.console) : undefined;
+  if (consoleOfTheYear) {
     slides.push({
       key: 'console',
       body: (
         <div className="yr-center">
           <span className="yr-kicker">Console of the Year</span>
-          <span className="yr-console">{consoleOfTheYear.text}</span>
+          <span className="yr-console-picture">
+            <ConsoleCover item={consoleOfTheYear} />
+          </span>
+          <span className="yr-console">{consoleOfTheYear.name}</span>
         </div>
       ),
     });
@@ -318,9 +325,9 @@ function buildSlides(year: GotcYear, previous: GotcYear | null, link: Props['lin
   return slides.map((slide, i) => ({ ...slide, tone: TONES[i % TONES.length] }));
 }
 
-export function YearReview({ year, previous, link, onClose, onOpenYear }: Props) {
+export function YearReview({ year, previous, link, consoles, onClose, onOpenYear }: Props) {
   const slides = useMemo(() => {
-    const built = buildSlides(year, previous, link);
+    const built = buildSlides(year, previous, link, consoles);
     built.push({
       key: 'outro',
       tone: TONES[built.length % TONES.length],
@@ -342,7 +349,7 @@ export function YearReview({ year, previous, link, onClose, onOpenYear }: Props)
       ),
     });
     return built;
-  }, [year, previous, link, onClose, onOpenYear]);
+  }, [year, previous, link, consoles, onClose, onOpenYear]);
 
   const [index, setIndex] = useState(0);
   useEffect(() => setIndex(0), [year.year]);

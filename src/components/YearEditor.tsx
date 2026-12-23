@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { AwardValue, Game, GameRef, GotcYear, GotmMonth } from '../types';
+import type { AwardValue, Game, GameConsole, GameRef, GotcYear, GotmMonth } from '../types';
 import { api } from '../lib/api';
-import { isGameRef } from '../lib/links';
+import { CONSOLE_AWARD } from '../lib/awards';
+import { isConsoleRef, isGameRef } from '../lib/links';
 import { GamePicker, type PickerValue } from './GamePicker';
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   /** Game of the Month data, when loaded, to fill in the year's stats. */
   months: GotmMonth[] | null;
   games: Game[];
+  /** The Console of the Year is picked from these. */
+  consoles: GameConsole[];
   link: (ref: GameRef) => Game | null;
   onSaved: (saved: GotcYear, previousKey: number | null) => void;
   onDeleted: (key: number) => void;
@@ -22,6 +25,8 @@ interface Props {
 interface AwardRow {
   category: string;
   winner: PickerValue;
+  /** The winning console's id, for the Console of the Year. */
+  console: number | null;
 }
 
 interface ChangeRow {
@@ -30,15 +35,15 @@ interface ChangeRow {
   to: string;
 }
 
-const toPicker = (v: AwardValue | null): PickerValue => (!v ? { title: '', platform: '' } : isGameRef(v) ? { ...v } : { title: v.text, platform: '' });
+const toPicker = (v: AwardValue | null): PickerValue => (!v || isConsoleRef(v) ? { title: '', platform: '' } : isGameRef(v) ? { ...v } : { title: v.text, platform: '' });
 const fromPicker = (v: PickerValue): AwardValue | null =>
   !v.title.trim() ? null : v.platform.trim() ? { title: v.title, platform: v.platform } : { text: v.title };
 
-export function YearEditor({ year, years, notes, months, games, link, onSaved, onDeleted, onClose }: Props) {
+export function YearEditor({ year, years, notes, months, games, consoles: ownedConsoles, link, onSaved, onDeleted, onClose }: Props) {
   const template = years[0];
   const [yearNo, setYearNo] = useState(String(year?.year ?? (template ? template.year + 1 : new Date().getFullYear())));
   const [awards, setAwards] = useState<AwardRow[]>(() =>
-    year ? year.awards.map((a) => ({ category: a.category, winner: toPicker(a.winner) })) : (template?.awards ?? []).map((a) => ({ category: a.category, winner: toPicker(null) })),
+    year ? year.awards.map((a) => ({ category: a.category, winner: toPicker(a.winner), console: isConsoleRef(a.winner) ? a.winner.console : null })) : (template?.awards ?? []).map((a) => ({ category: a.category, winner: toPicker(null), console: null })),
   );
   const s = year?.stats ?? {};
   const [completed, setCompleted] = useState(s.gamesCompleted?.toString() ?? '');
@@ -85,7 +90,7 @@ export function YearEditor({ year, years, notes, months, games, link, onSaved, o
     try {
       const saved = await api.saveYear(year?.year ?? Number(yearNo), {
         year: Number(yearNo),
-        awards: awards.filter((a) => a.category.trim()).map((a) => ({ category: a.category, winner: fromPicker(a.winner) })),
+        awards: awards.filter((a) => a.category.trim()).map((a) => ({ category: a.category, winner: a.category.trim() !== CONSOLE_AWARD ? fromPicker(a.winner) : a.console === null ? null : { console: a.console } })),
         stats: {
           gamesCompleted: completed === '' ? undefined : Number(completed),
           gamesBought: bought === '' ? undefined : Number(bought),
@@ -129,19 +134,30 @@ export function YearEditor({ year, years, notes, months, games, link, onSaved, o
 
         <fieldset className="editor-section">
           <legend>Awards</legend>
-          <p className="muted small">Pick a game from the collection, or type any text and leave the platform empty (e.g. a console or a moment).</p>
+          <p className="muted small">Pick a game from the collection, or type any text and leave the platform empty (e.g. a moment). The Console of the Year comes from the Consoles tab.</p>
           <ol className="award-rows">
             {awards.map((a, i) => (
               <li key={i} className="award-row">
                 <input className="award-row-category" value={a.category} onChange={(e) => updateAward(i, { category: e.target.value })} placeholder="Category" aria-label="Category" />
-                <GamePicker value={a.winner} onChange={(winner) => updateAward(i, { winner })} games={games} link={link} placeholder="Winner" platformOptional />
+                {a.category.trim() === CONSOLE_AWARD ? (
+                  <select className="picker" value={a.console ?? ''} onChange={(e) => updateAward(i, { console: e.target.value ? Number(e.target.value) : null })} aria-label="Winner">
+                    <option value="">No winner</option>
+                    {ownedConsoles.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <GamePicker value={a.winner} onChange={(winner) => updateAward(i, { winner })} games={games} link={link} placeholder="Winner" platformOptional />
+                )}
                 <button type="button" className="icon-btn" onClick={() => setAwards((as) => as.filter((_, j) => j !== i))} title="Remove category">
                   ×
                 </button>
               </li>
             ))}
           </ol>
-          <button type="button" className="btn" onClick={() => setAwards((as) => [...as, { category: '', winner: toPicker(null) }])}>
+          <button type="button" className="btn" onClick={() => setAwards((as) => [...as, { category: '', winner: toPicker(null), console: null }])}>
             + Add category
           </button>
         </fieldset>

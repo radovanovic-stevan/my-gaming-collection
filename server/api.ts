@@ -187,7 +187,7 @@ const PLAY_STATUSES = ['completed', 'in-progress', 'played', 'post-completion'];
 
 type GameRef = { title: string; platform: string };
 type Played = GameRef & { status: string | null };
-type AwardValue = GameRef | { text: string };
+type AwardValue = GameRef | { console: number } | { text: string };
 type GotmMonth = { month: string; gameOfTheMonth: Played | null; completed: number; bought: number | null; played: Played[] };
 type GotcYear = { year: number; awards: { category: string; winner: AwardValue | null }[]; stats: Record<string, unknown> };
 type GotcData = { about: string; years: GotcYear[]; notes?: Record<string, string[]> };
@@ -207,10 +207,14 @@ function played(v: unknown, field: string): Played {
   return { ...gameRef(v, field), status: status as string | null };
 }
 
-/** A game ({title, platform}), free text ({text}), or null for "no winner". */
+/** A game ({title, platform}), a console from the Consoles tab ({console: id}), free text ({text}), or null for "no winner". */
 function awardValue(v: unknown): AwardValue | null {
   if (v === null || v === undefined) return null;
   const o = obj(v);
+  if (o.console !== undefined) {
+    if (!Number.isInteger(o.console)) throw new HttpError(400, 'A console winner must be a console id');
+    return { console: o.console as number };
+  }
   if (str(o.platform)) return gameRef(o, 'Winner');
   const text = str(o.text ?? o.title);
   return text ? { text } : null;

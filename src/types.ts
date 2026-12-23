@@ -110,8 +110,8 @@ export interface GotmMonth {
   played: PlayedGame[];
 }
 
-/** A category winner: a game, or free text for awards like "Console of the Year". */
-export type AwardValue = GameRef | { text: string };
+/** A category winner: a game, a console from the Consoles tab (by its id), or free text. */
+export type AwardValue = GameRef | { console: number } | { text: string };
 
 export interface GotcYear {
   year: number;
