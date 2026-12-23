@@ -314,6 +314,8 @@ export default function App() {
     const rated = games.filter((g) => g.rating !== null);
     return {
       total: games.length,
+      // Rated means played.
+      played: rated.length,
       completed: games.filter((g) => g.status === 'Completed').length,
       platforms: new Set(games.map((g) => g.platform)).size,
       avg: rated.reduce((s, g) => s + g.rating!, 0) / rated.length,
@@ -420,6 +422,7 @@ export default function App() {
             <h1>Game Collection</h1>
             <p className="stats">
               <span><b>{stats.total}</b> games</span>
+              <span><b>{stats.played}</b> played</span>
               <span><b>{stats.completed}</b> completed</span>
               <span><b>{stats.platforms}</b> platforms</span>
               <span><b>{stats.avg.toFixed(1)}</b> avg rating</span>
