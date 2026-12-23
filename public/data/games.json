@@ -29647,8 +29647,10 @@
   "trophies": null,
   "boughtIn": "Serbia",
   "playsVia": null,
-  "images": [],
-  "cover": null
+  "images": [
+   "1131-17cc8dc2.jpg"
+  ],
+  "cover": "1131-17cc8dc2.jpg"
  },
  {
   "id": 1132,
