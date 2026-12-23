@@ -21468,10 +21468,10 @@
   "title": "Forgotten Realms: Demon Stone",
   "platform": "PS2",
   "acquired": "2025-02-09",
-  "completed": null,
-  "status": "Not Completed",
-  "rating": null,
-  "timesCompleted": 0,
+  "completed": "2026-12-23",
+  "status": "Completed",
+  "rating": 69,
+  "timesCompleted": 1,
   "percent": null,
   "playtime": null,
   "genres": [
@@ -21484,7 +21484,9 @@
    "Manual"
   ],
   "edition": "",
+  "trophies": null,
   "boughtIn": "Portugal",
+  "playsVia": null,
   "images": [
    "818-6d02d60e.jpg"
   ],

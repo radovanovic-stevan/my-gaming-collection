@@ -1,9 +1,13 @@
 [
  {
   "month": "2026-12",
-  "gameOfTheMonth": null,
-  "completed": 5,
-  "bought": null,
+  "gameOfTheMonth": {
+   "title": "Gunfright",
+   "platform": "Evercade",
+   "status": "completed"
+  },
+  "completed": 6,
+  "bought": 24,
   "played": [
    {
     "title": "Harry Potter and the Order of Phoenix",
@@ -73,7 +77,7 @@
    {
     "title": "Forgotten Realms: Demon Stone",
     "platform": "PS2",
-    "status": "in-progress"
+    "status": "completed"
    }
   ]
  },
