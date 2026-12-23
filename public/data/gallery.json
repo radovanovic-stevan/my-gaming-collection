@@ -1,5 +1,29 @@
 [
  {
+  "id": 68,
+  "image": "gallery-68-ef5fc163.jpg",
+  "date": "2026-12-23",
+  "description": "End of year haul from my friend Žare in Jagodina",
+  "games": [
+   {
+    "title": "Soul Sacrifice",
+    "platform": "VITA"
+   },
+   {
+    "title": "DJMax Technika Tune",
+    "platform": "VITA"
+   },
+   {
+    "title": "Need for Speed: Most Wanted",
+    "platform": "VITA"
+   },
+   {
+    "title": "Sword Art Online: Lost Song",
+    "platform": "VITA"
+   }
+  ]
+ },
+ {
   "id": 67,
   "image": "gallery-67-a9fa60b4.jpg",
   "date": "2026-12-07",

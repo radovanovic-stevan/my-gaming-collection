@@ -29574,5 +29574,105 @@
    "1128-85e2405e.jpg"
   ],
   "cover": "1128-85e2405e.jpg"
+ },
+ {
+  "id": 1129,
+  "title": "Soul Sacrifice",
+  "platform": "VITA",
+  "acquired": "2026-12-23",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "condition": [
+   "Box",
+   "Cover"
+  ],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Serbia",
+  "playsVia": null,
+  "images": [
+   "1129-1c4ca017.jpg"
+  ],
+  "cover": "1129-1c4ca017.jpg"
+ },
+ {
+  "id": 1130,
+  "title": "DJMax Technika Tune",
+  "platform": "VITA",
+  "acquired": "2026-12-23",
+  "completed": null,
+  "status": "Null",
+  "rating": null,
+  "timesCompleted": null,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Party"
+  ],
+  "condition": [],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Serbia",
+  "playsVia": null,
+  "images": [
+   "1130-e8f9fecb.jpg"
+  ],
+  "cover": "1130-e8f9fecb.jpg"
+ },
+ {
+  "id": 1131,
+  "title": "Need for Speed: Most Wanted",
+  "platform": "VITA",
+  "acquired": "2026-12-23",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Racing",
+   "OpenWorld"
+  ],
+  "condition": [],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Serbia",
+  "playsVia": null,
+  "images": [],
+  "cover": null
+ },
+ {
+  "id": 1132,
+  "title": "Sword Art Online: Lost Song",
+  "platform": "VITA",
+  "acquired": "2026-12-23",
+  "completed": null,
+  "status": "Not Completed",
+  "rating": null,
+  "timesCompleted": 0,
+  "percent": null,
+  "playtime": null,
+  "genres": [
+   "Action",
+   "RPG"
+  ],
+  "condition": [],
+  "edition": "",
+  "trophies": null,
+  "boughtIn": "Serbia",
+  "playsVia": null,
+  "images": [
+   "1132-4a7ad636.jpg"
+  ],
+  "cover": "1132-4a7ad636.jpg"
  }
 ]
