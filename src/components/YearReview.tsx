@@ -39,6 +39,7 @@ const SPECIALS: [string, string][] = [
   ['Best Game Not Finished', 'Best Game Not Finished'],
   ['Backlog Rescue', 'Backlog Rescue'],
   ['Casting a Dream GOTY', 'Casting a Dream Game of the Year'],
+  ['Portable GOTY', 'Portable Game of the Year'],
 ];
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
