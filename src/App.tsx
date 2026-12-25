@@ -36,6 +36,7 @@ const PlayView = lazy(() => import('./components/PlayView'));
 const BacklogView = lazy(() => import('./components/BacklogView'));
 // A shrine page and its catalogue are both only fetched when the tab is opened.
 const ShrineView = lazy(() => import('./components/ShrineView'));
+const OfficersView = lazy(() => import('./components/OfficersView'));
 // The room builds a 3D scene and pulls in three.js, so it only loads when you walk into it.
 const RoomView = lazy(() => import('./components/RoomView'));
 // The screensaver runs pictures continuously, so it's only fetched when the channel is turned on.
@@ -43,12 +44,13 @@ const ScreensaverView = lazy(() => import('./components/ScreensaverView'));
 // The browser is a room of its own, loaded when the card goes in.
 const MemoryCardView = lazy(() => import('./components/MemoryCardView'));
 import { api, detectEditing } from './lib/api';
+import type { OfficerGame } from './lib/officers';
 import { createLinker } from './lib/links';
 import { formatMonthYear } from './lib/format';
 import { matchLauncherGames, withLauncherPlaytime } from './lib/castingADream';
 import { findChanges, loadSnapshot, saveSnapshot, type ChangeGroup, type ChangeTab } from './lib/whatsNew';
 
-type GameTab = 'collection' | 'backlog' | 'gotm' | 'gotc' | 'stats' | 'timeline' | 'gallery' | 'map' | 'consoles' | 'blog' | 'casting-a-dream' | 'warriors' | 'pantheon' | 'room' | 'screensaver' | 'memory-card' | 'guess';
+type GameTab = 'collection' | 'backlog' | 'gotm' | 'gotc' | 'stats' | 'timeline' | 'gallery' | 'map' | 'consoles' | 'blog' | 'casting-a-dream' | 'warriors' | 'officers' | 'pantheon' | 'room' | 'screensaver' | 'memory-card' | 'guess';
 /** Collections that aren't games. Each one is public/data/<id>.json. */
 /** The owner's PriceCharting collection, linked from the header. */
 const CONTRIBUTE_URL = 'https://www.paypal.me/StevanRadovanovic';
@@ -74,6 +76,7 @@ const TABS: { id: GameTab; label: string }[] = [
   { id: 'backlog', label: 'Backlog' },
   { id: 'casting-a-dream', label: 'Casting a Dream' },
   { id: 'warriors', label: 'Warriors Shrine' },
+  { id: 'officers', label: 'Koei Officers' },
   { id: 'pantheon', label: 'The Pantheon' },
   { id: 'room', label: '3D Room Tour' },
   { id: 'screensaver', label: 'Screensaver' },
@@ -183,6 +186,7 @@ export default function App() {
   const castingADream = useDataFile<CastingADream>('casting-a-dream.json', true);
   // Only the shrine pages need their catalogues, and they're long lists.
   const warriors = useDataFile<ShrineCatalogue>('warriors.json', tab === 'warriors');
+  const officers = useDataFile<OfficerGame[]>('officers.json', tab === 'officers');
   const pantheon = useDataFile<ShrineCatalogue>('pantheon.json', tab === 'pantheon');
   const games = useMemo(() => storedGames && withLauncherPlaytime(storedGames, castingADream.data), [storedGames, castingADream.data]);
   /** Collection games with trophies in the launcher. */
@@ -620,6 +624,15 @@ export default function App() {
           </Suspense>
         ) : (
           <div className="empty">{warriors.error ? `Couldn't load the shrine: ${warriors.error}` : 'Loading…'}</div>
+        ))}
+
+      {tab === 'officers' &&
+        (officers.data ? (
+          <Suspense fallback={<div className="empty">Loading officers…</div>}>
+            <OfficersView data={officers.data} games={games} editable={editable} onChange={officers.setData} />
+          </Suspense>
+        ) : (
+          <div className="empty">{officers.error ? `Couldn't load the officers: ${officers.error}` : 'Loading…'}</div>
         ))}
 
       {tab === 'pantheon' &&

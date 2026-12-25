@@ -1,0 +1,196 @@
+/* Yuji Boku (SIL Open Font License), cut down to the characters in the officers' names. */
+@font-face {
+  font-family: 'Yuji Boku Officers';
+  src: url('./yuji-boku-officers.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* A stage, dark in both themes like the shrines. The site's own variables are reset so everything inside follows. */
+.ofc-page {
+  --bg: #0d0f15;
+  --bg-elev: #171a22;
+  --bg-sunk: #090b10;
+  --fg: #f1ebdf;
+  --fg-muted: #aaa598;
+  --border: rgb(240 226 196 / 0.17);
+  --accent: #d9b45f;
+  --accent-fg: #17130a;
+  --glass: rgb(13 15 21 / 0.72);
+  color-scheme: dark;
+  position: relative;
+  margin-top: 14px;
+  height: max(560px, calc(100dvh - 190px));
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(#0f1420, #14141b 60%, #0c0d12);
+  color: var(--fg);
+}
+.ofc-page:fullscreen { margin: 0; height: 100%; border-radius: 0; }
+
+.f-wei { --c: #33609f; --d: #152a50; --lit: #86b0ea; }
+.f-wu { --c: #b1382d; --d: #551713; --lit: #ee8d80; }
+.f-shu { --c: #2e7d52; --d: #123f27; --lit: #7fcfa0; }
+.f-jin { --c: #267a85; --d: #10434a; --lit: #7dd0da; }
+.f-han { --c: #75698a; --d: #352e44; --lit: #bdb0d4; }
+.f-sengoku { --c: #9c5d15; --d: #572f0a; --lit: #e8ae65; }
+.f-myth { --c: #7a4096; --d: #341748; --lit: #cb98e4; }
+
+.ofc-field, .ofc-field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ofc-field canvas { touch-action: none; cursor: grab; opacity: 0; transition: opacity 1.4s ease; }
+.ofc-field canvas.ready { opacity: 1; }
+.ofc-field canvas:active { cursor: grabbing; }
+.ofc-field::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgb(5 6 10 / 0.42)); }
+.ofc-tag { position: absolute; top: 0; left: 0; z-index: 1; padding: 5px 11px; border-radius: 7px; background: rgb(13 15 21 / 0.88); font-weight: 650; white-space: nowrap; pointer-events: none; }
+
+/* --- Controls --- */
+.ofc-page button, .ofc-page select, .ofc-page input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--glass);
+  color: var(--fg);
+  padding: 7px 12px;
+}
+.ofc-page button:hover { border-color: rgb(240 226 196 / 0.42); }
+.ofc-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ofc-page button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.ofc-controls { position: relative; z-index: 2; padding: 14px 16px 0; pointer-events: none; }
+.ofc-controls > * > * { pointer-events: auto; }
+/* An officer has the stage to themselves. */
+.ofc-controls { transition: opacity 0.4s ease, visibility 0.4s; }
+.field.opened .ofc-controls { opacity: 0; visibility: hidden; }
+.ofc-bar-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ofc-page .ofc-bar-top h2 { font-size: 24px; margin-right: auto; text-shadow: 0 1px 8px rgb(0 0 0 / 0.55); pointer-events: none; }
+.ofc-page .ofc-bar-top input[type='search'] { flex: none; width: 190px; min-width: 0; }
+.ofc-bar-top select { max-width: 330px; }
+.ofc-factions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ofc-page .ofc-factions button[class][aria-pressed='true'] { background: var(--c); border-color: var(--lit); color: #fff; }
+.ofc-factions i { font-style: normal; opacity: 0.75; font-size: 12px; }
+.ofc-page .ofc-sample { display: inline-block; margin: 8px 0 0; padding: 4px 10px; border-radius: 7px; background: var(--glass); }
+.ofc-nobody { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 12px 20px; border-radius: 10px; background: var(--glass); }
+
+.ofc-corner { position: absolute; left: 16px; bottom: 14px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.ofc-corner > span { display: flex; pointer-events: auto; }
+.ofc-page .ofc-corner button { border-radius: 0; margin-left: -1px; padding: 5px 11px; font-size: 13px; }
+.ofc-page .ofc-corner button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.ofc-page .ofc-corner button:last-child { border-radius: 0 8px 8px 0; }
+
+/* --- One officer --- */
+.ofc-sheet {
+  position: absolute; z-index: 3; top: 14px; right: 16px; bottom: 14px; width: min(400px, 42%);
+  display: flex; flex-direction: column; padding: 20px 22px 14px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: linear-gradient(200deg, color-mix(in srgb, var(--d) 78%, transparent), rgb(13 15 21 / 0.93) 46%);
+  backdrop-filter: blur(14px);
+  animation: ofc-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ofc-in { from { transform: translateX(28px); opacity: 0; } }
+.ofc-sheet-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; }
+.ofc-page .ofc-sheet-tools button { width: 32px; height: 32px; padding: 0; font-size: 19px; line-height: 1; }
+.ofc-side { margin: 6px 0 0; font-weight: 650; color: var(--lit); }
+.ofc-sheet h2 { margin-top: 10px; font-size: 32px; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.ofc-big { display: flex; align-items: center; gap: 14px; margin: 12px 0; color: var(--fg-muted); }
+.ofc-big b { font-size: 68px; line-height: 1; letter-spacing: -0.04em; font-weight: 800; color: #f0d594; font-variant-numeric: tabular-nums; }
+.ofc-honours { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 12px; }
+.ofc-honours i { height: 6px; border-radius: 3px; background: rgb(240 226 196 / 0.14); overflow: hidden; }
+.ofc-honours i.on, .ofc-honours i span { background: linear-gradient(90deg, #a97a27, #f0d594); }
+.ofc-honours i span { display: block; height: 100%; }
+.ofc-games { list-style: none; margin: 0 -8px 0 0; padding: 0 8px 0 0; overflow-y: auto; min-height: 0; }
+.ofc-games li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 6px 0; animation: ofc-row 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i) * 22ms + 0.12s); }
+@keyframes ofc-row { from { transform: translateX(14px); opacity: 0; } }
+.ofc-games .none { color: var(--fg-muted); }
+.ofc-lv { font-weight: 700; font-variant-numeric: tabular-nums; }
+.none .ofc-lv { font-weight: 400; }
+.ofc-games .ofc-bar { grid-column: 1 / -1; }
+.ofc-bar { display: block; height: 4px; border-radius: 4px; overflow: hidden; background: rgb(240 226 196 / 0.13); }
+.ofc-bar > span { display: block; height: 100%; border-radius: 4px; background: var(--lit); }
+
+/* --- The wall --- */
+.ofc-page.wall { display: flex; flex-direction: column; }
+.ofc-wall { list-style: none; flex: 1; min-height: 0; overflow-y: auto; margin: 14px 0 0; padding: 6px 16px 70px; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 22px 14px; align-content: start; }
+.wall.opened .ofc-wall, .wall.opened .ofc-controls { padding-right: calc(min(400px, 42%) + 32px); }
+.ofc-wall li { content-visibility: auto; contain-intrinsic-size: 130px 262px; }
+.ofc-page .ofc-card { width: 100%; display: grid; grid-template-columns: 1fr; gap: 3px; padding: 4px; border: 0; background: none; color: var(--fg); text-align: center; }
+.ofc-card .ofc-flag { transition: transform 0.25s ease; }
+.ofc-card:hover .ofc-flag, .ofc-card[aria-pressed='true'] .ofc-flag { transform: translateY(-5px); }
+.ofc-page .ofc-card[aria-pressed='true'] { background: rgb(240 226 196 / 0.1); color: var(--fg); }
+.ofc-name { margin-top: 5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofc-level { font-size: 19px; font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ofc-level small { font-size: 11px; font-weight: 600; color: var(--fg-muted); }
+.ofc-card.none .ofc-level { color: var(--fg-muted); font-weight: 400; }
+
+/* A cloth banner on a rod, cut to a swallowtail. */
+.ofc-flag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 176px;
+  padding: 26px 0 30px;
+  color: #f6ecd6;
+  background:
+    linear-gradient(#d9b659, #8f6a1f) top / 100% 6px no-repeat,
+    linear-gradient(90deg, rgb(0 0 0 / 0.28), transparent 18% 40%, rgb(255 255 255 / 0.07) 55%, transparent 72%, rgb(0 0 0 / 0.3)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--c), var(--d));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 20px), 0 100%);
+}
+.ofc-flag.h0 { filter: saturate(0.7); }
+.ofc-flag.h2, .ofc-flag.h3, .ofc-flag.h4, .ofc-flag.h5 { box-shadow: inset 3px 0 #c79a41, inset -3px 0 #c79a41; }
+.ofc-flag.h3, .ofc-flag.h4, .ofc-flag.h5 { box-shadow: inset 3px 0 #c79a41, inset -3px 0 #c79a41, inset 6px 0 var(--d), inset -6px 0 var(--d), inset 7px 0 #c79a41, inset -7px 0 #c79a41; }
+.ofc-flag.h4, .ofc-flag.h5 { color: #f0d594; background-color: rgb(0 0 0 / 0.45); background-blend-mode: normal, normal, normal, multiply; }
+.ofc-flag.h5 { --c: #2a2426; --d: #0e0b0d; }
+.ofc-seal {
+  position: absolute; top: 13px; left: 12px; width: 22px; height: 22px;
+  display: grid; place-items: center; border: 1px solid rgb(246 236 214 / 0.55); border-radius: 50%;
+  font: 12px/1 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+.ofc-kanji {
+  writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; line-height: 1;
+  font-family: 'Yuji Boku Officers', 'Hiragino Mincho ProN', 'Yu Mincho', 'Songti SC', serif;
+  font-size: 50px; text-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
+}
+.ofc-kanji.n3 { font-size: 40px; }
+.ofc-kanji.n4 { font-size: 31px; }
+.ofc-kanji.n5 { font-size: 25px; }
+.ofc-kanji.n6 { font-size: 20px; }
+
+/* --- Entering levels --- */
+.ofc-dialog { border: 1px solid var(--border); border-radius: 14px; padding: 0; background: var(--bg-elev); color: var(--fg); max-height: 90vh; }
+.ofc-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+.ofc-editor { width: min(980px, 95vw); height: 86vh; }
+.ofc-editor[open] { display: flex; flex-direction: column; }
+.ofc-editor header, .ofc-editor footer { display: flex; align-items: center; gap: 10px; padding: 14px 18px; }
+.ofc-editor header { border-bottom: 1px solid var(--border); }
+.ofc-editor footer { justify-content: flex-end; border-top: 1px solid var(--border); }
+.ofc-editor footer button { min-width: 90px; }
+.ofc-page .ofc-editor .primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.ofc-editor .primary:disabled { opacity: 0.5; }
+.ofc-editor input { width: 62px; padding: 5px 8px; text-align: right; }
+.ofc-entry { flex: 1; overflow-y: auto; padding: 6px 18px 18px; }
+.ofc-entry fieldset { border: 0; margin: 0; padding: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 6px 22px; }
+.ofc-entry legend { font-weight: 700; padding: 12px 0 8px; color: var(--lit); }
+.ofc-entry label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ofc-error { color: #f0845a; margin-right: auto; }
+
+@media (max-width: 760px) {
+  .ofc-page { height: calc(100dvh - 90px); }
+  .ofc-controls { padding: 10px 10px 0; }
+  .ofc-page .ofc-bar-top h2 { font-size: 19px; }
+  .ofc-page .ofc-bar-top input[type='search'] { flex: 1; width: 120px; }
+  .ofc-bar-top select { flex: 1; min-width: 105px; }
+  .ofc-factions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+  .ofc-factions button { flex: none; }
+  .ofc-corner { left: 10px; bottom: 10px; }
+  .ofc-sheet { top: 48%; left: 8px; right: 8px; bottom: 8px; width: auto; padding: 14px 16px 8px; }
+  .ofc-sheet h2 { font-size: 24px; margin-top: 2px; padding-right: 110px; }
+  .ofc-side { margin: 0; }
+  .ofc-big { margin: 6px 0 8px; }
+  .ofc-big b { font-size: 44px; }
+  .opened .ofc-corner { display: none; }
+  .wall.opened .ofc-wall { padding-right: 16px; }
+  .wall.opened .ofc-controls { padding-right: 10px; }
+  .ofc-wall { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 16px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ofc-page *, .ofc-page *::after { animation: none !important; transition: none !important; }
+}

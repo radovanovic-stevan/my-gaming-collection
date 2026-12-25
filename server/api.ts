@@ -8,6 +8,7 @@
 //   public/data/<slug>.json  - other collections (e.g. dylan-dog.json): a checklist per series
 //   public/data/vinyl.json   - vinyl records and when each side was played; images are vinyl-<id>-<hash>.<ext>
 //   public/data/consoles.json - consoles and the models owned; images are console-<id>-<hash>.<ext>
+//   public/data/officers.json - officer levels in each Warriors game
 //   public/data/blog.json    - blog posts; cover images are blog-<id>-<hash>.jpg
 // Each game lists its images in `images`; `cover` is one of them (or null).
 // The static build (GitHub Pages) has no API, so the app is read-only there.
@@ -19,6 +20,7 @@ import { readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { monthPlayed } from '../src/lib/gotm';
+import type { OfficerGame } from '../src/lib/officers';
 
 const ROOT = process.cwd();
 const GAMES_FILE = path.join(ROOT, 'public/data/games.json');
@@ -29,6 +31,7 @@ const GALLERY_FILE = path.join(ROOT, 'public/data/gallery.json');
 const VINYL_FILE = path.join(ROOT, 'public/data/vinyl.json');
 const CONSOLES_FILE = path.join(ROOT, 'public/data/consoles.json');
 const BLOG_FILE = path.join(ROOT, 'public/data/blog.json');
+const OFFICERS_FILE = path.join(ROOT, 'public/data/officers.json');
 
 const STATUSES = ['Completed', 'Not Completed', 'Null', 'Unplayable', 'Unrateable'];
 const IMAGE_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
@@ -853,6 +856,29 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (await handleVinyl(parts, method, req, res)) return;
   if (await handleConsoles(parts, method, req, res)) return;
   if (await handleBlog(parts, method, req, res)) return;
+  // PUT /api/officers/:game (the first of the games sharing the levels)   body: { levels: { "<officer>": level } }
+  if (parts[0] === 'officers' && parts.length === 2 && method === 'PUT') {
+    const body = await readBody(req);
+    const levels: Record<string, number> = {};
+    for (const [officer, value] of Object.entries((body.levels ?? {}) as Record<string, unknown>)) {
+      const level = num(value, officer);
+      if (level === null) continue;
+      if (!Number.isInteger(level) || level < 1) throw new HttpError(400, `${officer}: level must be a whole number above 0`);
+      levels[officer] = level;
+    }
+    const saved = await exclusive(async () => {
+      const all = await loadJson<OfficerGame[]>(OFFICERS_FILE);
+      const i = all.findIndex((g) => g.games[0] === Number(parts[1]));
+      if (i < 0) throw new HttpError(404, 'Game not found');
+      const stranger = Object.keys(levels).find((o) => !all[i].roster.includes(o));
+      if (stranger) throw new HttpError(400, `${stranger} isn't in that game`);
+      all[i] = { ...all[i], levels };
+      await saveJson(OFFICERS_FILE, all);
+      return all[i];
+    });
+    return send(res, 200, saved);
+  }
+
   if (parts[0] !== 'games') throw new HttpError(404, 'Not found');
   const id = parts[1] === undefined ? null : Number(parts[1]);
   if (id !== null && !Number.isInteger(id)) throw new HttpError(400, 'Invalid id');

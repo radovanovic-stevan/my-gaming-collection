@@ -1,3 +1,4 @@
+import type { OfficerGame } from './officers';
 import type { BlogPost, ChecklistSeries, Game, GalleryEntry, GotcYear, GameConsole, GotmMonth, Vinyl } from '../types';
 
 export type GameInput = Omit<Game, 'id' | 'images' | 'cover'>;
@@ -64,6 +65,7 @@ export const api = {
   addPost: (post: BlogInput) => request<BlogPost>('POST', 'blog', post),
   updatePost: (id: number, post: BlogInput) => request<BlogPost>('PUT', `blog/${id}`, post),
   deletePost: (id: number) => request<{ ok: true }>('DELETE', `blog/${id}`),
+  saveOfficers: (game: number, levels: Record<string, number>) => request<OfficerGame>('PUT', `officers/${game}`, { levels }),
   publish: () => request<{ committed: boolean }>('POST', 'publish'),
   fetchImage: async (url: string): Promise<Blob> => {
     const r = await fetch(`/api/fetch-image?url=${encodeURIComponent(url)}`);
