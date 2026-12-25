@@ -31,7 +31,7 @@ export default function OfficersField({ banners, open, hour, reset, onOpen, onFa
         el.hidden = !id;
         if (!id) return;
         const b = now.current.banners.find((n) => n.officer.id === id)!;
-        el.textContent = b.total ? `${b.officer.name} · Lv ${b.total}` : b.officer.name;
+        el.textContent = b.level ? `${b.officer.name} · Lv ${b.level}` : b.officer.name;
         el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       },
     })

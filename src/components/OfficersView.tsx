@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../types';
 import { api } from '../lib/api';
-import { FACTIONS, HONOURS, honour, keyOf, portrait, sampleLevels, standings, type OfficerGame, type Standing } from '../lib/officers';
+import { FACTIONS, HONOURS, honour, keyOf, portrait, standings, type OfficerGame, type SortBy, type Standing } from '../lib/officers';
 import type { Hour } from '../lib/officerField';
 import { OFFICERS, type Faction, type Officer } from '../lib/officerRoster';
 import '../officers.css';
@@ -31,8 +31,8 @@ function Banner({ officer, total }: { officer: Officer; total: number }) {
 }
 
 /** One officer: total, rank, and their level in each game they're in. */
-function Sheet({ standing, art, name, onClose, onStep }: { standing: Standing; art: string | null; name: (g: OfficerGame) => string; onClose: () => void; onStep: (by: number) => void }) {
-  const { officer, total, rank, games, played } = standing;
+function Sheet({ standing, by, art, name, onClose, onStep }: { standing: Standing; by: SortBy; art: string | null; name: (g: OfficerGame) => string; onClose: () => void; onStep: (by: number) => void }) {
+  const { officer, total, average, rank, games, played } = standing;
   const best = Math.max(1, ...games.map((g) => g.level ?? 0));
   const next = HONOURS.find((h) => h > total);
   const prev = HONOURS.filter((h) => h <= total).pop() ?? 0;
@@ -47,11 +47,11 @@ function Sheet({ standing, art, name, onClose, onStep }: { standing: Standing; a
       <p className="ofc-side">{FACTIONS.find((f) => f.id === officer.faction)!.name}</p>
       <h2>{officer.name}</h2>
       <p className="ofc-big" key={officer.id}>
-        <b>{total}</b>
+        <b>{standing[by]}</b>
         <span>
-          total level
+          {by} level{rank ? `, #${rank}` : ''}
           <br />
-          {rank ? `#${rank}, from ${played} ${played === 1 ? 'game' : 'games'}` : 'no levels yet'}
+          {rank ? `${by === 'total' ? `average ${average}` : `total ${total}`}, ${played} ${played === 1 ? 'game' : 'games'}` : 'no levels yet'}
         </span>
       </p>
       <div className="ofc-honours" title={next ? `Next gold at ${next}` : undefined}>
@@ -173,12 +173,13 @@ const hourNow = (): Hour => {
   return h < 5 || h >= 21 ? 'night' : h < 10 ? 'dawn' : h < 17 ? 'day' : 'dusk';
 };
 const VIEW_KEY = 'officers-view';
+const SORT_KEY = 'officers-sort';
 
 export default function OfficersView({ data: recorded, games, editable, onChange }: Props) {
   const [faction, setFaction] = useState<Faction | 'all'>('all');
   const [gameId, setGameId] = useState<number | null>(null);
   const [search, setSearch] = useState('');
-  const [sample, setSample] = useState(false);
+  const [by, setBy] = useState<SortBy>(() => (localStorage.getItem(SORT_KEY) === 'average' ? 'average' : 'total'));
   const [open, setOpen] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [hour, setHour] = useState<Hour>(hourNow);
@@ -190,9 +191,8 @@ export default function OfficersView({ data: recorded, games, editable, onChange
   const owned = useMemo(() => new Map(games.map((g) => [g.id, g])), [games]);
   // Only games still in the collection count, and only people who are in one of them are listed.
   const data = useMemo(() => recorded.filter((g) => g.games.some((id) => owned.has(id))), [recorded, owned]);
-  const shown = useMemo(() => (sample ? sampleLevels(data) : data), [data, sample]);
-  const all = useMemo(() => standings(shown).filter((s) => s.games.length), [shown]);
-  const game = shown.find((g) => keyOf(g) === gameId);
+  const all = useMemo(() => standings(data, by).filter((s) => s.games.length), [data, by]);
+  const game = data.find((g) => keyOf(g) === gameId);
   const name = (g: OfficerGame) => {
     const [main, ...more] = g.games.flatMap((id) => owned.get(id) ?? []);
     return `${main.title}${more.length ? ' + Xtreme Legends' : ''} (${main.platform})`;
@@ -205,9 +205,9 @@ export default function OfficersView({ data: recorded, games, editable, onChange
   );
   const banners = useMemo(() => {
     const here = new Set(list);
-    return all.map((s) => ({ officer: s.officer, total: s.total, shown: here.has(s) }));
-  }, [all, list]);
-  const top = Math.max(1, all[0]?.total ?? 0);
+    return all.map((s) => ({ officer: s.officer, total: s.total, level: s[by], shown: here.has(s) }));
+  }, [all, list, by]);
+  const top = Math.max(1, all[0]?.[by] ?? 0);
   const opened = list.find((s) => s.officer.id === open);
   const fail = useCallback(() => setView('wall'), []);
 
@@ -246,20 +246,17 @@ export default function OfficersView({ data: recorded, games, editable, onChange
           <input type="search" placeholder="Search" aria-label="Search officers" value={search} onChange={(e) => (setSearch(e.target.value), setOpen(null))} />
           <select aria-label="Game" value={gameId ?? ''} onChange={(e) => (setGameId(e.target.value ? Number(e.target.value) : null), setOpen(null))}>
             <option value="">All games</option>
-            {shown.map((g) => (
+            {data.map((g) => (
               <option key={keyOf(g)} value={keyOf(g)}>
                 {name(g)}
               </option>
             ))}
           </select>
-          {editable && (
-            <>
-              <button aria-pressed={sample} onClick={() => setSample(!sample)}>
-                Sample levels
-              </button>
-              <button onClick={() => setEditing(true)}>Enter levels</button>
-            </>
-          )}
+          <select className="ofc-sort" aria-label="Sort by" value={by} onChange={(e) => (setBy(e.target.value as SortBy), localStorage.setItem(SORT_KEY, e.target.value))}>
+            <option value="total">Total level</option>
+            <option value="average">Average level</option>
+          </select>
+          {editable && <button onClick={() => setEditing(true)}>Enter levels</button>}
         </div>
         <div className="ofc-factions" role="group" aria-label="Faction">
           <button aria-pressed={faction === 'all'} onClick={() => (setFaction('all'), setOpen(null))}>
@@ -271,7 +268,6 @@ export default function OfficersView({ data: recorded, games, editable, onChange
             </button>
           ))}
         </div>
-        {sample && <p className="ofc-sample">These levels are made up and aren't saved.</p>}
       </div>
 
       {view === 'wall' && (
@@ -281,9 +277,9 @@ export default function OfficersView({ data: recorded, games, editable, onChange
               <button className={`ofc-card f-${s.officer.faction} ${s.total ? '' : 'none'}`} aria-pressed={open === s.officer.id} onClick={() => setOpen(s.officer.id)}>
                 <Banner officer={s.officer} total={s.total} />
                 <span className="ofc-name">{s.officer.name}</span>
-                <span className="ofc-level">{s.total ? <><small>Lv</small> {s.total}</> : '—'}</span>
+                <span className="ofc-level">{s.total ? <><small>{by === 'average' ? 'Avg' : 'Lv'}</small> {s[by]}</> : '—'}</span>
                 <span className="ofc-bar">
-                  <span style={{ width: `${(s.total / top) * 100}%` }} />
+                  <span style={{ width: `${(s[by] / top) * 100}%` }} />
                 </span>
               </button>
             </li>
@@ -292,7 +288,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
       )}
       {!list.length && <div className="ofc-nobody">Nobody by that name.</div>}
 
-      {opened && <Sheet standing={opened} art={view === 'wall' ? portrait(opened.officer) : null} name={name} onClose={() => setOpen(null)} onStep={step} />}
+      {opened && <Sheet standing={opened} by={by} art={view === 'wall' ? portrait(opened.officer) : null} name={name} onClose={() => setOpen(null)} onStep={step} />}
 
       <div className="ofc-corner">
         <span role="group" aria-label="View">
@@ -321,7 +317,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
           data={data}
           start={gameId ?? 659}
           name={name}
-          onSaved={(g) => (setSample(false), onChange(recorded.map((x) => (keyOf(x) === keyOf(g) ? g : x))))}
+          onSaved={(g) => onChange(recorded.map((x) => (keyOf(x) === keyOf(g) ? g : x)))}
           onClose={() => setEditing(false)}
         />
       )}

@@ -34,39 +34,27 @@ export interface Standing {
   officer: Officer;
   /** Their levels in every game, added up. */
   total: number;
-  /** 1 is the highest total; null before any level is in. */
+  /** Over the games they have a level in, to one decimal. */
+  average: number;
+  /** 1 is the highest by the chosen sort; null before any level is in. */
   rank: number | null;
   games: { game: OfficerGame; level: number | null }[];
   played: number;
 }
 
-/** Everyone, highest total first. */
-export function standings(data: OfficerGame[]): Standing[] {
+export type SortBy = 'total' | 'average';
+
+/** Everyone, highest first. */
+export function standings(data: OfficerGame[], by: SortBy = 'total'): Standing[] {
   const list = OFFICERS.map((officer): Standing => {
     const games = data.filter((g) => g.roster.includes(officer.id)).map((game) => ({ game, level: game.levels[officer.id] ?? null }));
     const total = games.reduce((n, g) => n + (g.level ?? 0), 0);
-    return { officer, total, rank: null, games, played: games.filter((g) => g.level).length };
+    const played = games.filter((g) => g.level).length;
+    return { officer, total, average: played ? Math.round((total / played) * 10) / 10 : 0, rank: null, games, played };
   });
-  list.sort((a, b) => b.total - a.total);
+  list.sort((a, b) => b[by] - a[by] || b.total - a.total);
   list.forEach((s, i) => {
-    if (s.total) s.rank = i && list[i - 1].total === s.total ? list[i - 1].rank : i + 1;
+    if (s.total) s.rank = i && list[i - 1][by] === s[by] ? list[i - 1].rank : i + 1;
   });
   return list;
-}
-
-/** Made-up levels, the same every time, to see the page filled in. Never saved. */
-export function sampleLevels(data: OfficerGame[]): OfficerGame[] {
-  // The final mixing matters: without it, similar ids get similar numbers.
-  const hash = (s: string) => {
-    let h = [...s].reduce((n, c) => Math.imul(n ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-    h = Math.imul(h ^ (h >>> 16), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    return ((h ^ (h >>> 16)) >>> 0) / 2 ** 32;
-  };
-  return data.map((g) => ({
-    ...g,
-    levels: Object.fromEntries(
-      OFFICERS.filter((o) => g.roster.includes(o.id) && hash(`${keyOf(g)}/${o.id}`) < 0.2 + 0.75 * hash(o.id)).map((o) => [o.id, Math.max(1, Math.round(99 * hash(`${o.id}/${keyOf(g)}`) * (0.3 + 0.7 * hash(o.id))))]),
-    ),
-  }));
 }

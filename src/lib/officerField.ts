@@ -11,7 +11,10 @@ import { FACTIONS, honour, portrait } from './officers';
 export type Hour = 'dawn' | 'day' | 'dusk' | 'night';
 export interface FieldBanner {
   officer: Officer;
+  /** Earns the gold. */
   total: number;
+  /** The number on the cloth, which also sets the height: the total or the average. */
+  level: number;
   /** Standing in the ranks, or sunk out of sight. */
   shown: boolean;
 }
@@ -75,7 +78,7 @@ function ground(x: number, z: number) {
 }
 
 /** Paints one banner's ink: seal, name in kanji, name in English, level. White on black; the shader does the colour. */
-function paint(ctx: CanvasRenderingContext2D, o: Officer, total: number, scale: number) {
+function paint(ctx: CanvasRenderingContext2D, o: Officer, level: number, scale: number) {
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, TW, TH);
@@ -108,9 +111,9 @@ function paint(ctx: CanvasRenderingContext2D, o: Officer, total: number, scale: 
   const lines = o.name.length > 11 && words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [o.name];
   ctx.font = "650 28px Inter, system-ui, sans-serif";
   lines.forEach((l, i) => ctx.fillText(l, TW / 2, 562 + (i - (lines.length - 1) / 2) * 31, 230));
-  if (total) {
+  if (level) {
     ctx.font = "800 50px Inter, system-ui, sans-serif";
-    ctx.fillText(String(total), TW / 2, 628);
+    ctx.fillText(String(level), TW / 2, 628);
   }
 }
 
@@ -119,6 +122,7 @@ interface Stand {
   layer: number;
   seed: number;
   total: number;
+  level: number;
   shown: boolean;
   delay: number;
   // Where it is and where it's going: distance and angle from the middle, pole height, how far it's sunk.
@@ -249,8 +253,8 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
   inkTex.generateMipmaps = true;
   inkTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const small = new OffscreenCanvas(TW, TH).getContext('2d', { willReadFrequently: true }) as unknown as CanvasRenderingContext2D;
-  const drawLayer = (i: number, total: number) => {
-    paint(small, officers[i], total, 1);
+  const drawLayer = (i: number, level: number) => {
+    paint(small, officers[i], level, 1);
     const px = small.getImageData(0, 0, TW, TH).data;
     for (let k = 0, o = i * TW * TH; k < TW * TH; k++) ink[o + k] = px[k * 4];
   };
@@ -467,7 +471,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
     `uniform vec3 uInk, uFog; void main(){ outColor = vec4(mix(uInk, uFog, .25), 1.); }`, { side: THREE.DoubleSide })), 2);
 
   // --- Who stands where ---------------------------------------------------------------
-  const stands: Stand[] = officers.map((o, layer) => ({ id: o.id, layer, seed: rand(), total: -1, shown: false, delay: 0, r: 24, a: 0, h: 3.7, s: 1, tr: 24, ta: 0, th: 3.7, ts: 1, lit: 0, x: 0, y: 0, z: 0 }));
+  const stands: Stand[] = officers.map((o, layer) => ({ id: o.id, layer, seed: rand(), total: 0, level: -1, shown: false, delay: 0, r: 24, a: 0, h: 3.7, s: 1, tr: 24, ta: 0, th: 3.7, ts: 1, lit: 0, x: 0, y: 0, z: 0 }));
   const byId = new Map(stands.map((s) => [s.id, s]));
   let focused: Stand | null = null;
   let hovered: Stand | null = null;
@@ -502,10 +506,10 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
       from += spans[k] + gap;
     });
     fit = shown.map((b) => byId.get(b.officer.id)!).map((s) => ({ x: Math.abs(s.tr * Math.sin(s.ta)) + 1.2, z: -s.tr * Math.cos(s.ta) }));
-    const top = Math.max(1, ...list.map((b) => b.total));
+    const top = Math.max(1, ...list.map((b) => b.level));
     for (const b of list) {
       const s = byId.get(b.officer.id)!;
-      s.th = 3.7 + 2.5 * Math.sqrt(b.total / top) * Math.min(1, 0.4 + b.total / 300);
+      s.th = 3.7 + 2.5 * Math.sqrt(b.level / top) * Math.min(1, 0.4 + b.total / 300);
       s.ts = b.shown ? 0 : 1;
       // Newcomers rise where they'll stand, not from where they last were.
       if (b.shown && s.s > 0.98) (s.r = s.tr), (s.a = s.ta);
@@ -587,7 +591,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
       s.x = s.r * Math.sin(s.a); s.z = -s.r * Math.cos(s.a);
       s.y = ground(s.x, s.z) - s.s * 9 + s.lit * 0.35;
       A.set([s.x, s.s > 0.985 ? -500 : s.y, s.z, s.a], s.layer * 4);
-      L.set([s.h, honour(Math.max(0, s.total)), s.seed, s.lit], s.layer * 4);
+      L.set([s.h, honour(s.total), s.seed, s.lit], s.layer * 4);
     }
     at.needsUpdate = look.needsUpdate = true;
     return busy;
@@ -722,9 +726,10 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
       let stale = false;
       for (const b of list) {
         const s = byId.get(b.officer.id)!;
-        if (s.total === b.total) continue;
         s.total = b.total;
-        drawLayer(s.layer, b.total);
+        if (s.level === b.level) continue;
+        s.level = b.level;
+        drawLayer(s.layer, b.level);
         stale = true;
       }
       if (stale) inkTex.needsUpdate = true;
@@ -734,7 +739,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
     focus(id) {
       focused = (id && byId.get(id)) || null;
       if (focused) {
-        paint(heroCtx, officers[focused.layer], focused.total, 3);
+        paint(heroCtx, officers[focused.layer], focused.level, 3);
         heroTex.needsUpdate = true;
         uHero.value = focused.layer;
         hover(null);
