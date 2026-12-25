@@ -81,9 +81,13 @@
   border: 1px solid var(--border); border-radius: 12px;
   background: linear-gradient(200deg, color-mix(in srgb, var(--d) 78%, transparent), rgb(13 15 21 / 0.93) 46%);
   backdrop-filter: blur(14px);
+  overflow: hidden;
   animation: ofc-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes ofc-in { from { transform: translateX(28px); opacity: 0; } }
+.ofc-art { flex: 0 1 270px; min-height: 120px; width: 100%; object-fit: cover; object-position: 50% 0; margin-top: 14px; -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); animation: ofc-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ofc-art + .ofc-sheet-tools + .ofc-side { margin-top: -18px; }
+.ofc-art ~ .ofc-games { flex: 1 1 0; }
 .ofc-sheet-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; }
 .ofc-page .ofc-sheet-tools button { width: 32px; height: 32px; padding: 0; font-size: 19px; line-height: 1; }
 .ofc-side { margin: 6px 0 0; font-weight: 650; color: var(--lit); }
@@ -149,6 +153,13 @@
   font-family: 'Yuji Boku Officers', 'Hiragino Mincho ProN', 'Yu Mincho', 'Songti SC', serif;
   font-size: 50px; text-shadow: 0 2px 3px rgb(0 0 0 / 0.35);
 }
+/* The officer in front of the cloth, their name down the edge. */
+.ofc-flag img { position: absolute; top: 14px; left: 50%; height: 218px; width: auto; max-width: none; transform: translateX(-50%); }
+.ofc-flag.art::after { content: ''; position: absolute; inset: 6px 0 0; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--d) 88%, transparent)), linear-gradient(90deg, color-mix(in srgb, var(--d) 72%, transparent), transparent 42%); }
+.ofc-flag.art .ofc-seal { z-index: 1; left: 9px; }
+.ofc-flag.art .ofc-kanji { position: absolute; z-index: 1; top: 42px; left: 10px; font-size: 21px; text-shadow: 0 0 5px var(--d), 0 1px 2px #000; }
+.ofc-flag.art .ofc-kanji.n5 { font-size: 18px; }
+.ofc-flag.art .ofc-kanji.n6 { font-size: 16px; }
 .ofc-kanji.n3 { font-size: 40px; }
 .ofc-kanji.n4 { font-size: 31px; }
 .ofc-kanji.n5 { font-size: 25px; }
@@ -183,6 +194,8 @@
   .ofc-corner { left: 10px; bottom: 10px; }
   .ofc-sheet { top: 48%; left: 8px; right: 8px; bottom: 8px; width: auto; padding: 14px 16px 8px; }
   .ofc-sheet h2 { font-size: 24px; margin-top: 2px; padding-right: 110px; }
+  .ofc-art { display: none; }
+  .ofc-art + .ofc-sheet-tools + .ofc-side { margin-top: 0; }
   .ofc-side { margin: 0; }
   .ofc-big { margin: 6px 0 8px; }
   .ofc-big b { font-size: 44px; }

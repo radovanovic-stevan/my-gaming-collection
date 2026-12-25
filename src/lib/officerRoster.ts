@@ -178,7 +178,7 @@ export const OFFICERS: Officer[] = [
   row('achilles', 'Achilles', 'アキレウス', 'myth'),
   row('ares', 'Ares', 'アレス', 'myth'),
   row('athena', 'Athena', 'アテナ', 'myth'),
-  row('diamondback', 'Diamondback', '蛇', 'myth'),
+  row('diamondback', 'Diamondback', '蛟', 'myth'),
   row('joan-of-arc', 'Joan of Arc', 'ジャンヌ', 'myth'),
   row('loki', 'Loki', 'ロキ', 'myth'),
   row('odin', 'Odin', 'オーディン', 'myth'),

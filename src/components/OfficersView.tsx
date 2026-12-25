@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../types';
 import { api } from '../lib/api';
-import { FACTIONS, HONOURS, honour, keyOf, sampleLevels, standings, type OfficerGame, type Standing } from '../lib/officers';
+import { FACTIONS, HONOURS, honour, keyOf, portrait, sampleLevels, standings, type OfficerGame, type Standing } from '../lib/officers';
 import type { Hour } from '../lib/officerField';
 import { OFFICERS, type Faction, type Officer } from '../lib/officerRoster';
 import '../officers.css';
@@ -20,8 +20,10 @@ const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 /** An officer's war banner: their name, brushed on their side's colours. */
 function Banner({ officer, total }: { officer: Officer; total: number }) {
   const seal = FACTIONS.find((f) => f.id === officer.faction)!.kanji;
+  const art = portrait(officer);
   return (
-    <span className={`ofc-flag f-${officer.faction} h${honour(total)}`} aria-hidden="true">
+    <span className={`ofc-flag f-${officer.faction} h${honour(total)} ${art ? 'art' : ''}`} aria-hidden="true">
+      {art && <img src={art} alt="" loading="lazy" decoding="async" />}
       <span className="ofc-seal">{seal}</span>
       <span className={`ofc-kanji n${Math.min(6, [...officer.kanji].length)}`}>{officer.kanji}</span>
     </span>
@@ -29,13 +31,14 @@ function Banner({ officer, total }: { officer: Officer; total: number }) {
 }
 
 /** One officer: total, rank, and their level in each game they're in. */
-function Sheet({ standing, name, onClose, onStep }: { standing: Standing; name: (g: OfficerGame) => string; onClose: () => void; onStep: (by: number) => void }) {
+function Sheet({ standing, art, name, onClose, onStep }: { standing: Standing; art: string | null; name: (g: OfficerGame) => string; onClose: () => void; onStep: (by: number) => void }) {
   const { officer, total, rank, games, played } = standing;
   const best = Math.max(1, ...games.map((g) => g.level ?? 0));
   const next = HONOURS.find((h) => h > total);
   const prev = HONOURS.filter((h) => h <= total).pop() ?? 0;
   return (
     <aside className={`ofc-sheet f-${officer.faction}`} aria-label={officer.name}>
+      {art && <img className="ofc-art" key={art} src={art} alt="" />}
       <div className="ofc-sheet-tools">
         <button onClick={() => onStep(-1)} aria-label="Previous officer">‹</button>
         <button onClick={() => onStep(1)} aria-label="Next officer">›</button>
@@ -289,7 +292,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
       )}
       {!list.length && <div className="ofc-nobody">Nobody by that name.</div>}
 
-      {opened && <Sheet standing={opened} name={name} onClose={() => setOpen(null)} onStep={step} />}
+      {opened && <Sheet standing={opened} art={view === 'wall' ? portrait(opened.officer) : null} name={name} onClose={() => setOpen(null)} onStep={step} />}
 
       <div className="ofc-corner">
         <span role="group" aria-label="View">

@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import type { Faction, Officer } from './officerRoster';
-import { FACTIONS, honour } from './officers';
+import { FACTIONS, honour, portrait } from './officers';
 
 /*
  * The field: a war banner for everyone, planted in ranks on a hillside. Everything in it is drawn by the shaders
- * below; there are no image or model files. Colours are display values throughout, so the renderer must not
+ * below, except the officer who steps out beside an opened banner: that's a picture. Colours are display values throughout, so the renderer must not
  * convert them. Light never pulses: all the movement comes from wind.
  */
 
@@ -386,6 +386,53 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
     `in vec2 vUv; void main(){ vec2 q = (vUv - vec2(.5, .62)) * 2.; outColor = vec4(0., 0., 0., .42 * exp(-dot(q, q) * 4.)); }`,
     { transparent: true, depthWrite: false })), 1);
 
+  // --- The officer beside the opened banner -----------------------------------------
+  const uArt: { value: THREE.Texture | null } = { value: null };
+  const uShow = { value: 0 };
+  const figure = add(new THREE.Mesh(new THREE.PlaneGeometry(538 / 460, 1), shader(
+    `out vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    `in vec2 vUv; uniform sampler2D uArt; uniform float uShow, uLight; uniform vec3 uFog;
+     void main(){
+       vec4 t = texture(uArt, vUv);
+       // They're up in the air with the banner, so their feet are lost in the mist.
+       float a = uShow * smoothstep(.0, .2, vUv.y);
+       outColor = vec4(mix(t.rgb * mix(.8, 1.06, uLight), uFog * t.a, .04 + .3 * (1. - smoothstep(.0, .34, vUv.y))), t.a) * a;
+     }`, { transparent: true, premultipliedAlpha: true, depthWrite: false, depthTest: false }, { uArt, uShow })), 4);
+  figure.visible = false;
+  let posed: Stand | null = null;
+  let ready = false;
+  const loader = new THREE.TextureLoader();
+  function pose(s: Stand | null) {
+    posed = s;
+    ready = false;
+    const url = s && portrait(officers[s.layer]);
+    if (!url) return;
+    loader.load(url, (t) => {
+      if (posed !== s || gone) return t.dispose();
+      t.premultiplyAlpha = true;
+      t.anisotropy = inkTex.anisotropy;
+      uArt.value?.dispose();
+      uArt.value = t;
+      ready = true;
+      wake();
+    });
+  }
+  /** One leaves before the next arrives. */
+  function present(dt: number) {
+    const goal = ready && posed === focused ? 1 : 0;
+    uShow.value += (goal - uShow.value) * ease(dt, goal ? 3.2 : 9);
+    if (Math.abs(goal - uShow.value) > 0.01) wake(200);
+    if (posed !== focused && uShow.value < 0.02) { uShow.value = 0; pose(focused); }
+    figure.visible = uShow.value > 0.004;
+    if (!figure.visible || !posed) return;
+    const wide = width > 760;
+    const tall = wide ? 4.5 : 3.5;
+    const x = (wide ? -1.95 : -1.2) - (1 - uShow.value) * 0.5;
+    figure.scale.setScalar(tall);
+    figure.rotation.y = -posed.a;
+    figure.position.set(posed.x + Math.cos(posed.a) * x - Math.sin(posed.a) * 0.5, posed.y + posed.h - (wide ? 1.95 : 2.05), posed.z + Math.sin(posed.a) * x + Math.cos(posed.a) * 0.5);
+  }
+
   // --- In the air: snow, petals, seeds or leaves, by the season --------------------
   const season = Math.floor(((new Date().getMonth() + 1) % 12) / 3);
   const motes = new THREE.BufferGeometry();
@@ -489,7 +536,10 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
       const nx = -Math.sin(s.ta), nz = Math.cos(s.ta), rx = Math.cos(s.ta), rz = Math.sin(s.ta);
       const x = s.tr * Math.sin(s.ta), z = -s.tr * Math.cos(s.ta);
       // Room for the sheet: beside the banner on a wide screen, under it on a narrow one.
-      const off = wide ? Math.min(back * tanH * 0.42, 2.6) : 0;
+      // And, with a portrait, for the officer on the banner's left.
+      const beside = portrait(officers[s.layer]) ? 1 : 0;
+      const sheet = Math.min(400, width * 0.42) + 32;
+      const off = wide ? (sheet / width) * back * tanH - beside * 1.25 : beside * -0.8;
       const drop = wide ? 0 : -1.9;
       wantAim.set(x + rx * off, y + drop, z + rz * off);
       wantEye.set(x + rx * (off + mouse.x * 0.25) + nx * back, y + drop + 0.1 - mouse.y * 0.15, z + rz * (off + mouse.x * 0.25) + nz * back);
@@ -550,6 +600,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
   }
 
   let frame = 0;
+  let gone = false;
   let last = 0;
   let awake = 0;
   let onScreen = true;
@@ -564,6 +615,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
     if (!still) U.uTime.value += dt;
     if (turn < 1) { turn = still ? 1 : Math.min(1, turn + dt / 2.2); colour(); wake(200); }
     if (move(dt)) wake(200);
+    present(dt);
     plan();
     const k = ease(dt, focused ? 2.6 : 3);
     if (eye.distanceTo(wantEye) > 0.02) wake(120);
@@ -700,6 +752,8 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
     },
     home() { view.pan = 0; view.zoom = 1; wake(2000); },
     dispose() {
+      gone = true;
+      uArt.value?.dispose();
       cancelAnimationFrame(frame);
       size.disconnect();
       seen.disconnect();

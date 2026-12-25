@@ -1,3 +1,4 @@
+import { imageUrl } from './format';
 import { OFFICERS, type Faction, type Officer } from './officerRoster';
 
 /** One set of levels: an entry of public/data/officers.json. */
@@ -21,6 +22,9 @@ export const FACTIONS: { id: Faction; name: string; kanji: string }[] = [
   { id: 'sengoku', name: 'Samurai', kanji: '戦' },
   { id: 'myth', name: 'Orochi', kanji: '蛇' },
 ];
+
+/** Koei's own art, cut out on a 538x460 sheet. The Orochi 4 site has everyone but Loki, whom it keeps a secret. */
+export const portrait = (o: Officer) => (o.id === 'loki' ? null : imageUrl(`officer-${o.id}.webp`));
 
 /** Total levels at which a banner gets its next bit of gold. */
 export const HONOURS = [1, 50, 150, 300, 500];

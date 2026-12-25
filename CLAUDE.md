@@ -11,7 +11,7 @@ GitHub Pages at collection.stevan.co.rs. The README is only the cards described 
   by hand; the launcher overwrites it.
 - `npm run import:awards` would overwrite `gotm.json`/`gotc.json` from old spreadsheet exports (it refuses
   without `--force`); the JSON files are the source of truth now. `npm run import:tsv` rebuilds `games.json`.
-- Image names: `<id>-<hash>.<ext>` for games; `gallery-`, `console-`, `vinyl-` and `blog-` prefixes for the rest.
+- Image names: `<id>-<hash>.<ext>` for games; `gallery-`, `console-`, `vinyl-`, `blog-` and `officer-` prefixes for the rest.
 - Game of the Month, awards, gallery and launcher entries point to games by title and platform, not by id
   (`createLinker` in `src/lib/links.ts`, `matchLauncherGames` in `src/lib/castingADream.ts`). Renaming a game
   can quietly unlink it.
