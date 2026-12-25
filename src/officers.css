@@ -186,7 +186,7 @@
 @media (max-width: 760px) {
   .ofc-page { height: calc(100dvh - 90px); }
   .ofc-controls { padding: 10px 10px 0; }
-  .ofc-page .ofc-bar-top h2 { font-size: 19px; }
+  .ofc-page .ofc-bar-top h2 { font-size: 17px; }
   .ofc-page .ofc-bar-top input[type='search'] { flex: 1; width: 120px; }
   .ofc-bar-top select { flex: 1; min-width: 105px; }
   .ofc-factions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }

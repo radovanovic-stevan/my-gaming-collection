@@ -242,7 +242,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
 
       <div className="ofc-controls">
         <div className="ofc-bar-top">
-          <h2>Koei Officers</h2>
+          <h2>Musou Officers</h2>
           <input type="search" placeholder="Search" aria-label="Search officers" value={search} onChange={(e) => (setSearch(e.target.value), setOpen(null))} />
           <select aria-label="Game" value={gameId ?? ''} onChange={(e) => (setGameId(e.target.value ? Number(e.target.value) : null), setOpen(null))}>
             <option value="">All games</option>
