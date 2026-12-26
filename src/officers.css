@@ -103,6 +103,10 @@
 @keyframes ofc-row { from { transform: translateX(14px); opacity: 0; } }
 .ofc-games .none { color: var(--fg-muted); }
 .ofc-lv { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ofc-page input.ofc-lv { align-self: center; width: 62px; height: 28px; margin: -3px 0 2px; padding: 0 9px; text-align: right; background: rgb(240 226 196 / 0.07); }
+.ofc-page input.ofc-lv:hover { border-color: rgb(240 226 196 / 0.42); }
+.ofc-page input.ofc-lv[aria-invalid='true'] { border-color: #f0845a; }
+.ofc-games .ofc-error { grid-column: 1 / -1; }
 .none .ofc-lv { font-weight: 400; }
 .ofc-games .ofc-bar { grid-column: 1 / -1; }
 .ofc-bar { display: block; height: 4px; border-radius: 4px; overflow: hidden; background: rgb(240 226 196 / 0.13); }
@@ -112,6 +116,7 @@
 .ofc-page.wall { display: flex; flex-direction: column; }
 .ofc-wall { list-style: none; flex: 1; min-height: 0; overflow-y: auto; margin: 14px 0 0; padding: 6px 16px 70px; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 22px 14px; align-content: start; }
 .wall.opened .ofc-wall, .wall.opened .ofc-controls { padding-right: calc(min(400px, 42%) + 32px); }
+.wall.opened .ofc-bar-top select:not(.ofc-sort) { flex: 1 1 105px; width: 0; }
 .ofc-wall li { content-visibility: auto; contain-intrinsic-size: 130px 262px; }
 .ofc-page .ofc-card { width: 100%; display: grid; grid-template-columns: 1fr; gap: 3px; padding: 4px; border: 0; background: none; color: var(--fg); text-align: center; }
 .ofc-card .ofc-flag { transition: transform 0.25s ease; }

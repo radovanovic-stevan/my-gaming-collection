@@ -267,6 +267,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
   heroTex.flipY = false;
   heroTex.anisotropy = inkTex.anisotropy;
   const uHero = { value: -1 };
+  const sharpen = (s: Stand) => { paint(heroCtx, officers[s.layer], s.level, 3); heroTex.needsUpdate = true; };
 
   // aAt: base of the pole and its angle. aLook: pole height, honours, seed, how lit. aWho: layer, faction.
   const at = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(THREE.DynamicDrawUsage);
@@ -731,6 +732,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
         s.level = b.level;
         drawLayer(s.layer, b.level);
         stale = true;
+        if (s === focused) sharpen(s);
       }
       if (stale) inkTex.needsUpdate = true;
       form(list);
@@ -739,8 +741,7 @@ export async function createField(canvas: HTMLCanvasElement, officers: Officer[]
     focus(id) {
       focused = (id && byId.get(id)) || null;
       if (focused) {
-        paint(heroCtx, officers[focused.layer], focused.level, 3);
-        heroTex.needsUpdate = true;
+        sharpen(focused);
         uHero.value = focused.layer;
         hover(null);
       }

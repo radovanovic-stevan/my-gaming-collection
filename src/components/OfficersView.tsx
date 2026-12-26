@@ -30,8 +30,58 @@ function Banner({ officer, total }: { officer: Officer; total: number }) {
   );
 }
 
+/** A level that's typed over in place. Enter saves and goes to the next game, leaving the box saves too, Escape puts it back. */
+function LevelBox({ level, label, onSave }: { level: number | null; label: string; onSave: (level: number | null) => Promise<void> }) {
+  const was = level ? String(level) : '';
+  const [text, setText] = useState(was);
+  const [error, setError] = useState<string | null>(null);
+  const dropped = useRef(false);
+  useEffect(() => setText(was), [was]);
+
+  const save = async () => {
+    if (dropped.current) return void (dropped.current = false);
+    const typed = text.trim();
+    if (typed === was) return setError(null);
+    if (typed && !/^[1-9]\d*$/.test(typed)) return setError('A level is a whole number from 1 up.');
+    setError(null);
+    try {
+      await onSave(typed ? Number(typed) : null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+  return (
+    <>
+      <input
+        className="ofc-lv"
+        inputMode="numeric"
+        placeholder="—"
+        aria-label={label}
+        aria-invalid={!!error}
+        value={text}
+        onFocus={(e) => e.target.select()}
+        onChange={(e) => setText(e.target.value)}
+        onBlur={save}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            dropped.current = true;
+            setText(was);
+            setError(null);
+            e.currentTarget.blur();
+          } else if (e.key === 'Enter') {
+            const all = [...e.currentTarget.closest('.ofc-games')!.querySelectorAll('input')];
+            (all[all.indexOf(e.currentTarget) + 1] ?? e.currentTarget).focus();
+            if (document.activeElement === e.currentTarget) e.currentTarget.blur();
+          }
+        }}
+      />
+      {error && <span className="ofc-error" role="alert">{error}</span>}
+    </>
+  );
+}
+
 /** One officer: total, rank, and their level in each game they're in. */
-function Sheet({ standing, by, art, name, onClose, onStep }: { standing: Standing; by: SortBy; art: string | null; name: (g: OfficerGame) => string; onClose: () => void; onStep: (by: number) => void }) {
+function Sheet({ standing, by, art, name, onLevel, onClose, onStep }: { standing: Standing; by: SortBy; art: string | null; name: (g: OfficerGame) => string; onLevel?: (g: OfficerGame, level: number | null) => Promise<void>; onClose: () => void; onStep: (by: number) => void }) {
   const { officer, total, average, rank, games, played } = standing;
   const best = Math.max(1, ...games.map((g) => g.level ?? 0));
   const next = HONOURS.find((h) => h > total);
@@ -65,7 +115,7 @@ function Sheet({ standing, by, art, name, onClose, onStep }: { standing: Standin
         {games.map(({ game, level }, i) => (
           <li key={keyOf(game)} className={level ? '' : 'none'} style={{ '--i': i } as React.CSSProperties}>
             <span className="ofc-game-name">{name(game)}</span>
-            <span className="ofc-lv">{level ?? '—'}</span>
+            {onLevel ? <LevelBox level={level} label={`Level in ${name(game)}`} onSave={(l) => onLevel(game, l)} /> : <span className="ofc-lv">{level ?? '—'}</span>}
             <span className="ofc-bar">
               <span style={{ width: `${((level ?? 0) / best) * 100}%` }} />
             </span>
@@ -211,6 +261,22 @@ export default function OfficersView({ data: recorded, games, editable, onChange
   const opened = list.find((s) => s.officer.id === open);
   const fail = useCallback(() => setView('wall'), []);
 
+  // One at a time, each on top of the one before, so quick typing can't lose a level.
+  const latest = useRef(recorded);
+  latest.current = recorded;
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const put = (g: OfficerGame) => onChange((latest.current = latest.current.map((x) => (keyOf(x) === keyOf(g) ? g : x))));
+  const saveLevel = (officer: string, g: OfficerGame, level: number | null) => {
+    const saving = queue.current.then(async () => {
+      const levels = { ...latest.current.find((x) => keyOf(x) === keyOf(g))!.levels };
+      if (level) levels[officer] = level;
+      else delete levels[officer];
+      put(await api.saveOfficers(keyOf(g), levels));
+    });
+    queue.current = saving.catch(() => {});
+    return saving;
+  };
+
   const step = useCallback(
     (by: number) => {
       if (!list.length) return;
@@ -288,7 +354,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
       )}
       {!list.length && <div className="ofc-nobody">Nobody by that name.</div>}
 
-      {opened && <Sheet standing={opened} by={by} art={view === 'wall' ? portrait(opened.officer) : null} name={name} onClose={() => setOpen(null)} onStep={step} />}
+      {opened && <Sheet standing={opened} by={by} art={view === 'wall' ? portrait(opened.officer) : null} name={name} onLevel={editable ? (g, l) => saveLevel(opened.officer.id, g, l) : undefined} onClose={() => setOpen(null)} onStep={step} />}
 
       <div className="ofc-corner">
         <span role="group" aria-label="View">
@@ -317,7 +383,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
           data={data}
           start={gameId ?? 659}
           name={name}
-          onSaved={(g) => onChange(recorded.map((x) => (keyOf(x) === keyOf(g) ? g : x)))}
+          onSaved={put}
           onClose={() => setEditing(false)}
         />
       )}
