@@ -497,14 +497,25 @@
      "platforms": [
       "PS3",
       "X360",
-      "Wii U",
-      "PS4",
-      "VITA",
-      "XB1",
-      "PC",
-      "Switch"
+      "PSP",
+      "Wii U"
      ],
-     "note": "Later as Hyper, Ultimate and the Switch Definitive Edition"
+     "note": "Hyper on the Wii U"
+    },
+    {
+     "title": "Warriors Orochi 3 Ultimate",
+     "year": 2013,
+     "platforms": [
+      "PS3",
+      "VITA",
+      "PS4",
+      "XB1",
+      "Switch",
+      "PC"
+     ],
+     "aliases": [
+      "Warriors Orochi 3 Ultimate Definitive Edition"
+     ]
     },
     {
      "title": "Warriors All-Stars",
@@ -524,8 +535,17 @@
       "Switch",
       "XB1",
       "PC"
-     ],
-     "note": "Ultimate followed in 2020"
+     ]
+    },
+    {
+     "title": "Warriors Orochi 4 Ultimate",
+     "year": 2019,
+     "platforms": [
+      "PS4",
+      "Switch",
+      "XB1",
+      "PC"
+     ]
     }
    ]
   },
