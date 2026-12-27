@@ -3,7 +3,7 @@
  "kanji": "無双",
  "mark": "無",
  "eyebrow": "Omega Force · Koei Tecmo",
- "note": "Every Musou game Omega Force has made: the Warriors line, the crossovers built on it, and Kessen and Dynasty Tactics. Digital-only releases are left out — there's nothing to put on a shelf.",
+ "note": "Every Musou game Omega Force has made: the Warriors line and the crossovers built on it, then Kessen and Dynasty Tactics, and the studio's other games. Digital-only releases are left out — there's nothing to put on a shelf.",
  "series": [
   {
    "id": "dynasty",
@@ -797,6 +797,182 @@
      "year": 2003,
      "platforms": [
       "PS2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "omega",
+   "kanji": "ω-Force",
+   "name": "Also from Omega Force",
+   "note": "The same studio, away from the Musou",
+   "games": [
+    {
+     "title": "Enigma",
+     "year": 1998,
+     "platforms": [
+      "PS1"
+     ],
+     "jp": true,
+     "note": "An adventure game"
+    },
+    {
+     "title": "Destrega",
+     "year": 1998,
+     "platforms": [
+      "PS1"
+     ],
+     "note": "An arena fighter with ranged magic"
+    },
+    {
+     "title": "WinBack",
+     "year": 1999,
+     "platforms": [
+      "N64",
+      "PS2"
+     ],
+     "aliases": [
+      "WinBack: Covert Operations",
+      "Operation WinBack"
+     ],
+     "note": "A cover shooter"
+    },
+    {
+     "title": "Bladestorm: The Hundred Years' War",
+     "year": 2007,
+     "platforms": [
+      "PS3",
+      "X360"
+     ]
+    },
+    {
+     "title": "Saihai no Yukue",
+     "year": 2008,
+     "platforms": [
+      "NDS"
+     ],
+     "jp": true,
+     "note": "An adventure game about Sekigahara"
+    },
+    {
+     "title": "Trinity: Souls of Zill O'll",
+     "year": 2010,
+     "platforms": [
+      "PS3"
+     ]
+    },
+    {
+     "title": "Toukiden: The Age of Demons",
+     "year": 2013,
+     "platforms": [
+      "PSP",
+      "VITA"
+     ]
+    },
+    {
+     "title": "Toukiden: Kiwami",
+     "year": 2014,
+     "platforms": [
+      "PSP",
+      "VITA",
+      "PS4",
+      "PC"
+     ]
+    },
+    {
+     "title": "Bladestorm: Nightmare",
+     "year": 2015,
+     "platforms": [
+      "PS3",
+      "PS4",
+      "XB1",
+      "PC"
+     ]
+    },
+    {
+     "title": "Attack on Titan",
+     "year": 2016,
+     "platforms": [
+      "PS3",
+      "PS4",
+      "VITA",
+      "XB1",
+      "PC"
+     ],
+     "aliases": [
+      "A.O.T. Wings of Freedom",
+      "Attack on Titan: Wings of Freedom"
+     ]
+    },
+    {
+     "title": "Toukiden 2",
+     "year": 2016,
+     "platforms": [
+      "PS3",
+      "PS4",
+      "VITA",
+      "PC"
+     ]
+    },
+    {
+     "title": "Attack on Titan 2",
+     "year": 2018,
+     "platforms": [
+      "PS4",
+      "VITA",
+      "Switch",
+      "XB1",
+      "PC"
+     ],
+     "aliases": [
+      "A.O.T. 2"
+     ]
+    },
+    {
+     "title": "Attack on Titan 2: Final Battle",
+     "year": 2019,
+     "platforms": [
+      "PS4",
+      "Switch",
+      "XB1",
+      "PC"
+     ],
+     "aliases": [
+      "A.O.T. 2: Final Battle"
+     ]
+    },
+    {
+     "title": "Wild Hearts",
+     "year": 2023,
+     "platforms": [
+      "PS5",
+      "XSX",
+      "PC",
+      "Switch 2"
+     ],
+     "aliases": [
+      "Wild Hearts S"
+     ],
+     "note": "Wild Hearts S on the Switch 2"
+    },
+    {
+     "title": "Fate/Samurai Remnant",
+     "year": 2023,
+     "platforms": [
+      "PS4",
+      "PS5",
+      "Switch",
+      "PC"
+     ]
+    },
+    {
+     "title": "Attack on Titan 3",
+     "year": 2026,
+     "platforms": [
+      "PS5",
+      "XSX",
+      "Switch 2",
+      "PC"
      ]
     }
    ]
