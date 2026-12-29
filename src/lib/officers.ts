@@ -8,6 +8,26 @@ export interface OfficerGame {
   /** The ids of everyone playable in any of them. */
   roster: string[];
   levels: Record<string, number>;
+  /**
+   * For a game with ranks that count down to 1 (MAX): the rank everyone starts at. `levels` still counts up,
+   * so with 16 ranks, rank 16 is stored as 1 and MAX as 16.
+   */
+  ranks?: number;
+}
+
+/** A level as its game shows it: the number, or the rank it stands for. */
+export const showLevel = (g: OfficerGame, level: number) => (!g.ranks ? String(level) : level === g.ranks ? 'MAX' : String(g.ranks + 1 - level));
+
+/** The level for what was typed, as the game shows it; throws if the game has no such level. */
+export function readLevel(g: OfficerGame, typed: string): number {
+  const text = typed.trim();
+  if (!g.ranks) {
+    if (!/^[1-9]\d*$/.test(text)) throw new Error('A level is a whole number from 1 up.');
+    return Number(text);
+  }
+  const rank = /^max$/i.test(text) ? 1 : /^\d+$/.test(text) ? Number(text) : 0;
+  if (rank < 1 || rank > g.ranks) throw new Error(`A rank is ${g.ranks} down to 1, or MAX.`);
+  return g.ranks + 1 - rank;
 }
 
 /** What an entry is known by, in the API and in the page. */

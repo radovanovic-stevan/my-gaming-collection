@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../types';
 import { api } from '../lib/api';
-import { FACTIONS, HONOURS, honour, keyOf, portrait, standings, type OfficerGame, type SortBy, type Standing } from '../lib/officers';
+import { FACTIONS, HONOURS, honour, keyOf, portrait, readLevel, showLevel, standings, type OfficerGame, type SortBy, type Standing } from '../lib/officers';
 import type { Hour } from '../lib/officerField';
 import { OFFICERS, type Faction, type Officer } from '../lib/officerRoster';
 import '../officers.css';
@@ -31,8 +31,8 @@ function Banner({ officer, total }: { officer: Officer; total: number }) {
 }
 
 /** A level that's typed over in place. Enter saves and goes to the next game, leaving the box saves too, Escape puts it back. */
-function LevelBox({ level, label, onSave }: { level: number | null; label: string; onSave: (level: number | null) => Promise<void> }) {
-  const was = level ? String(level) : '';
+function LevelBox({ game, level, label, onSave }: { game: OfficerGame; level: number | null; label: string; onSave: (level: number | null) => Promise<void> }) {
+  const was = level ? showLevel(game, level) : '';
   const [text, setText] = useState(was);
   const [error, setError] = useState<string | null>(null);
   const dropped = useRef(false);
@@ -42,10 +42,9 @@ function LevelBox({ level, label, onSave }: { level: number | null; label: strin
     if (dropped.current) return void (dropped.current = false);
     const typed = text.trim();
     if (typed === was) return setError(null);
-    if (typed && !/^[1-9]\d*$/.test(typed)) return setError('A level is a whole number from 1 up.');
     setError(null);
     try {
-      await onSave(typed ? Number(typed) : null);
+      await onSave(typed ? readLevel(game, typed) : null);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -54,7 +53,7 @@ function LevelBox({ level, label, onSave }: { level: number | null; label: strin
     <>
       <input
         className="ofc-lv"
-        inputMode="numeric"
+        inputMode={game.ranks ? 'text' : 'numeric'}
         placeholder="—"
         aria-label={label}
         aria-invalid={!!error}
@@ -114,8 +113,8 @@ function Sheet({ standing, by, art, name, onLevel, onClose, onStep }: { standing
       <ul className="ofc-games" key={`${officer.id}-games`}>
         {games.map(({ game, level }, i) => (
           <li key={keyOf(game)} className={level ? '' : 'none'} style={{ '--i': i } as React.CSSProperties}>
-            <span className="ofc-game-name">{name(game)}</span>
-            {onLevel ? <LevelBox level={level} label={`Level in ${name(game)}`} onSave={(l) => onLevel(game, l)} /> : <span className="ofc-lv">{level ?? '—'}</span>}
+            <span className="ofc-game-name">{name(game)}{game.ranks && <small> rank</small>}</span>
+            {onLevel ? <LevelBox game={game} level={level} label={`${game.ranks ? 'Rank' : 'Level'} in ${name(game)}`} onSave={(l) => onLevel(game, l)} /> : <span className="ofc-lv">{level ? showLevel(game, level) : '—'}</span>}
             <span className="ofc-bar">
               <span style={{ width: `${((level ?? 0) / best) * 100}%` }} />
             </span>
@@ -126,11 +125,14 @@ function Sheet({ standing, by, art, name, onLevel, onClose, onStep }: { standing
   );
 }
 
+/** A game's levels as text for the boxes. */
+const drafted = (g: OfficerGame) => Object.fromEntries(Object.entries(g.levels).map(([k, v]) => [k, showLevel(g, v)]));
+
 /** Every officer of one game with a box for the level: type, Enter, next. */
 function LevelEditor({ data, start, name, onSaved, onClose }: { data: OfficerGame[]; start: number; name: (g: OfficerGame) => string; onSaved: (g: OfficerGame) => void; onClose: () => void }) {
   const [id, setId] = useState(start);
   const game = data.find((g) => keyOf(g) === id)!;
-  const [draft, setDraft] = useState<Record<string, string>>(() => Object.fromEntries(Object.entries(game.levels).map(([k, v]) => [k, String(v)])));
+  const [draft, setDraft] = useState<Record<string, string>>(() => drafted(game));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -139,7 +141,7 @@ function LevelEditor({ data, start, name, onSaved, onClose }: { data: OfficerGam
     if (dirty && !confirm('Discard the levels you haven\'t saved?')) return;
     const g = data.find((x) => keyOf(x) === next)!;
     setId(next);
-    setDraft(Object.fromEntries(Object.entries(g.levels).map(([k, v]) => [k, String(v)])));
+    setDraft(drafted(g));
     setDirty(false);
     setError(null);
   };
@@ -147,7 +149,14 @@ function LevelEditor({ data, start, name, onSaved, onClose }: { data: OfficerGam
     setBusy(true);
     setError(null);
     try {
-      const levels = Object.fromEntries(Object.entries(draft).filter(([, v]) => v.trim()).map(([k, v]) => [k, Number(v)]));
+      const levelOf = (officer: string, typed: string) => {
+        try {
+          return readLevel(game, typed);
+        } catch (e) {
+          throw new Error(`${OFFICERS.find((o) => o.id === officer)!.name}: ${(e as Error).message}`);
+        }
+      };
+      const levels = Object.fromEntries(Object.entries(draft).filter(([, v]) => v.trim()).map(([k, v]) => [k, levelOf(k, v)]));
       onSaved(await api.saveOfficers(id, levels));
       setDirty(false);
     } catch (e) {
@@ -194,7 +203,7 @@ function LevelEditor({ data, start, name, onSaved, onClose }: { data: OfficerGam
               {list.map((o) => (
                 <label key={o.id}>
                   {o.name}
-                  <input inputMode="numeric" value={draft[o.id] ?? ''} onKeyDown={next} onChange={(e) => (setDraft({ ...draft, [o.id]: e.target.value }), setDirty(true))} />
+                  <input inputMode={game.ranks ? 'text' : 'numeric'} value={draft[o.id] ?? ''} onKeyDown={next} onChange={(e) => (setDraft({ ...draft, [o.id]: e.target.value }), setDirty(true))} />
                 </label>
               ))}
             </fieldset>
