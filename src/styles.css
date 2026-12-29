@@ -2906,20 +2906,12 @@ button.issue:hover {
   }
 }
 
-.series-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
 .series-grid.with-covers {
   columns: auto;
 }
 
 .with-covers .series-card {
   break-inside: auto;
-  scroll-margin-top: 12px;
 }
 
 .cover-wall {

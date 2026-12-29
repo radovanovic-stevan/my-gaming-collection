@@ -198,16 +198,6 @@ export function ChecklistView({ slug, data, issues, editable, onChange, focus, o
 
       {filtering && visible.length === 0 && <p className="empty">No issues match.</p>}
 
-      {look === 'covers' && visible.length > 1 && (
-        <nav className="series-jump" aria-label="Series">
-          {visible.map((s) => (
-            <button key={s.id} className="chip" onClick={() => document.getElementById(`series-${s.id}`)?.scrollIntoView({ block: 'start' })}>
-              {s.name}
-            </button>
-          ))}
-        </nav>
-      )}
-
       <ul className={`series-grid ${look === 'covers' ? 'with-covers' : ''}`}>
         {visible.map((s) => {
           const index = data.series.indexOf(s);
