@@ -101,3 +101,26 @@
   .tr-bar > .btn { order: 3; }
   .tr-month > ul > li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* --- The screensaver's trophy pop-up: one slow slide in and out, no flash --- */
+.ss-trophy { --bronze: #d08a55; --silver: #b4bec9; --gold: #ffc94d; --platinum: #9cc8f5; position: absolute; z-index: 3; top: 14px; right: 16px; display: flex; align-items: center; gap: clamp(10px, 1.1vw, 18px); max-width: min(78%, 34vw + 160px); padding: clamp(8px, 0.8vw, 14px) clamp(16px, 1.6vw, 28px) clamp(8px, 0.8vw, 14px) clamp(8px, 0.8vw, 14px); border: 1px solid rgb(255 255 255 / 0.14); border-radius: 14px; background: rgb(12 12 16 / 0.82); color: #f2f0ea; pointer-events: none; animation: ss-trophy 8s ease-in-out both; }
+.ss-trophy img { flex: none; width: clamp(40px, 4vw, 68px); height: clamp(40px, 4vw, 68px); object-fit: contain; border-radius: 8px; }
+.ss-trophy > div { min-width: 0; display: grid; gap: 1px; }
+.ss-trophy span { font-size: clamp(11px, 1vw, 16px); opacity: 0.7; }
+.ss-trophy strong { font-size: clamp(14px, 1.4vw, 23px); line-height: 1.25; }
+/* Under the channel mark, where there's no room beside it. */
+@media (max-width: 760px) {
+  .ss-trophy { top: 52px; max-width: calc(100% - 32px); }
+}
+@keyframes ss-trophy {
+  0% { opacity: 0; transform: translateX(48px); }
+  12%, 86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(48px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-trophy { animation-name: ss-trophy-still; }
+}
+@keyframes ss-trophy-still {
+  0%, 100% { opacity: 0; }
+  12%, 86% { opacity: 1; }
+}

@@ -2,12 +2,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game, GotmMonth, PlayStatus } from '../types';
 import { band } from '../lib/bands';
 import { coverUrl } from '../lib/format';
+import type { PsnTrophies, TrophyLists } from '../lib/trophies';
+import ScreensaverTrophy from './ScreensaverTrophy';
 import { createProgramme, segmentCaption, segmentImages, type Segment } from '../lib/screensaver';
 
 interface Props {
   games: Game[];
   months: GotmMonth[];
   link: (ref: { title: string; platform: string } | null) => Game | null;
+  /** Null until it's loaded: the channel starts without it. */
+  psn: { sets: PsnTrophies; lists: TrophyLists } | null;
 }
 
 /** How long a new segment takes to cover the one before it; the old one is dropped once it's hidden. */
@@ -31,7 +35,7 @@ const preload = (urls: string[]) => {
   }
 };
 
-export default function ScreensaverView({ games, months, link }: Props) {
+export default function ScreensaverView({ games, months, link, psn }: Props) {
   const programme = useMemo(() => createProgramme(games, months, link), [games, months, link]);
   const [layers, setLayers] = useState<Layer[]>([]);
   const [paused, setPaused] = useState(false);
@@ -160,6 +164,7 @@ export default function ScreensaverView({ games, months, link }: Props) {
         <span className="ss-mark-dot" aria-hidden="true" />
         {current ? segmentCaption(current) : 'Tuning in'}
       </div>
+      {psn && <ScreensaverTrophy psn={psn} games={games} running={running} />}
       <div className="ss-clock">{clock.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</div>
 
       <div className={`ss-controls${chrome ? ' on' : ''}`}>

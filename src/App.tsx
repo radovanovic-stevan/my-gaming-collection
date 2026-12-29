@@ -190,9 +190,9 @@ export default function App() {
   // Only the shrine pages need their catalogues, and they're long lists.
   const warriors = useDataFile<ShrineCatalogue>('warriors.json', tab === 'warriors');
   const officers = useDataFile<OfficerGame[]>('officers.json', tab === 'officers');
-  // The sets wait for the first opened game, which links to its trophies; the trophies themselves for their page and the timeline.
-  const trophies = useDataFile<PsnTrophies>('trophies.json', tab === 'trophies' || tab === 'timeline' || modal !== null);
-  const trophyLists = useDataFile<TrophyLists>('trophy-lists.json', tab === 'trophies' || tab === 'timeline');
+  // The sets wait for the first opened game, which links to its trophies; the trophies themselves for the pages that show them.
+  const trophies = useDataFile<PsnTrophies>('trophies.json', tab === 'trophies' || tab === 'timeline' || tab === 'screensaver' || modal !== null);
+  const trophyLists = useDataFile<TrophyLists>('trophy-lists.json', tab === 'trophies' || tab === 'timeline' || tab === 'screensaver');
   const pantheon = useDataFile<ShrineCatalogue>('pantheon.json', tab === 'pantheon');
   const games = useMemo(() => storedGames && withLauncherPlaytime(storedGames, castingADream.data), [storedGames, castingADream.data]);
   /** Collection games with trophies in the launcher. */
@@ -661,7 +661,7 @@ export default function App() {
 
       {tab === 'screensaver' && (
         <Suspense fallback={<div className="empty">Tuning in…</div>}>
-          <ScreensaverView games={games} months={gotm.data ?? []} link={link} />
+          <ScreensaverView games={games} months={gotm.data ?? []} link={link} psn={psn} />
         </Suspense>
       )}
 
