@@ -21,7 +21,7 @@ type View = 'games' | 'hunt' | 'easiest' | 'rarest' | 'timeline' | 'stats';
 type Sort = 'last' | 'progress' | 'earned' | 'title';
 type Show = 'all' | 'earned' | 'missing';
 
-const VIEWS: [View, string][] = [['games', 'Games'], ['hunt', 'Platinum hunt'], ['easiest', 'Easiest missing'], ['rarest', 'Rarest'], ['timeline', 'Timeline'], ['stats', 'Stats']];
+const VIEWS: [View, string][] = [['games', 'Games'], ['hunt', 'Platinum Hunt'], ['easiest', 'Easiest Missing'], ['rarest', 'Rarest'], ['timeline', 'Timeline'], ['stats', 'Stats']];
 const SHOWS: [Show, string][] = [['all', 'All'], ['earned', 'Earned'], ['missing', 'Missing']];
 /** Trophies listed under Rarest and Easiest missing. */
 const LISTED = 100;
@@ -75,12 +75,15 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
         .sort((a, b) => a.left.length - b.left.length || (b.platinum.rate ?? 0) - (a.platinum.rate ?? 0)),
     [data, lists],
   );
-  /** What most players have and the owner doesn't, in games they've got going. */
+  /** The trophy most players have and the owner doesn't, one for each game they've got going. */
   const easiest = useMemo(
     () =>
       data.sets
         .filter((s) => s.progress > 0)
-        .flatMap((set) => (lists[set.id] ?? []).filter((t) => !t.earned).map((trophy) => ({ set, trophy })))
+        .flatMap((set) => {
+          const missing = (lists[set.id] ?? []).filter((t) => !t.earned);
+          return missing.length ? [{ set, trophy: missing.reduce((a, b) => ((b.rate ?? 0) > (a.rate ?? 0) ? b : a)) }] : [];
+        })
         .sort((a, b) => (b.trophy.rate ?? 0) - (a.trophy.rate ?? 0))
         .slice(0, LISTED),
     [data, lists],
@@ -147,9 +150,9 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
   );
 
   const totals: [string, number, Grade?][] = [
-    ['trophies', earned.length],
-    ...[...GRADES].reverse().map((g): [string, number, Grade] => [g, data.sets.reduce((n, s) => n + s.earned[GRADES.indexOf(g)], 0), g]),
-    ['at 100%', data.sets.filter((s) => s.progress === 100).length],
+    ['Trophies', earned.length],
+    ...[...GRADES].reverse().map((g): [string, number, Grade] => [g[0].toUpperCase() + g.slice(1), data.sets.reduce((n, s) => n + s.earned[GRADES.indexOf(g)], 0), g]),
+    ['At 100%', data.sets.filter((s) => s.progress === 100).length],
   ];
 
   return (
@@ -182,24 +185,24 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
         <Segments label="View" options={VIEWS} value={view} onChange={setView} />
         {view === 'games' && (
           <>
-            <input className="search" type="search" placeholder="Search games" aria-label="Search games" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input className="search" type="search" placeholder="Search Games" aria-label="Search games" value={search} onChange={(e) => setSearch(e.target.value)} />
             <select aria-label="Platform" value={platform} onChange={(e) => setPlatform(e.target.value)}>
-              <option value="">All platforms</option>
+              <option value="">All Platforms</option>
               {platforms.map((p) => (
                 <option key={p}>{p}</option>
               ))}
             </select>
             <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              <option value="last">Latest trophy</option>
+              <option value="last">Latest Trophy</option>
               <option value="progress">Progress</option>
-              <option value="earned">Most trophies</option>
+              <option value="earned">Most Trophies</option>
               <option value="title">Title</option>
             </select>
           </>
         )}
         {(view === 'games' || view === 'hunt' || view === 'easiest') && (
           <button className="btn" onClick={() => (setSecrets(!secrets), localStorage.setItem(SECRETS_KEY, secrets ? 'hidden' : 'shown'))}>
-            {secrets ? 'Hide' : 'Show'} secret trophies
+            {secrets ? 'Hide' : 'Show'} Secret Trophies
           </button>
         )}
       </div>
@@ -245,7 +248,7 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
                       <Segments label="Trophies" options={SHOWS} value={show} onChange={setShow} />
                       {game && (
                         <button className="link tr-game" onClick={() => onOpen(game)}>
-                          View game →
+                          View Game →
                         </button>
                       )}
                     </div>
