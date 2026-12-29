@@ -1790,6 +1790,101 @@
      "owned": false
     }
    ]
+  },
+  {
+   "id": 11,
+   "name": "Special Editions",
+   "kind": "titles",
+   "items": [
+    {
+     "label": "Majke i očevi",
+     "owned": false
+    },
+    {
+     "label": "Dnevnik",
+     "owned": false
+    },
+    {
+     "label": "A danas, apokalipsa!",
+     "owned": false
+    },
+    {
+     "label": "Duboko crnilo",
+     "owned": false
+    },
+    {
+     "label": "Dilan Dog 666: Prvi tom",
+     "owned": false
+    },
+    {
+     "label": "Dilan Dog 666: Drugi tom",
+     "owned": false
+    },
+    {
+     "label": "Dilan Dog i Dampir",
+     "owned": false
+    },
+    {
+     "label": "Priča o nedokučivoj Gospi",
+     "owned": false
+    },
+    {
+     "label": "Šuplji ljudi",
+     "owned": false
+    },
+    {
+     "label": "U znaku Đorđa Kavacana",
+     "owned": false
+    },
+    {
+     "label": "Smrt na velikom platnu",
+     "owned": false
+    },
+    {
+     "label": "U znaku Klaudija Kastelinija",
+     "owned": false
+    },
+    {
+     "label": "Uspomene Nevidljivog",
+     "owned": false
+    },
+    {
+     "label": "Smrt, ljubav, smrt",
+     "owned": false
+    },
+    {
+     "label": "U znaku Bruna Brindizija",
+     "owned": false
+    },
+    {
+     "label": "32. decembar",
+     "owned": false
+    },
+    {
+     "label": "Paklovi",
+     "owned": false
+    },
+    {
+     "label": "Besmisli Golkonde",
+     "owned": false
+    },
+    {
+     "label": "Bekstvo iz Golkonde",
+     "owned": false
+    },
+    {
+     "label": "Ljudska mašina",
+     "owned": false
+    },
+    {
+     "label": "Noći punog meseca",
+     "owned": false
+    },
+    {
+     "label": "Kad noć zove",
+     "owned": false
+    }
+   ]
   }
  ]
 }
