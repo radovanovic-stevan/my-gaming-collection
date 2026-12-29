@@ -22,6 +22,7 @@ type Show = 'all' | 'earned' | 'missing';
 const VIEWS: [View, string][] = [['games', 'Games'], ['timeline', 'Timeline'], ['rarest', 'Rarest']];
 const SHOWS: [Show, string][] = [['all', 'All'], ['earned', 'Earned'], ['missing', 'Missing']];
 const RAREST = 100;
+const SECRETS_KEY = 'trophies-secrets';
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
 const setId = (s: TrophySet) => `trophies-${s.id}`;
 
@@ -46,8 +47,8 @@ function Segments<T extends string>({ label, options, value, onChange }: { label
 }
 
 /** One trophy; `from` names the game where it isn't clear from the page. */
-function Trophy({ set, trophy, from }: { set: TrophySet; trophy: PsnTrophy; from?: React.ReactNode }) {
-  const hidden = trophy.secret && !trophy.earned;
+function Trophy({ set, trophy, secrets, from }: { set: TrophySet; trophy: PsnTrophy; /** Names the secret ones not earned yet. */ secrets?: boolean; from?: React.ReactNode }) {
+  const hidden = trophy.secret && !trophy.earned && !secrets;
   return (
     <li className={trophy.earned ? 'earned' : undefined}>
       <img src={picture(set, trophy.icon)} alt="" width={48} height={48} loading="lazy" decoding="async" />
@@ -73,6 +74,7 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
   const [sort, setSort] = useState<Sort>('last');
   const [open, setOpen] = useState<string | null>(null);
   const [show, setShow] = useState<Show>('all');
+  const [secrets, setSecrets] = useState(() => localStorage.getItem(SECRETS_KEY) === 'shown');
   const [year, setYear] = useState<string | null>(null);
 
   const byId = useMemo(() => new Map(games.map((g) => [g.id, g])), [games]);
@@ -194,6 +196,9 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
               <option value="earned">Most trophies</option>
               <option value="title">Title</option>
             </select>
+            <button className="btn" onClick={() => (setSecrets(!secrets), localStorage.setItem(SECRETS_KEY, secrets ? 'hidden' : 'shown'))}>
+              {secrets ? 'Hide' : 'Show'} secret trophies
+            </button>
           </>
         )}
       </div>
@@ -238,7 +243,7 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
                     <div className="tr-bar">
                       <Segments label="Trophies" options={SHOWS} value={show} onChange={setShow} />
                       {game && (
-                        <button className="link" onClick={() => onOpen(game)}>
+                        <button className="link tr-game" onClick={() => onOpen(game)}>
                           View game →
                         </button>
                       )}
@@ -246,7 +251,7 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
                     {list.length ? (
                       <ul className="tr-list">
                         {list.map((t, i) => (
-                          <Trophy key={i} set={s} trophy={t} />
+                          <Trophy key={i} set={s} trophy={t} secrets={secrets} />
                         ))}
                       </ul>
                     ) : (

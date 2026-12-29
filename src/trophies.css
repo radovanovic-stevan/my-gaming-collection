@@ -34,7 +34,8 @@
 .tr-track { flex: 1; height: 7px; border-radius: 99px; background: var(--bg-sunk); overflow: hidden; }
 .tr-track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
 .tr-open { padding: 0 0 14px; }
-.tr-open .tr-bar { margin: 12px 0; justify-content: space-between; }
+.tr-open .tr-bar { margin: 12px 0; }
+.tr-game { margin-left: auto; }
 
 .trophies .tr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 8px; }
 .tr-list > li { display: flex; align-items: center; gap: 12px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); }
@@ -66,5 +67,6 @@
   .tr-track { display: none; }
   .tr-bar .search { flex: 1 1 100%; order: 1; }
   .tr-bar > select { flex: 1; order: 2; }
+  .tr-bar > .btn { order: 3; }
   .tr-month > ul > li { grid-template-columns: 1fr; gap: 2px; }
 }
