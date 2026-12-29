@@ -56,10 +56,34 @@
 .tr-month .link { font-size: 14px; font-weight: 600; text-align: left; }
 .tr-month li ul { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: 3px; }
 
+.tr-hunt { margin-bottom: 26px; }
+.tr-hunt-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.tr-hunt-head img { width: 80px; height: 44px; }
+.tr-hunt-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.tr-hunt-head .link { font-size: 15px; font-weight: 600; text-align: left; }
+.tr-hunt-head > b { flex: none; font-size: 15px; }
+
+.tr-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.tr-tiles > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); }
+.tr-tiles b { font-size: 21px; font-variant-numeric: tabular-nums; }
+.tr-tiles .link { display: block; text-align: left; }
+.tr-charts { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 32px; margin: 22px 0; }
+.trophies .tr-chart ul { display: flex; align-items: flex-end; gap: 4px; }
+.tr-chart li { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+.tr-chart li > .small { font-size: 11px; color: var(--fg-muted); }
+.tr-chart .tr-column { background: var(--accent); border-radius: 4px 4px 0 0; }
+
 @media (max-width: 900px) {
   .tr-set { grid-template-columns: 80px minmax(0, 1fr) 150px; }
   .tr-set img { width: 80px; height: 44px; }
   .tr-grades { display: none; }
+  .tr-charts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 700px) {
+  .tr-bar .segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tr-bar .segmented button { flex: none; }
+  .tr-chart li > span.small { display: none; }
+  .tr-chart li > b.small { font-size: 9px; }
 }
 @media (max-width: 560px) {
   .tr-set { grid-template-columns: 72px minmax(0, 1fr) 44px; gap: 10px; }

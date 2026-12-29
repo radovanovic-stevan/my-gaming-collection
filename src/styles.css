@@ -4458,6 +4458,7 @@ button.sv-bar-row:hover {
   --tl-completed: #0f9d58;
   --tl-award: #c9961a;
   --tl-trophy: #d95926;
+  --tl-psn: #0e8a96;
   --tl-photo: #2a78d6;
   --tl-blog: #8a877f;
   display: grid;
@@ -4471,6 +4472,7 @@ button.sv-bar-row:hover {
     --tl-completed: #199e70;
     --tl-award: #d4a72c;
     --tl-trophy: #e66a3a;
+    --tl-psn: #3bbfca;
     --tl-photo: #3987e5;
     --tl-blog: #8a877f;
   }
@@ -4485,6 +4487,7 @@ button.sv-bar-row:hover {
 .tl-gotm,
 .tl-goty { --tl-c: var(--tl-award); }
 .tl-trophy { --tl-c: var(--tl-trophy); }
+.tl-psn { --tl-c: var(--tl-psn); }
 .tl-photo { --tl-c: var(--tl-photo); }
 .tl-blog { --tl-c: var(--tl-blog); }
 

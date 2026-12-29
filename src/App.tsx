@@ -190,9 +190,9 @@ export default function App() {
   // Only the shrine pages need their catalogues, and they're long lists.
   const warriors = useDataFile<ShrineCatalogue>('warriors.json', tab === 'warriors');
   const officers = useDataFile<OfficerGame[]>('officers.json', tab === 'officers');
-  // The sets wait for the first opened game, which links to its trophies; the trophies themselves only for their page.
-  const trophies = useDataFile<PsnTrophies>('trophies.json', tab === 'trophies' || modal !== null);
-  const trophyLists = useDataFile<TrophyLists>('trophy-lists.json', tab === 'trophies');
+  // The sets wait for the first opened game, which links to its trophies; the trophies themselves for their page and the timeline.
+  const trophies = useDataFile<PsnTrophies>('trophies.json', tab === 'trophies' || tab === 'timeline' || modal !== null);
+  const trophyLists = useDataFile<TrophyLists>('trophy-lists.json', tab === 'trophies' || tab === 'timeline');
   const pantheon = useDataFile<ShrineCatalogue>('pantheon.json', tab === 'pantheon');
   const games = useMemo(() => storedGames && withLauncherPlaytime(storedGames, castingADream.data), [storedGames, castingADream.data]);
   /** Collection games with trophies in the launcher. */
@@ -200,6 +200,7 @@ export default function App() {
     if (!games || !castingADream.data) return new Set<number>();
     return new Set([...matchLauncherGames(castingADream.data, games)].filter(([lg]) => lg.trophies?.length).map(([, g]) => g.id));
   }, [games, castingADream.data]);
+  const psn = useMemo(() => trophies.data && trophyLists.data && { sets: trophies.data, lists: trophyLists.data }, [trophies.data, trophyLists.data]);
   /** Collection games with trophies on PSN. */
   const psnTrophies = useMemo(() => new Set(trophies.data?.sets.flatMap((s) => s.games)), [trophies.data]);
 
@@ -686,6 +687,7 @@ export default function App() {
               gallery={gallery.data}
               blog={blog.data}
               launcher={castingADream.data}
+              psn={psn}
               link={link}
               onOpen={(g) => showDetail(g.id)}
               onOpenIn={(t, id) => (goTo(t), setFocus({ tab: t, id }))}

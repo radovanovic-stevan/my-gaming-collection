@@ -6,8 +6,8 @@ import { PlatformBadge, RatingBadge } from './Badges';
 import { RefCover } from './GameRefView';
 import { ActivityCalendar } from './ActivityCalendar';
 
-/** Where an event's own page is: a picture in the gallery, a blog post, or a game's launcher trophies (by collection game id). */
-export type OpenTarget = 'gallery' | 'blog' | 'casting-a-dream';
+/** Where an event's own page is: a picture in the gallery, a blog post, or a game's launcher or PSN trophies (by collection game id). */
+export type OpenTarget = 'gallery' | 'blog' | 'casting-a-dream' | 'trophies';
 
 interface Props extends TimelineSources {
   onOpen: (game: Game) => void;
@@ -140,7 +140,7 @@ function EventRow({ event, lead, onOpen, onOpenIn }: { event: TimelineEvent; lea
               ))}
             </ul>
             {games[0].game && (
-              <button className="tl-link" onClick={() => onOpenIn('casting-a-dream', games[0].game!.id)}>
+              <button className="tl-link" onClick={() => onOpenIn(kind === 'psn' ? 'trophies' : 'casting-a-dream', games[0].game!.id)}>
                 All trophies
               </button>
             )}
@@ -291,16 +291,17 @@ interface YearGroup {
   completed: number;
 }
 
-export default function TimelineView({ games, months, awards, gallery, blog, launcher, link, onOpen, onOpenIn }: Props) {
+export default function TimelineView({ games, months, awards, gallery, blog, launcher, psn, link, onOpen, onOpenIn }: Props) {
   const events = useMemo(
-    () => buildTimeline({ games, months, awards, gallery, blog, launcher, link }),
-    [games, months, awards, gallery, blog, launcher, link],
+    () => buildTimeline({ games, months, awards, gallery, blog, launcher, psn, link }),
+    [games, months, awards, gallery, blog, launcher, psn, link],
   );
   // Day and month only; 2024 is a leap year, so 29 February can be picked too.
   const [date, setDate] = useState(() => new Date(2024, new Date().getMonth(), new Date().getDate()));
-  const [kinds, setKinds] = useState<Set<EventKind>>(() => new Set(KINDS));
+  // Trophies start switched off: PSN alone has more days of them than of everything else. On this day always has them.
+  const [kinds, setKinds] = useState<Set<EventKind>>(() => new Set(KINDS.filter((k) => k !== 'psn' && k !== 'trophy')));
   const shown = useMemo(() => events.filter((e) => kinds.has(e.kind)), [events, kinds]);
-  const counts = useMemo(() => new Map(KINDS.map((k) => [k, events.filter((e) => e.kind === k).reduce((n, e) => n + (k === 'acquired' || k === 'completed' ? e.games.length : 1), 0)])), [events]);
+  const counts = useMemo(() => new Map(KINDS.map((k) => [k, events.filter((e) => e.kind === k).reduce((n, e) => n + (k === 'acquired' || k === 'completed' ? e.games.length : k === 'psn' ? e.trophies!.length : 1), 0)])), [events]);
 
   const years = useMemo(() => {
     const out: YearGroup[] = [];
@@ -386,7 +387,7 @@ export default function TimelineView({ games, months, awards, gallery, blog, lau
               <h3>{m.month ? formatMonthYear(m.month) : 'Month unknown'}</h3>
               <ul className="tl-events">
                 {m.events.map((e) => (
-                  <EventRow key={`${e.kind}|${e.key}|${e.when ?? ''}|${e.photo?.id ?? e.post?.id ?? (e.kind === 'trophy' ? e.games[0].ref.title : '')}`} event={e} lead={e.day ? String(Number(e.day.slice(8))) : ''} onOpen={onOpen} onOpenIn={onOpenIn} />
+                  <EventRow key={`${e.kind}|${e.key}|${e.when ?? ''}|${e.photo?.id ?? e.post?.id ?? (e.trophies ? `${e.games[0].ref.title}|${e.games[0].ref.platform}` : '')}`} event={e} lead={e.day ? String(Number(e.day.slice(8))) : ''} onOpen={onOpen} onOpenIn={onOpenIn} />
                 ))}
               </ul>
             </div>

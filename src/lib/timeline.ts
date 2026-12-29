@@ -1,8 +1,9 @@
 import type { BlogPost, CastingADream, Game, GalleryEntry, GameRef, GotcData, GotmMonth } from '../types';
 import { acquiredSortKey } from './format';
 import { matchLauncherGames } from './castingADream';
+import { allEarned, type PsnTrophies, type TrophyLists } from './trophies';
 
-export type EventKind = 'acquired' | 'completed' | 'gotm' | 'goty' | 'trophy' | 'photo' | 'blog';
+export type EventKind = 'acquired' | 'completed' | 'gotm' | 'goty' | 'trophy' | 'psn' | 'photo' | 'blog';
 
 export const EVENT_LABELS: Record<EventKind, string> = {
   acquired: 'Acquired',
@@ -10,6 +11,7 @@ export const EVENT_LABELS: Record<EventKind, string> = {
   gotm: 'Game of the Month',
   goty: 'Game of the Year',
   trophy: 'Casting a Dream Trophy',
+  psn: 'PSN Trophy',
   photo: 'Photo',
   blog: 'Blog post',
 };
@@ -33,7 +35,7 @@ export interface TimelineEvent {
   /** The date as written, for an acquired date that isn't a single day ("Late 2013 - Early 2014"). */
   when?: string;
   games: EventGame[];
-  /** Launcher trophies unlocked that day, for a trophy event. */
+  /** Trophies earned in the game that day, for a launcher or PSN trophy event. */
   trophies?: string[];
   photo?: GalleryEntry;
   post?: BlogPost;
@@ -47,6 +49,8 @@ export interface TimelineSources {
   gallery: GalleryEntry[];
   blog: BlogPost[];
   launcher: CastingADream | null;
+  /** Null until it's loaded: the timeline doesn't wait for it. */
+  psn: { sets: PsnTrophies; lists: TrophyLists } | null;
   link: (ref: GameRef) => Game | null;
 }
 
@@ -67,7 +71,7 @@ function acquiredKey(value: string | null): string | null {
  * Every game event, newest first. Games acquired or completed on the same day share one event,
  * and so do a game's trophies unlocked on the same day. Draft blog posts are left out.
  */
-export function buildTimeline({ games, months, awards, gallery, blog, launcher, link }: TimelineSources): TimelineEvent[] {
+export function buildTimeline({ games, months, awards, gallery, blog, launcher, psn, link }: TimelineSources): TimelineEvent[] {
   const events: TimelineEvent[] = [];
   const grouped = new Map<string, TimelineEvent>();
   const add = (kind: EventKind, key: string, game: Game, when?: string) => {
@@ -98,6 +102,22 @@ export function buildTimeline({ games, months, awards, gallery, blog, launcher, 
     }
   }
 
+  if (psn) {
+    const byId = new Map(games.map((g) => [g.id, g]));
+    const grouped = new Map<string, TimelineEvent>();
+    for (const { trophy, set, day } of allEarned(psn.sets.sets, psn.lists).reverse()) {
+      const id = `${day}|${set.id}`;
+      const event = grouped.get(id);
+      if (event) {
+        event.trophies!.push(trophy.name);
+        continue;
+      }
+      const game = set.games.map((g) => byId.get(g)).find(Boolean) ?? null;
+      grouped.set(id, { kind: 'psn', key: day, day, games: [{ ref: { title: game?.title ?? set.name, platform: game?.platform ?? set.platforms[0] }, game }], trophies: [trophy.name] });
+    }
+    events.push(...grouped.values());
+  }
+
   for (const post of blog) {
     if (!post.draft && ISO.test(post.date)) events.push({ kind: 'blog', key: post.date, day: post.date, games: [], post });
   }
@@ -116,7 +136,7 @@ export function buildTimeline({ games, months, awards, gallery, blog, launcher, 
   }
 
   // Within a day: posts and photos, then trophies, completions and acquisitions.
-  const order: EventKind[] = ['goty', 'gotm', 'blog', 'photo', 'trophy', 'completed', 'acquired'];
+  const order: EventKind[] = ['goty', 'gotm', 'blog', 'photo', 'trophy', 'psn', 'completed', 'acquired'];
   for (const e of events) e.games.sort((a, b) => a.ref.title.localeCompare(b.ref.title));
   return events.sort((a, b) => b.key.localeCompare(a.key) || order.indexOf(a.kind) - order.indexOf(b.kind));
 }

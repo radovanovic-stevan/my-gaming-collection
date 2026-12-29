@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import type { Game } from '../types';
 import { useFocus } from '../lib/focus';
 import { formatDate, formatMonthYear } from '../lib/format';
-import { GRADES, allEarned, dayOf, picture, sum, type Earned, type Grade, type PsnTrophies, type PsnTrophy, type TrophyLists, type TrophySet } from '../lib/trophies';
+import { GRADES, allEarned, dayOf, picture, sum, type Earned, type Grade, type PsnTrophies, type TrophyLists, type TrophySet } from '../lib/trophies';
+import { Cup, Trophy } from './Trophy';
+import TrophyStats from './TrophyStats';
 import '../trophies.css';
 
 interface Props {
@@ -15,24 +17,19 @@ interface Props {
   onFocused?: () => void;
 }
 
-type View = 'games' | 'timeline' | 'rarest';
+type View = 'games' | 'hunt' | 'easiest' | 'rarest' | 'timeline' | 'stats';
 type Sort = 'last' | 'progress' | 'earned' | 'title';
 type Show = 'all' | 'earned' | 'missing';
 
-const VIEWS: [View, string][] = [['games', 'Games'], ['timeline', 'Timeline'], ['rarest', 'Rarest']];
+const VIEWS: [View, string][] = [['games', 'Games'], ['hunt', 'Platinum hunt'], ['easiest', 'Easiest missing'], ['rarest', 'Rarest'], ['timeline', 'Timeline'], ['stats', 'Stats']];
 const SHOWS: [Show, string][] = [['all', 'All'], ['earned', 'Earned'], ['missing', 'Missing']];
-const RAREST = 100;
+/** Trophies listed under Rarest and Easiest missing. */
+const LISTED = 100;
+/** The most trophies a platinum can be away from to be worth hunting. */
+const HUNT = 10;
 const SECRETS_KEY = 'trophies-secrets';
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
 const setId = (s: TrophySet) => `trophies-${s.id}`;
-
-function Cup({ grade }: { grade: Grade }) {
-  return (
-    <svg className={`tr-cup ${grade}`} viewBox="0 0 16 16" role="img" aria-label={grade}>
-      <path d="M4 1h8v1.5h2.5V5A3.5 3.5 0 0 1 11.4 8.4 4 4 0 0 1 9 10.3V12h2.5v2h-7v-2H7v-1.7a4 4 0 0 1-2.4-1.9A3.5 3.5 0 0 1 1.5 5V2.5H4zm0 3H3v1c0 .7.4 1.3 1 1.7zm8 0v2.7c.6-.4 1-1 1-1.7V4z" />
-    </svg>
-  );
-}
 
 function Segments<T extends string>({ label, options, value, onChange }: { label: string; options: [T, string][]; value: T; onChange: (v: T) => void }) {
   return (
@@ -43,27 +40,6 @@ function Segments<T extends string>({ label, options, value, onChange }: { label
         </button>
       ))}
     </div>
-  );
-}
-
-/** One trophy; `from` names the game where it isn't clear from the page. */
-function Trophy({ set, trophy, secrets, from }: { set: TrophySet; trophy: PsnTrophy; /** Names the secret ones not earned yet. */ secrets?: boolean; from?: React.ReactNode }) {
-  const hidden = trophy.secret && !trophy.earned && !secrets;
-  return (
-    <li className={trophy.earned ? 'earned' : undefined}>
-      <img src={picture(set, trophy.icon)} alt="" width={48} height={48} loading="lazy" decoding="async" />
-      <div>
-        <b>
-          <Cup grade={trophy.type} /> {hidden ? 'Secret trophy' : trophy.name}
-        </b>
-        {from}
-        {!hidden && <span className="muted small">{trophy.detail}</span>}
-      </div>
-      <span className="tr-side small">
-        {trophy.earned && <span>{formatDate(dayOf(trophy.earned))}</span>}
-        {trophy.rate !== undefined && <span className="muted">{trophy.rate}%</span>}
-      </span>
-    </li>
   );
 }
 
@@ -85,7 +61,30 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
   /** When each set's last trophy was earned; sets without one aren't in it. */
   const lastEarned = useMemo(() => new Map([...earned].reverse().map((e) => [e.set.id, e.trophy.earned!])), [earned]);
   const platinums = earned.filter((e) => e.trophy.type === 'platinum');
-  const rarest = useMemo(() => [...earned].sort((a, b) => (a.trophy.rate ?? 100) - (b.trophy.rate ?? 100)).slice(0, RAREST), [earned]);
+  const rarest = useMemo(() => [...earned].sort((a, b) => (a.trophy.rate ?? 100) - (b.trophy.rate ?? 100)).slice(0, LISTED), [earned]);
+  /** Platinums within reach, nearest first. DLC trophies don't count towards one. */
+  const hunt = useMemo(
+    () =>
+      data.sets
+        .flatMap((set) => {
+          const list = lists[set.id] ?? [];
+          const platinum = list.find((t) => t.type === 'platinum');
+          const left = list.filter((t) => !t.earned && !t.dlc && t !== platinum);
+          return platinum && !platinum.earned && left.length <= HUNT ? [{ set, platinum, left }] : [];
+        })
+        .sort((a, b) => a.left.length - b.left.length || (b.platinum.rate ?? 0) - (a.platinum.rate ?? 0)),
+    [data, lists],
+  );
+  /** What most players have and the owner doesn't, in games they've got going. */
+  const easiest = useMemo(
+    () =>
+      data.sets
+        .filter((s) => s.progress > 0)
+        .flatMap((set) => (lists[set.id] ?? []).filter((t) => !t.earned).map((trophy) => ({ set, trophy })))
+        .sort((a, b) => (b.trophy.rate ?? 0) - (a.trophy.rate ?? 0))
+        .slice(0, LISTED),
+    [data, lists],
+  );
   const platforms = [...new Set(data.sets.flatMap((s) => s.platforms))].sort();
 
   const years = useMemo(() => {
@@ -196,10 +195,12 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
               <option value="earned">Most trophies</option>
               <option value="title">Title</option>
             </select>
-            <button className="btn" onClick={() => (setSecrets(!secrets), localStorage.setItem(SECRETS_KEY, secrets ? 'hidden' : 'shown'))}>
-              {secrets ? 'Hide' : 'Show'} secret trophies
-            </button>
           </>
+        )}
+        {(view === 'games' || view === 'hunt' || view === 'easiest') && (
+          <button className="btn" onClick={() => (setSecrets(!secrets), localStorage.setItem(SECRETS_KEY, secrets ? 'hidden' : 'shown'))}>
+            {secrets ? 'Hide' : 'Show'} secret trophies
+          </button>
         )}
       </div>
 
@@ -303,6 +304,38 @@ export default function TrophiesView({ data, lists, games, onOpen, focus, onFocu
           ))}
         </>
       )}
+
+      {view === 'hunt' &&
+        hunt.map(({ set, platinum, left }) => (
+          <div key={set.id} className="tr-hunt">
+            <div className="tr-hunt-head">
+              <img src={picture(set, set.icon)} alt="" loading="lazy" decoding="async" />
+              <div>
+                {setLink(set)}
+                <span className="muted small">
+                  {set.platforms.join(', ')} · {platinum.rate}% have the platinum
+                </span>
+              </div>
+              <b>{left.length} left</b>
+            </div>
+            <ul className="tr-list">
+              {left.map((t, i) => (
+                <Trophy key={i} set={set} trophy={t} secrets={secrets} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      {view === 'hunt' && !hunt.length && <p className="muted">No platinum is within {HUNT} trophies.</p>}
+
+      {view === 'easiest' && (
+        <ul className="tr-list">
+          {easiest.map(({ set, trophy }, i) => (
+            <Trophy key={i} set={set} trophy={trophy} secrets={secrets} from={setLink(set)} />
+          ))}
+        </ul>
+      )}
+
+      {view === 'stats' && <TrophyStats earned={earned} setLink={setLink} />}
 
       {view === 'rarest' && (
         <ul className="tr-list">

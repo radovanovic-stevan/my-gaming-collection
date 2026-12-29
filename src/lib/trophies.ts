@@ -55,6 +55,9 @@ const homeDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Belgrade', 
 /** PSN keeps UTC; a trophy earned after midnight belongs to the new day. */
 export const dayOf = (iso: string) => homeDay.format(new Date(iso));
 
+const homeHour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', hour: '2-digit', hourCycle: 'h23' });
+export const hourOf = (iso: string) => Number(homeHour.format(new Date(iso)));
+
 /** Every trophy earned, newest first. */
 export function allEarned(sets: TrophySet[], lists: TrophyLists): Earned[] {
   return sets
