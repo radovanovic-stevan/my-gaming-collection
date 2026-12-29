@@ -1,5 +1,18 @@
 [
  {
+  "month": "2027-01",
+  "gameOfTheMonth": null,
+  "completed": 0,
+  "bought": null,
+  "played": [
+   {
+    "title": "Warriors Orochi 2",
+    "platform": "PS2",
+    "status": "in-progress"
+   }
+  ]
+ },
+ {
   "month": "2026-12",
   "gameOfTheMonth": {
    "title": "Gunfright",
