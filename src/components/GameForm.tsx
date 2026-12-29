@@ -256,7 +256,7 @@ export function GameForm({ game, allGames, onSaved, onClose }: Props) {
             </datalist>
           </label>
           <label className="field span-2">
-            <span>Trophies (PSNProfiles link)</span>
+            <span>PSNProfiles link (to match its trophies)</span>
             <input type="url" placeholder="https://psnprofiles.com/trophies/…" {...field('trophies')} />
           </label>
           <label className="field span-2">

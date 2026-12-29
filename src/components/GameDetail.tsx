@@ -13,13 +13,14 @@ interface Props {
   foundIncludes?: string[];
   onClose: () => void;
   /** Opens this game's trophies on the Casting a Dream page, for games with trophies in the launcher. */
+  onShowTrophies?: () => void;
   onShowLauncherTrophies?: () => void;
   onPrev?: () => void;
   onNext?: () => void;
   actions?: ReactNode;
 }
 
-export function GameDetail({ game, lastPlayed, foundIncludes = [], onClose, onShowLauncherTrophies, onPrev, onNext, actions }: Props) {
+export function GameDetail({ game, lastPlayed, foundIncludes = [], onClose, onShowTrophies, onShowLauncherTrophies, onPrev, onNext, actions }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input, textarea, select')) return;
@@ -50,12 +51,12 @@ export function GameDetail({ game, lastPlayed, foundIncludes = [], onClose, onSh
     ['Bought in', game.boughtIn || '—'],
   ];
   if (game.playsVia) rows.push(['Plays via', game.playsVia]);
-  if (game.trophies)
+  if (onShowTrophies)
     rows.push([
       'Trophies',
-      <a href={game.trophies} target="_blank" rel="noreferrer">
-        View on PSNProfiles ↗
-      </a>,
+      <button className="link" onClick={onShowTrophies}>
+        View trophies →
+      </button>,
     ]);
   else if (onShowLauncherTrophies)
     rows.push([

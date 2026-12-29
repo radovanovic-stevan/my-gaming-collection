@@ -10,7 +10,8 @@
     "import:tsv": "node scripts/import-tsv.mjs",
     "covers:fetch": "node scripts/fetch-covers.mjs",
     "import:awards": "node scripts/import-awards.mjs",
-    "value:vinyl": "node scripts/vinyl-value.mjs"
+    "value:vinyl": "node scripts/vinyl-value.mjs",
+    "import:psn": "node scripts/import-psn.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",
@@ -29,6 +30,7 @@
     "@types/three": "^0.181.0",
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.1.1",
+    "psn-api": "^2.18.1",
     "sharp": "^0.34.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.1"

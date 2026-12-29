@@ -37,6 +37,7 @@ const BacklogView = lazy(() => import('./components/BacklogView'));
 // A shrine page and its catalogue are both only fetched when the tab is opened.
 const ShrineView = lazy(() => import('./components/ShrineView'));
 const OfficersView = lazy(() => import('./components/OfficersView'));
+const TrophiesView = lazy(() => import('./components/TrophiesView'));
 // The room builds a 3D scene and pulls in three.js, so it only loads when you walk into it.
 const RoomView = lazy(() => import('./components/RoomView'));
 // The screensaver runs pictures continuously, so it's only fetched when the channel is turned on.
@@ -45,12 +46,13 @@ const ScreensaverView = lazy(() => import('./components/ScreensaverView'));
 const MemoryCardView = lazy(() => import('./components/MemoryCardView'));
 import { api, detectEditing } from './lib/api';
 import type { OfficerGame } from './lib/officers';
+import type { PsnTrophies, TrophyLists } from './lib/trophies';
 import { createLinker } from './lib/links';
 import { formatMonthYear } from './lib/format';
 import { matchLauncherGames, withLauncherPlaytime } from './lib/castingADream';
 import { findChanges, loadSnapshot, saveSnapshot, type ChangeGroup, type ChangeTab } from './lib/whatsNew';
 
-type GameTab = 'collection' | 'backlog' | 'gotm' | 'gotc' | 'stats' | 'timeline' | 'gallery' | 'map' | 'consoles' | 'blog' | 'casting-a-dream' | 'warriors' | 'officers' | 'pantheon' | 'room' | 'screensaver' | 'memory-card' | 'guess';
+type GameTab = 'collection' | 'backlog' | 'gotm' | 'gotc' | 'stats' | 'timeline' | 'trophies' | 'gallery' | 'map' | 'consoles' | 'blog' | 'casting-a-dream' | 'warriors' | 'officers' | 'pantheon' | 'room' | 'screensaver' | 'memory-card' | 'guess';
 /** Collections that aren't games. Each one is public/data/<id>.json. */
 /** The owner's PriceCharting collection, linked from the header. */
 const CONTRIBUTE_URL = 'https://www.paypal.me/StevanRadovanovic';
@@ -69,6 +71,7 @@ const TABS: { id: GameTab; label: string }[] = [
   { id: 'gotc', label: 'Awards' },
   { id: 'stats', label: 'Stats' },
   { id: 'timeline', label: 'Timeline' },
+  { id: 'trophies', label: 'Trophies' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'map', label: 'Map' },
   { id: 'consoles', label: 'Consoles' },
@@ -187,6 +190,9 @@ export default function App() {
   // Only the shrine pages need their catalogues, and they're long lists.
   const warriors = useDataFile<ShrineCatalogue>('warriors.json', tab === 'warriors');
   const officers = useDataFile<OfficerGame[]>('officers.json', tab === 'officers');
+  // The sets wait for the first opened game, which links to its trophies; the trophies themselves only for their page.
+  const trophies = useDataFile<PsnTrophies>('trophies.json', tab === 'trophies' || modal !== null);
+  const trophyLists = useDataFile<TrophyLists>('trophy-lists.json', tab === 'trophies');
   const pantheon = useDataFile<ShrineCatalogue>('pantheon.json', tab === 'pantheon');
   const games = useMemo(() => storedGames && withLauncherPlaytime(storedGames, castingADream.data), [storedGames, castingADream.data]);
   /** Collection games with trophies in the launcher. */
@@ -194,6 +200,8 @@ export default function App() {
     if (!games || !castingADream.data) return new Set<number>();
     return new Set([...matchLauncherGames(castingADream.data, games)].filter(([lg]) => lg.trophies?.length).map(([, g]) => g.id));
   }, [games, castingADream.data]);
+  /** Collection games with trophies on PSN. */
+  const psnTrophies = useMemo(() => new Set(trophies.data?.sets.flatMap((s) => s.games)), [trophies.data]);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/games.json`, { cache: 'no-cache' })
@@ -689,6 +697,15 @@ export default function App() {
           </div>
         ))}
 
+      {tab === 'trophies' &&
+        (trophies.data && trophyLists.data ? (
+          <Suspense fallback={<div className="empty">Loading trophies…</div>}>
+            <TrophiesView data={trophies.data} lists={trophyLists.data} games={games} onOpen={(g) => showDetail(g.id)} focus={focusOn<number>('trophies')} onFocused={clearFocus} />
+          </Suspense>
+        ) : (
+          <div className="empty">{(trophies.error ?? trophyLists.error) ? `Couldn't load the trophies: ${trophies.error ?? trophyLists.error}` : 'Loading trophies…'}</div>
+        ))}
+
       {tab === 'guess' && (
         <Suspense fallback={<div className="empty">Loading…</div>}>
           <PlayView games={games} onOpen={(g) => showDetail(g.id)} />
@@ -785,6 +802,15 @@ export default function App() {
           lastPlayed={lastPlayed.get(openGame.id)?.slice(0, 7)}
           foundIncludes={tab === 'collection' ? matchedIncludes(openGame, query.search) : undefined}
           onClose={closeModal}
+          onShowTrophies={
+            psnTrophies.has(openGame.id)
+              ? () => {
+                  setModal(null);
+                  goTo('trophies');
+                  setFocus({ tab: 'trophies', id: openGame.id });
+                }
+              : undefined
+          }
           onShowLauncherTrophies={
             launcherTrophies.has(openGame.id)
               ? () => {

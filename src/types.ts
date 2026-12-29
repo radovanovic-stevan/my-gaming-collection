@@ -25,7 +25,7 @@ export interface Game {
   genres: string[];
   condition: string[];
   edition: string;
-  /** Link to this game's trophy list on PSNProfiles, for games with trophies. */
+  /** Link to this game's trophy list on PSNProfiles. Not shown: scripts/import-psn.mjs matches trophies by it. */
   trophies?: string | null;
   /** Country the copy was bought in (or, for a gift, where the giver got it). Named as on the world map. */
   boughtIn?: string | null;

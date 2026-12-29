@@ -11,10 +11,13 @@ GitHub Pages at collection.stevan.co.rs. The README is only the cards described 
   by hand; the launcher overwrites it.
 - `npm run import:awards` would overwrite `gotm.json`/`gotc.json` from old spreadsheet exports (it refuses
   without `--force`); the JSON files are the source of truth now. `npm run import:tsv` rebuilds `games.json`.
-- Image names: `<id>-<hash>.<ext>` for games; `gallery-`, `console-`, `vinyl-`, `blog-` and `officer-` prefixes for the rest.
+- Image names: `<id>-<hash>.<ext>` for games; `gallery-`, `console-`, `vinyl-`, `blog-` and `officer-` prefixes for the rest,
+  and `trophies/<set id>/` for the trophy pictures, which only the importer writes.
 - Game of the Month, awards, gallery and launcher entries point to games by title and platform, not by id
   (`createLinker` in `src/lib/links.ts`, `matchLauncherGames` in `src/lib/castingADream.ts`). Renaming a game
   can quietly unlink it.
+- `trophies.json` and `trophy-lists.json` are written by `npm run import:psn` (PSN's own trophy lists; the login and
+  cache are in `private/`). Never edit them by hand: a set that isn't matched to its game goes in `scripts/psn-matches.json`.
 - The Console of the Year award is the exception: it stores a console's id from `consoles.json` (`{"console": 4}`).
 - The game status `Null` means a game with no ending (sports, party, arcade); `Built-in Console` in a game's
   condition means it's built into a console like the SNES Classic.
