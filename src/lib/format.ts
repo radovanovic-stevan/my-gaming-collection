@@ -43,7 +43,7 @@ export const formatMonthYear = (yyyyMm: string) => monthFmt.format(new Date(`${y
 
 export const formatNumber = (n: number | null, suffix = '') => (n === null ? '—' : `${n}${suffix}`);
 
-export const imageUrl = (file: string) => `${import.meta.env.BASE_URL}images/${encodeURIComponent(file)}`;
+export const imageUrl = (file: string) => `${import.meta.env.BASE_URL}images/${file.split('/').map(encodeURIComponent).join('/')}`;
 
 export const coverUrl = (game: Game): string | null => (game.cover ? imageUrl(game.cover) : null);
 

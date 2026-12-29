@@ -1,13 +1,17 @@
 import { useState } from 'react';
-import type { ChecklistCollection, ChecklistSeries } from '../types';
+import type { ChecklistCollection, ChecklistItem, ChecklistSeries, IssueCatalogue } from '../types';
 import { api } from '../lib/api';
 import { SeriesEditor } from './SeriesEditor';
 import { useFocus } from '../lib/focus';
+import { imageUrl } from '../lib/format';
+import { IssueDetail, issueCover, smallCover } from './IssueDetail';
 
 interface Props {
   /** File and API name of the collection, e.g. "dylan-dog". */
   slug: string;
   data: ChecklistCollection;
+  /** Covers and story details; null until they've loaded. */
+  issues: IssueCatalogue | null;
   /** Local editing (dev server only). */
   editable: boolean;
   onChange: (data: ChecklistCollection) => void;
@@ -17,9 +21,13 @@ interface Props {
 }
 
 type Show = 'all' | 'owned' | 'missing';
+type Look = 'covers' | 'numbers';
+const LOOK_KEY = 'checklist-look';
 
-export function ChecklistView({ slug, data, editable, onChange, focus, onFocused }: Props) {
+export function ChecklistView({ slug, data, issues, editable, onChange, focus, onFocused }: Props) {
   const [show, setShow] = useState<Show>('all');
+  const [look, setLook] = useState<Look>(() => (localStorage.getItem(LOOK_KEY) === 'numbers' ? 'numbers' : 'covers'));
+  const [open, setOpen] = useState<{ series: number; label: string } | null>(null);
   // In ticking mode a click on an issue marks it owned or missing and saves straight away.
   const [ticking, setTicking] = useState(false);
   // undefined: closed; null: adding a series; otherwise the series being edited.
@@ -60,6 +68,24 @@ export function ChecklistView({ slug, data, editable, onChange, focus, onFocused
 
   const move = (series: ChecklistSeries, d: number) => save(series, data.series.findIndex((s) => s.id === series.id) + d);
 
+  const pickLook = (next: Look) => {
+    setLook(next);
+    localStorage.setItem(LOOK_KEY, next);
+  };
+
+  const shown = (s: ChecklistSeries) => s.items.filter((i) => show === 'all' || i.owned === (show === 'owned'));
+  const hint = (s: ChecklistSeries, i: ChecklistItem) => {
+    const title = s.kind === 'numbers' ? issues?.[s.id]?.[i.label]?.title : undefined;
+    return `${title ? `${title} · ` : ''}${i.owned ? 'Owned' : 'Missing'}`;
+  };
+
+  const openSeries = open && data.series.find((s) => s.id === open.series);
+  const openItem = openSeries && openSeries.items.find((i) => i.label === open.label);
+  // Prev and next follow what's on screen; an item just marked can drop out of the filter, so fall back to all of them.
+  const around = openSeries && openItem ? (shown(openSeries).includes(openItem) ? shown(openSeries) : openSeries.items) : [];
+  const at = openItem ? around.indexOf(openItem) : -1;
+  const goTo = (i: number) => (openSeries && around[i] ? () => setOpen({ series: openSeries.id, label: around[i].label }) : undefined);
+
   const onSaved = (saved: ChecklistSeries) => {
     replace(saved);
     setEditing(undefined);
@@ -81,6 +107,13 @@ export function ChecklistView({ slug, data, editable, onChange, focus, onFocused
           </span>
         </p>
         <div className="awards-actions">
+          <div className="segmented" role="group" aria-label="View">
+            {(['covers', 'numbers'] as const).map((l) => (
+              <button key={l} className={look === l ? 'on' : ''} aria-pressed={look === l} onClick={() => pickLook(l)}>
+                {l === 'covers' ? 'Covers' : 'Numbers'}
+              </button>
+            ))}
+          </div>
           <div className="segmented" role="group" aria-label="Show">
             {(['all', 'owned', 'missing'] as const).map((s) => (
               <button key={s} className={show === s ? 'on' : ''} aria-pressed={show === s} onClick={() => setShow(s)}>
@@ -104,10 +137,20 @@ export function ChecklistView({ slug, data, editable, onChange, focus, onFocused
       {error && <p className="error">{error}</p>}
       {ticking && <p className="legend muted">Click an issue to switch it between owned and missing, or + to add the next number. Changes are saved as you go.</p>}
 
-      <ul className="series-grid">
+      {look === 'covers' && (
+        <nav className="series-jump" aria-label="Series">
+          {data.series.map((s) => (
+            <button key={s.id} className="chip" onClick={() => document.getElementById(`series-${s.id}`)?.scrollIntoView({ block: 'start' })}>
+              {s.name}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <ul className={`series-grid ${look === 'covers' ? 'with-covers' : ''}`}>
         {data.series.map((s, index) => {
           const owned = s.items.filter((i) => i.owned).length;
-          const items = s.items.filter((i) => show === 'all' || i.owned === (show === 'owned'));
+          const items = shown(s);
           const pct = s.items.length ? (owned / s.items.length) * 100 : 0;
           return (
             <li key={s.id} id={`series-${s.id}`} className="series-card">
@@ -140,6 +183,33 @@ export function ChecklistView({ slug, data, editable, onChange, focus, onFocused
 
               {items.length === 0 && !(ticking && s.kind === 'numbers') ? (
                 <p className="muted small">{show === 'missing' ? 'Nothing missing.' : show === 'owned' ? 'None yet.' : 'No issues yet.'}</p>
+              ) : look === 'covers' ? (
+                <ol className="cover-wall">
+                  {items.map((i) => {
+                    const cover = issues?.[s.id]?.[i.label]?.covers[0];
+                    return (
+                      <li key={i.label}>
+                        <button
+                          className={`wall-issue ${i.owned ? 'owned' : ''}`}
+                          aria-label={`${s.name} ${i.label}, ${hint(s, i)}`}
+                          aria-pressed={ticking ? i.owned : undefined}
+                          title={hint(s, i)}
+                          onClick={() => (ticking ? toggle(s, i.label) : setOpen({ series: s.id, label: i.label }))}
+                        >
+                          {cover ? <img src={imageUrl(issueCover(smallCover(cover)))} alt="" loading="lazy" decoding="async" /> : <span className="issue-blank">{s.kind === 'numbers' ? i.label : ''}</span>}
+                          <span className="wall-label">{i.label}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                  {ticking && s.kind === 'numbers' && (
+                    <li>
+                      <button className="wall-issue add" onClick={() => addNext(s)} title="Add the next issue as owned">
+                        <span className="issue-blank">+</span>
+                      </button>
+                    </li>
+                  )}
+                </ol>
               ) : s.kind === 'numbers' ? (
                 <ol className="issue-grid">
                   {items.map((i) =>
@@ -150,7 +220,7 @@ export function ChecklistView({ slug, data, editable, onChange, focus, onFocused
                         </button>
                       </li>
                     ) : (
-                      <li key={i.label} className={`issue ${i.owned ? 'owned' : ''}`} title={i.owned ? 'Owned' : 'Missing'}>
+                      <li key={i.label} className={`issue ${i.owned ? 'owned' : ''}`} title={hint(s, i)}>
                         {i.label}
                       </li>
                     ),
@@ -186,6 +256,18 @@ export function ChecklistView({ slug, data, editable, onChange, focus, onFocused
           );
         })}
       </ul>
+
+      {openSeries && openItem && (
+        <IssueDetail
+          series={openSeries}
+          item={openItem}
+          info={issues?.[openSeries.id]?.[openItem.label]}
+          onClose={() => setOpen(null)}
+          onPrev={goTo(at - 1)}
+          onNext={goTo(at + 1)}
+          onToggle={editable ? () => toggle(openSeries, openItem.label) : undefined}
+        />
+      )}
 
       {editing !== undefined && (
         <SeriesEditor slug={slug} series={editing} onSaved={onSaved} onAdded={(s) => (onChange({ ...data, series: [...data.series, s] }), setEditing(undefined))} onDeleted={onDeleted} onClose={() => setEditing(undefined)} />

@@ -169,6 +169,23 @@ export interface ChecklistCollection {
   series: ChecklistSeries[];
 }
 
+/** An issue as the publisher lists it (public/data/dylan-dog-issues.json, written by scripts/import-dylan-dog.mjs). */
+export interface IssueInfo {
+  /** The story's title; books on a "titles" list have it as their label. */
+  title?: string;
+  /** yyyy-mm-dd */
+  date?: string;
+  writer?: string;
+  artist?: string;
+  coverArtist?: string;
+  /** Files in public/images/dylan-dog, without the ending: <name>.webp, and <name>-s.webp for the grid. */
+  covers: string[];
+  url: string;
+}
+
+/** By series id, then by the item's label. */
+export type IssueCatalogue = Record<string, Record<string, IssueInfo>>;
+
 // --- Shrines -------------------------------------------------------------------
 
 /** One game in a shrine catalogue (public/data/warriors.json, pantheon.json), owned or not. */

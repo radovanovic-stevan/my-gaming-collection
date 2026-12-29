@@ -11,7 +11,8 @@
     "covers:fetch": "node scripts/fetch-covers.mjs",
     "import:awards": "node scripts/import-awards.mjs",
     "value:vinyl": "node scripts/vinyl-value.mjs",
-    "import:psn": "node scripts/import-psn.mjs"
+    "import:psn": "node scripts/import-psn.mjs",
+    "import:dylan-dog": "node scripts/import-dylan-dog.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

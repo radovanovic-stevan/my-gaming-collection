@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { BlogPost, CastingADream, ChecklistCollection, Game, GalleryEntry, GotcData, GameConsole, GotmMonth, Query, ShrineCatalogue, SortKey, Vinyl } from './types';
+import type { BlogPost, CastingADream, ChecklistCollection, IssueCatalogue, Game, GalleryEntry, GotcData, GameConsole, GotmMonth, Query, ShrineCatalogue, SortKey, Vinyl } from './types';
 import { DEFAULT_QUERY, SORT_LABELS, applyQuery, matchedIncludes, sortPreset, lastPlayedKeys, paramsToQuery, queryToParams } from './lib/query';
 import { Filters } from './components/Filters';
 import { SortBuilder } from './components/SortBuilder';
@@ -178,6 +178,7 @@ export default function App() {
   const gotc = useDataFile<GotcData>('gotc.json', tab === 'gotc' || tab === 'timeline' || checkChanges);
   const gallery = useDataFile<GalleryEntry[]>('gallery.json', tab === 'gallery' || tab === 'timeline' || checkChanges);
   const dylanDog = useDataFile<ChecklistCollection>('dylan-dog.json', tab === 'dylan-dog' || checkChanges);
+  const dylanDogIssues = useDataFile<IssueCatalogue>('dylan-dog-issues.json', tab === 'dylan-dog');
   const vinyl = useDataFile<Vinyl[]>('vinyl.json', tab === 'vinyl' || checkChanges);
   const consoles = useDataFile<GameConsole[]>('consoles.json', tab === 'consoles' || tab === 'gotc' || checkChanges);
   const blog = useDataFile<BlogPost[]>('blog.json', tab === 'blog' || tab === 'timeline' || checkChanges);
@@ -551,7 +552,7 @@ export default function App() {
 
       {tab === 'dylan-dog' &&
         (dylanDog.data ? (
-          <ChecklistView slug={tab} data={dylanDog.data} editable={editable} onChange={dylanDog.setData} focus={focusOn<number>('dylan-dog')} onFocused={clearFocus} />
+          <ChecklistView slug={tab} data={dylanDog.data} issues={dylanDogIssues.data} editable={editable} onChange={dylanDog.setData} focus={focusOn<number>('dylan-dog')} onFocused={clearFocus} />
         ) : (
           <div className="empty">{dylanDog.error ? `Couldn't load the collection: ${dylanDog.error}` : 'Loading…'}</div>
         ))}

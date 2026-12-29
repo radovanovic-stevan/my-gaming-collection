@@ -2810,6 +2810,133 @@ button.issue:hover {
   font-size: 15px;
 }
 
+.series-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.series-grid.with-covers {
+  columns: auto;
+}
+
+.with-covers .series-card {
+  break-inside: auto;
+  scroll-margin-top: 12px;
+}
+
+.cover-wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 12px 10px;
+}
+
+.wall-issue {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wall-issue img,
+.wall-issue .issue-blank {
+  width: 100%;
+  aspect-ratio: 700 / 970;
+  border-radius: 5px;
+}
+
+.wall-issue img {
+  display: block;
+  object-fit: cover;
+  background: var(--bg-sunk);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+.wall-issue:not(.owned) img {
+  opacity: 0.38;
+  filter: grayscale(1);
+  box-shadow: none;
+}
+
+.wall-issue:not(.owned):hover img {
+  opacity: 0.75;
+}
+
+.wall-issue:hover img,
+.wall-issue.add:hover .issue-blank {
+  outline: 2px solid var(--accent);
+}
+
+.wall-issue.owned .wall-label {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.issue-blank {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--border);
+  color: var(--fg-muted);
+  font-size: 22px;
+}
+
+.issue-detail {
+  grid-template-columns: 360px minmax(0, 1fr);
+  width: min(860px, 100%);
+}
+
+.issue-detail .gallery-main {
+  aspect-ratio: 700 / 970;
+}
+
+.issue-detail .eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.issue-detail .detail-info > a {
+  align-self: flex-start;
+  color: var(--accent);
+}
+
+.issue-state {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  color: var(--fg-muted);
+  font-size: 12.5px;
+}
+
+.issue-state.owned {
+  border: 1px solid transparent;
+  background: var(--owned);
+  color: var(--owned-fg);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .issue-detail {
+    grid-template-columns: 1fr;
+  }
+  .cover-wall {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  }
+}
+
 .title-list {
   list-style: none;
   margin: 0;
