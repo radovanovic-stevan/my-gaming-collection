@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type { ChecklistCollection, ChecklistItem, ChecklistSeries, IssueCatalogue } from '../types';
+import type { ChecklistCollection, ChecklistItem, ChecklistSeries, IssueCatalogue, IssueInfo } from '../types';
 import { api } from '../lib/api';
+import { EditionFilter } from './EditionFilter';
 import { SeriesEditor } from './SeriesEditor';
 import { useFocus } from '../lib/focus';
 import { imageUrl } from '../lib/format';
@@ -24,17 +25,38 @@ type Show = 'all' | 'owned' | 'missing';
 type Look = 'covers' | 'numbers';
 const LOOK_KEY = 'checklist-look';
 
+type FilterKey = 'writer' | 'artist' | 'coverArtist' | 'year';
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: 'writer', label: 'Story' },
+  { key: 'artist', label: 'Art' },
+  { key: 'coverArtist', label: 'Cover' },
+  { key: 'year', label: 'Year' },
+];
+const NO_FILTERS: Record<FilterKey, string> = { writer: '', artist: '', coverArtist: '', year: '' };
+const byName = new Intl.Collator('sr-Latn').compare;
+
+/** What an issue has for a filter: its year, or everyone credited. */
+const valuesOf = (info: IssueInfo | undefined, key: FilterKey): string[] => (key === 'year' ? (info?.date ? [info.date.slice(0, 4)] : []) : (info?.[key]?.split(', ') ?? []));
+
 export function ChecklistView({ slug, data, issues, editable, onChange, focus, onFocused }: Props) {
   const [show, setShow] = useState<Show>('all');
   const [look, setLook] = useState<Look>(() => (localStorage.getItem(LOOK_KEY) === 'numbers' ? 'numbers' : 'covers'));
+  const [filters, setFilters] = useState(NO_FILTERS);
+  // Ids of the series to show; none means all of them.
+  const [editions, setEditions] = useState<number[]>([]);
   const [open, setOpen] = useState<{ series: number; label: string } | null>(null);
   // In ticking mode a click on an issue marks it owned or missing and saves straight away.
   const [ticking, setTicking] = useState(false);
   // undefined: closed; null: adding a series; otherwise the series being edited.
   const [editing, setEditing] = useState<ChecklistSeries | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
+  const clearFilters = () => {
+    setFilters(NO_FILTERS);
+    setEditions([]);
+  };
   useFocus(focus, onFocused, (id) => {
     setShow('all');
+    clearFilters();
     return `series-${id}`;
   });
 
@@ -73,7 +95,24 @@ export function ChecklistView({ slug, data, issues, editable, onChange, focus, o
     localStorage.setItem(LOOK_KEY, next);
   };
 
-  const shown = (s: ChecklistSeries) => s.items.filter((i) => show === 'all' || i.owned === (show === 'owned'));
+  const filtering = FILTERS.some(({ key }) => filters[key]);
+  /** Whether an issue fits the filters, leaving one out when counting that one's own choices. */
+  const fits = (s: ChecklistSeries, i: ChecklistItem, except?: FilterKey) =>
+    FILTERS.every(({ key }) => key === except || !filters[key] || valuesOf(issues?.[s.id]?.[i.label], key).includes(filters[key]));
+  const inShow = (i: ChecklistItem) => show === 'all' || i.owned === (show === 'owned');
+  const shown = (s: ChecklistSeries) => s.items.filter((i) => inShow(i) && fits(s, i));
+  const inEditions = editions.length ? data.series.filter((s) => editions.includes(s.id)) : data.series;
+  const visible = filtering ? inEditions.filter((s) => shown(s).length) : inEditions;
+
+  const choices = (key: FilterKey): [string, number][] => {
+    const counts = new Map<string, number>(filters[key] ? [[filters[key], 0]] : []);
+    for (const s of inEditions) {
+      for (const i of s.items) {
+        if (inShow(i) && fits(s, i, key)) for (const v of valuesOf(issues?.[s.id]?.[i.label], key)) counts.set(v, (counts.get(v) ?? 0) + 1);
+      }
+    }
+    return [...counts].sort(([a], [b]) => (key === 'year' ? b.localeCompare(a) : byName(a, b)));
+  };
   const hint = (s: ChecklistSeries, i: ChecklistItem) => {
     const title = s.kind === 'numbers' ? issues?.[s.id]?.[i.label]?.title : undefined;
     return `${title ? `${title} · ` : ''}${i.owned ? 'Owned' : 'Missing'}`;
@@ -137,9 +176,31 @@ export function ChecklistView({ slug, data, issues, editable, onChange, focus, o
       {error && <p className="error">{error}</p>}
       {ticking && <p className="legend muted">Click an issue to switch it between owned and missing, or + to add the next number. Changes are saved as you go.</p>}
 
-      {look === 'covers' && (
+      <div className="issue-filters" role="group" aria-label="Filters">
+        <EditionFilter options={data.series.map((s) => ({ id: s.id, name: s.name, count: shown(s).length }))} picked={editions} onChange={setEditions} />
+        {issues &&
+          FILTERS.map(({ key, label }) => (
+            <select key={key} className={filters[key] ? 'on' : ''} aria-label={label} value={filters[key]} onChange={(e) => setFilters({ ...filters, [key]: e.target.value })}>
+              <option value="">{label}: All</option>
+              {choices(key).map(([value, n]) => (
+                <option key={value} value={value}>
+                  {value} ({n})
+                </option>
+              ))}
+            </select>
+          ))}
+        {(filtering || editions.length > 0) && (
+          <button className="link" onClick={clearFilters}>
+            Clear
+          </button>
+        )}
+      </div>
+
+      {filtering && visible.length === 0 && <p className="empty">No issues match.</p>}
+
+      {look === 'covers' && visible.length > 1 && (
         <nav className="series-jump" aria-label="Series">
-          {data.series.map((s) => (
+          {visible.map((s) => (
             <button key={s.id} className="chip" onClick={() => document.getElementById(`series-${s.id}`)?.scrollIntoView({ block: 'start' })}>
               {s.name}
             </button>
@@ -148,16 +209,19 @@ export function ChecklistView({ slug, data, issues, editable, onChange, focus, o
       )}
 
       <ul className={`series-grid ${look === 'covers' ? 'with-covers' : ''}`}>
-        {data.series.map((s, index) => {
-          const owned = s.items.filter((i) => i.owned).length;
+        {visible.map((s) => {
+          const index = data.series.indexOf(s);
+          // With a filter on, the count and the bar are for what it matches.
+          const counted = s.items.filter((i) => fits(s, i));
+          const owned = counted.filter((i) => i.owned).length;
           const items = shown(s);
-          const pct = s.items.length ? (owned / s.items.length) * 100 : 0;
+          const pct = counted.length ? (owned / counted.length) * 100 : 0;
           return (
             <li key={s.id} id={`series-${s.id}`} className="series-card">
               <header className="series-head">
                 <h3>{s.name}</h3>
                 <span className="muted nowrap">
-                  <b>{owned}</b> / {s.items.length}
+                  <b>{owned}</b> / {counted.length}
                 </span>
                 {editable && (
                   <span className="series-tools">
@@ -202,7 +266,7 @@ export function ChecklistView({ slug, data, issues, editable, onChange, focus, o
                       </li>
                     );
                   })}
-                  {ticking && s.kind === 'numbers' && (
+                  {ticking && !filtering && s.kind === 'numbers' && (
                     <li>
                       <button className="wall-issue add" onClick={() => addNext(s)} title="Add the next issue as owned">
                         <span className="issue-blank">+</span>
@@ -225,7 +289,7 @@ export function ChecklistView({ slug, data, issues, editable, onChange, focus, o
                       </li>
                     ),
                   )}
-                  {ticking && (
+                  {ticking && !filtering && (
                     <li>
                       <button className="issue add" onClick={() => addNext(s)} title="Add the next issue as owned">
                         +

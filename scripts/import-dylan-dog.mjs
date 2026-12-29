@@ -67,6 +67,32 @@ async function products(query) {
   return found;
 }
 
+/** The shop's other spellings of a name, so the filters list each person once. Small and capital letters don't matter. */
+const SAME_PERSON = Object.fromEntries(
+  Object.entries({
+    'Klaudio Vila': [],
+    'Fabricio De Tomazo': [],
+    'Mauricio Di Vinčenco': [],
+    'Đovani Di Gregorio': [],
+    'Đuzepe De Nardo': [],
+    'Davide La Roza': [],
+    'Karlo Ambrozini': ['Karlo Ambozini'],
+    'Bepi Vinja': ['Bepi Vigna'],
+    'Lorenco De Feliči': ['Lorendo de Feliči'],
+    'Luka Vancela': ['Luka Vencela'],
+    'Pjero Dalanjol': ['Pjetro Dalanjol', 'Pjetro Dalanjoj', 'Pjero dal’Anjol'],
+    'Renato Ričo': ['Renato Ričio'],
+    'Silvija Merikone': ['Silvija Morikone'],
+    'Valentina Romeo': ['Val Romeo'],
+    'Đorđo Santuči': ['Đorđio Santuči'],
+    'Đovani Masi': ['Đovani Mazi'],
+    'Đulio Antonio Gvaltijeri': ['Đulio Antonio Gvaltieri'],
+    // The brothers, credited together as "Đanluka i Raul Čestaro".
+    'Đanluka Čestaro': ['Đanluka'],
+    'Raul Čestaro': ['Raul'],
+  }).flatMap(([name, others]) => [name, ...others].map((n) => [n.toLowerCase(), name])),
+);
+
 /** What the shop's description says after "tekst:", "crtež:" and so on; books with several stories repeat them. */
 function credit(lines, names) {
   const people = [];
@@ -74,7 +100,7 @@ function credit(lines, names) {
     const m = line.match(/^([^:]{3,25}):\s*(.+)$/);
     if (m && names.includes(m[1].toLowerCase().trim())) people.push(...m[2].split(/\s*(?:,|\/|&|\si\s)\s*/).filter(Boolean));
   }
-  return [...new Set(people)].join(', ') || undefined;
+  return [...new Set(people.map((n) => SAME_PERSON[n.toLowerCase()] ?? n))].join(', ') || undefined;
 }
 
 function details(product) {
