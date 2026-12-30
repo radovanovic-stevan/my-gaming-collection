@@ -238,6 +238,8 @@ export default function OfficersView({ data: recorded, games, editable, onChange
   const [faction, setFaction] = useState<Faction | 'all'>('all');
   const [gameId, setGameId] = useState<number | null>(null);
   const [search, setSearch] = useState('');
+  /** Only people past the starting level in at least this many games; 0 is everyone. */
+  const [raised, setRaised] = useState(0);
   const [by, setBy] = useState<SortBy>(() => (localStorage.getItem(SORT_KEY) === 'average' ? 'average' : 'total'));
   const [open, setOpen] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -257,7 +259,9 @@ export default function OfficersView({ data: recorded, games, editable, onChange
     return `${main.title}${more.length ? ' + Xtreme Legends' : ''} (${main.platform})`;
   };
 
-  const roster = useMemo(() => (game ? all.filter((s) => game.roster.includes(s.officer.id)) : all), [all, game]);
+  const inGame = useMemo(() => (game ? all.filter((s) => game.roster.includes(s.officer.id)) : all), [all, game]);
+  const roster = useMemo(() => inGame.filter((s) => s.raised >= raised), [inGame, raised]);
+  const mostRaised = Math.max(raised, ...all.map((s) => s.raised));
   const list = useMemo(
     () => roster.filter((s) => (faction === 'all' || s.officer.faction === faction) && (!search.trim() || plain(s.officer.name).includes(plain(search) || '\0') || s.officer.kanji.includes(search.trim()))),
     [roster, faction, search],
@@ -327,6 +331,14 @@ export default function OfficersView({ data: recorded, games, editable, onChange
               </option>
             ))}
           </select>
+          <select className="ofc-raised" aria-label="Levelled up in at least" value={raised} onChange={(e) => (setRaised(Number(e.target.value)), setOpen(null))}>
+            <option value={0}>Levelled: any</option>
+            {Array.from({ length: mostRaised }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>
+                {n}+ {n === 1 ? 'game' : 'games'} levelled ({inGame.filter((s) => s.raised >= n).length})
+              </option>
+            ))}
+          </select>
           <select className="ofc-sort" aria-label="Sort by" value={by} onChange={(e) => (setBy(e.target.value as SortBy), localStorage.setItem(SORT_KEY, e.target.value))}>
             <option value="total">Total level</option>
             <option value="average">Average level</option>
@@ -361,7 +373,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
           ))}
         </ul>
       )}
-      {!list.length && <div className="ofc-nobody">Nobody by that name.</div>}
+      {!list.length && <div className="ofc-nobody">Nobody matches.</div>}
 
       {opened && <Sheet standing={opened} by={by} art={view === 'wall' ? portrait(opened.officer) : null} name={name} onLevel={editable ? (g, l) => saveLevel(opened.officer.id, g, l) : undefined} onClose={() => setOpen(null)} onStep={step} />}
 

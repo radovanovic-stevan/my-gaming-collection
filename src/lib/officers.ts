@@ -60,6 +60,8 @@ export interface Standing {
   rank: number | null;
   games: { game: OfficerGame; level: number | null }[];
   played: number;
+  /** Games where they're past the level (or rank) everyone starts at. */
+  raised: number;
 }
 
 export type SortBy = 'total' | 'average';
@@ -70,7 +72,8 @@ export function standings(data: OfficerGame[], by: SortBy = 'total'): Standing[]
     const games = data.filter((g) => g.roster.includes(officer.id)).map((game) => ({ game, level: game.levels[officer.id] ?? null }));
     const total = games.reduce((n, g) => n + (g.level ?? 0), 0);
     const played = games.filter((g) => g.level).length;
-    return { officer, total, average: played ? Math.round((total / played) * 10) / 10 : 0, rank: null, games, played };
+    const raised = games.filter((g) => (g.level ?? 0) > 1).length;
+    return { officer, total, average: played ? Math.round((total / played) * 10) / 10 : 0, rank: null, games, played, raised };
   });
   list.sort((a, b) => b[by] - a[by] || b.total - a.total);
   list.forEach((s, i) => {
