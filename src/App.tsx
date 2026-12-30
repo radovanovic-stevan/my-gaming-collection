@@ -142,7 +142,7 @@ export default function App() {
       setPublishing(false);
     }
   };
-  const menuRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDialogElement>(null);
   const moreRef = useRef<HTMLDivElement>(null);
   // Desktop tab row: every label is measured once in a hidden copy, then the row keeps as many as its width holds.
   // A callback ref: the row only appears once the collection has loaded.
@@ -276,17 +276,20 @@ export default function App() {
     history[push ? 'pushState' : 'replaceState'](null, '', params ? `?${params}` : location.pathname);
   }, [query, tab]);
 
-  // The phone menu and the desktop More menu close on a tap outside them or Escape.
+  // The phone's side panel is a modal dialog: Escape and keeping focus inside come with it.
   useEffect(() => {
-    if (!menuOpen && !moreOpen) return;
+    if (menuOpen) menuRef.current?.showModal();
+    else menuRef.current?.close();
+  }, [menuOpen]);
+
+  // The desktop More menu closes on a click outside it or Escape.
+  useEffect(() => {
+    if (!moreOpen) return;
     const onDown = (e: PointerEvent) => {
-      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
       if (!moreRef.current?.contains(e.target as Node)) setMoreOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setMenuOpen(false);
-      setMoreOpen(false);
+      if (e.key === 'Escape') setMoreOpen(false);
     };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
@@ -294,7 +297,7 @@ export default function App() {
       document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('keydown', onKey);
     };
-  }, [menuOpen, moreOpen]);
+  }, [moreOpen]);
 
   // Back and Forward: show the tab (and, for the collection, the filters) the URL describes.
   useEffect(() => {
@@ -524,31 +527,36 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Phones: the current section and a menu with all of them, instead of the tab row. */}
-      <nav className={`tabs-mobile ${menuOpen ? 'open' : ''}`} aria-label="Sections" ref={menuRef}>
-        <button className="tabs-mobile-toggle" aria-expanded={menuOpen} aria-controls="tabs-menu" onClick={() => setMenuOpen(!menuOpen)}>
+      {/* Phones: the current section and a side panel with all of them, instead of the tab row. */}
+      <nav className="tabs-mobile" aria-label="Sections">
+        <button className="tabs-mobile-toggle" aria-expanded={menuOpen} aria-controls="tabs-panel" onClick={() => setMenuOpen(true)}>
           <span className={`tabs-mobile-current ${isOther(tab) ? `tab-${tab}` : ''}`}>{tabLabel(tab)}</span>
           <svg className="tabs-mobile-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <span className="visually-hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+          <span className="visually-hidden">Open menu</span>
         </button>
-        {menuOpen && (
-          <div className="tabs-menu" id="tabs-menu">
-            {TABS.map((t) => (
-              <button key={t.id} className={tab === t.id ? 'on' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => goTo(t.id)}>
-                {t.label}
-              </button>
-            ))}
-            <span className="tabs-menu-label">Other</span>
-            {OTHER_COLLECTIONS.map((c) => (
-              <button key={c.id} className={`other-tab tab-${c.id} ${tab === c.id ? 'on' : ''}`} aria-current={tab === c.id ? 'page' : undefined} onClick={() => goTo(c.id)}>
-                {c.label}
-              </button>
-            ))}
-          </div>
-        )}
       </nav>
+      <dialog className="tabs-panel" id="tabs-panel" aria-label="Sections" ref={menuRef} onClose={() => setMenuOpen(false)} onClick={(e) => e.target === e.currentTarget && setMenuOpen(false)}>
+        <nav className="tabs-panel-list" aria-label="Sections">
+          <button className="tabs-panel-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+            <svg className="tabs-mobile-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+          {TABS.map((t) => (
+            <button key={t.id} className={tab === t.id ? 'on' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => goTo(t.id)}>
+              {t.label}
+            </button>
+          ))}
+          <span className="tabs-menu-label">Other</span>
+          {OTHER_COLLECTIONS.map((c) => (
+            <button key={c.id} className={`other-tab tab-${c.id} ${tab === c.id ? 'on' : ''}`} aria-current={tab === c.id ? 'page' : undefined} onClick={() => goTo(c.id)}>
+              {c.label}
+            </button>
+          ))}
+        </nav>
+      </dialog>
 
       {tab === 'dylan-dog' &&
         (dylanDog.data ? (

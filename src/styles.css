@@ -1453,14 +1453,12 @@ div.gallery-main {
   border-bottom-color: var(--accent);
 }
 
-/* Anchored to its own button, not stretched across the bar like the phone menu. */
+/* Anchored to its own button, so it lines up with it. */
 .tabs-more .tabs-menu {
-  left: auto;
-  right: 0;
   min-width: 220px;
 }
 
-/* Phones get a menu instead of the tab row. */
+/* Phones get a side panel instead of the tab row. */
 .tabs-mobile {
   display: none;
   position: relative;
@@ -1507,7 +1505,6 @@ div.gallery-main {
   position: absolute;
   z-index: 30;
   top: calc(100% + 6px);
-  left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
@@ -1518,7 +1515,8 @@ div.gallery-main {
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
 }
 
-.tabs-menu button {
+.tabs-menu button,
+.tabs-panel button {
   min-height: 44px;
   padding: 0 12px;
   border: 0;
@@ -1529,17 +1527,93 @@ div.gallery-main {
   color: var(--fg-muted);
 }
 
-.tabs-menu button.on {
+.tabs-menu button.on,
+.tabs-panel button.on {
   color: var(--fg);
   background: var(--accent-soft);
 }
 
-.tabs-menu .other-tab {
+.tabs-panel .other-tab {
   color: var(--tab-accent);
 }
 
-.tabs-menu .other-tab.on {
+.tabs-panel .other-tab.on {
   background: color-mix(in srgb, var(--tab-accent) 15%, transparent);
+}
+
+/* Slides in from the right, under the button that opens it. */
+.tabs-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(300px, 82vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--fg);
+  box-shadow: -12px 0 32px rgb(0 0 0 / 0.3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  translate: 100% 0;
+  transition: translate 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+.tabs-panel[open] {
+  translate: 0 0;
+}
+
+.tabs-panel::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+.tabs-panel[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .tabs-panel[open] {
+    translate: 100% 0;
+  }
+  .tabs-panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-panel,
+  .tabs-panel::backdrop {
+    transition: none;
+  }
+}
+
+/* The page behind stays where it is. */
+html:has(.tabs-panel[open]) {
+  overflow: hidden;
+}
+
+.tabs-panel-list {
+  display: flex;
+  flex-direction: column;
+  padding: calc(10px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));
+}
+
+.tabs-panel button {
+  flex: none;
+  font-size: 16px;
+}
+
+.tabs-panel .tabs-panel-close {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
 }
 
 .tabs-menu-label {
