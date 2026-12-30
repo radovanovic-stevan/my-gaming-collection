@@ -4,6 +4,8 @@ import { OFFICERS } from '../lib/officerRoster';
 
 interface Props {
   banners: FieldBanner[];
+  /** What the number on a banner is: Lv, Avg or Score. */
+  unit: string;
   open: string | null;
   hour: Hour;
   /** Changes when the view should go back to the start. */
@@ -13,12 +15,12 @@ interface Props {
   onFail: () => void;
 }
 
-export default function OfficersField({ banners, open, hour, reset, onOpen, onFail }: Props) {
+export default function OfficersField({ banners, unit, open, hour, reset, onOpen, onFail }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const tag = useRef<HTMLDivElement>(null);
   const field = useRef<Field | null>(null);
-  const now = useRef({ banners, open, hour, onOpen, onFail });
-  now.current = { banners, open, hour, onOpen, onFail };
+  const now = useRef({ banners, unit, open, hour, onOpen, onFail });
+  now.current = { banners, unit, open, hour, onOpen, onFail };
 
   useEffect(() => {
     let gone = false;
@@ -31,7 +33,7 @@ export default function OfficersField({ banners, open, hour, reset, onOpen, onFa
         el.hidden = !id;
         if (!id) return;
         const b = now.current.banners.find((n) => n.officer.id === id)!;
-        el.textContent = b.level ? `${b.officer.name} · Lv ${b.level}` : b.officer.name;
+        el.textContent = b.level ? `${b.officer.name} · ${now.current.unit} ${b.level}` : b.officer.name;
         el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
       },
     })

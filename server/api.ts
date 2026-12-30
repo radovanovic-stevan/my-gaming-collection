@@ -872,9 +872,9 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
       if (i < 0) throw new HttpError(404, 'Game not found');
       const stranger = Object.keys(levels).find((o) => !all[i].roster.includes(o));
       if (stranger) throw new HttpError(400, `${stranger} isn't in that game`);
-      const { ranks } = all[i];
-      const over = ranks && Object.keys(levels).find((o) => levels[o] > ranks);
-      if (over) throw new HttpError(400, `${over}: that game only has ${ranks} ranks`);
+      const { ranks, max = ranks } = all[i];
+      const over = max && Object.keys(levels).find((o) => levels[o] > max);
+      if (over) throw new HttpError(400, `${over}: that game only goes up to ${max} ${ranks ? 'ranks' : 'levels'}`);
       all[i] = { ...all[i], levels };
       await saveJson(OFFICERS_FILE, all);
       return all[i];

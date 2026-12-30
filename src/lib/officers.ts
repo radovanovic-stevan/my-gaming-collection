@@ -13,7 +13,17 @@ export interface OfficerGame {
    * so with 16 ranks, rank 16 is stored as 1 and MAX as 16.
    */
   ranks?: number;
+  /** The highest level in the game (`ranks` says it for a game with ranks). Without one, the game is left out of the weighted score. */
+  max?: number;
 }
+
+/** How far through a game's levels someone is: 0 where everyone starts, 100 at the top. */
+export function progress(g: OfficerGame, level: number | null): number {
+  const max = g.ranks ?? g.max;
+  return max && level ? Math.min(100, ((level - 1) / (max - 1)) * 100) : 0;
+}
+/** What each levelled game after the first adds to the weighted score. */
+export const EXTRA_GAME = 0.25;
 
 /** A level as its game shows it: the number, or the rank it stands for. */
 export const showLevel = (g: OfficerGame, level: number) => (!g.ranks ? String(level) : level === g.ranks ? 'MAX' : String(g.ranks + 1 - level));
@@ -23,6 +33,7 @@ export function readLevel(g: OfficerGame, typed: string): number {
   const text = typed.trim();
   if (!g.ranks) {
     if (!/^[1-9]\d*$/.test(text)) throw new Error('A level is a whole number from 1 up.');
+    if (g.max && Number(text) > g.max) throw new Error(`The highest level is ${g.max}.`);
     return Number(text);
   }
   const rank = /^max$/i.test(text) ? 1 : /^\d+$/.test(text) ? Number(text) : 0;
@@ -56,6 +67,8 @@ export interface Standing {
   total: number;
   /** Over the games they have a level in, to one decimal. */
   average: number;
+  /** Progress in every game added up, then a bonus for each levelled game after the first. */
+  weighted: number;
   /** 1 is the highest by the chosen sort; null before any level is in. */
   rank: number | null;
   games: { game: OfficerGame; level: number | null }[];
@@ -64,7 +77,7 @@ export interface Standing {
   raised: number;
 }
 
-export type SortBy = 'total' | 'average';
+export type SortBy = 'total' | 'average' | 'weighted';
 
 /** Everyone, highest first. */
 export function standings(data: OfficerGame[], by: SortBy = 'total'): Standing[] {
@@ -73,7 +86,9 @@ export function standings(data: OfficerGame[], by: SortBy = 'total'): Standing[]
     const total = games.reduce((n, g) => n + (g.level ?? 0), 0);
     const played = games.filter((g) => g.level).length;
     const raised = games.filter((g) => (g.level ?? 0) > 1).length;
-    return { officer, total, average: played ? Math.round((total / played) * 10) / 10 : 0, rank: null, games, played, raised };
+    const points = games.map((g) => progress(g.game, g.level)).filter((p) => p > 0);
+    const weighted = Math.round(points.reduce((n, p) => n + p, 0) * (1 + EXTRA_GAME * Math.max(0, points.length - 1)));
+    return { officer, total, weighted, average: played ? Math.round((total / played) * 10) / 10 : 0, rank: null, games, played, raised };
   });
   list.sort((a, b) => b[by] - a[by] || b.total - a.total);
   list.forEach((s, i) => {

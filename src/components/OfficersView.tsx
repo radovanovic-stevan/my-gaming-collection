@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../types';
 import { api } from '../lib/api';
-import { FACTIONS, HONOURS, honour, keyOf, portrait, readLevel, showLevel, standings, type OfficerGame, type SortBy, type Standing } from '../lib/officers';
+import { EXTRA_GAME, FACTIONS, HONOURS, honour, keyOf, portrait, progress, readLevel, showLevel, standings, type OfficerGame, type SortBy, type Standing } from '../lib/officers';
 import type { Hour } from '../lib/officerField';
 import { OFFICERS, type Faction, type Officer } from '../lib/officerRoster';
 import '../officers.css';
@@ -81,7 +81,7 @@ function LevelBox({ game, level, label, onSave }: { game: OfficerGame; level: nu
 
 /** One officer: total, rank, and their level in each game they're in. */
 function Sheet({ standing, by, art, name, onLevel, onClose, onStep }: { standing: Standing; by: SortBy; art: string | null; name: (g: OfficerGame) => string; onLevel?: (g: OfficerGame, level: number | null) => Promise<void>; onClose: () => void; onStep: (by: number) => void }) {
-  const { officer, total, average, rank, games, played } = standing;
+  const { officer, total, average, weighted, rank, games, played } = standing;
   const best = Math.max(1, ...games.map((g) => g.level ?? 0));
   const next = HONOURS.find((h) => h > total);
   const prev = HONOURS.filter((h) => h <= total).pop() ?? 0;
@@ -98,9 +98,9 @@ function Sheet({ standing, by, art, name, onLevel, onClose, onStep }: { standing
       <p className="ofc-big" key={officer.id}>
         <b>{standing[by]}</b>
         <span>
-          {by} level{rank ? `, #${rank}` : ''}
+          {by === 'weighted' ? 'weighted score' : `${by} level`}{rank ? `, #${rank}` : ''}
           <br />
-          {rank ? `${by === 'total' ? `average ${average}` : `total ${total}`}, ${played} ${played === 1 ? 'game' : 'games'}` : 'no levels yet'}
+          {rank ? `${by === 'total' ? `average ${average}` : `total ${total}`}${by === 'weighted' ? `, average ${average}` : `, weighted ${weighted}`}, ${played} ${played === 1 ? 'game' : 'games'}` : 'no levels yet'}
         </span>
       </p>
       <div className="ofc-honours" title={next ? `Next gold at ${next}` : undefined}>
@@ -116,7 +116,7 @@ function Sheet({ standing, by, art, name, onLevel, onClose, onStep }: { standing
             <span className="ofc-game-name">{name(game)}{game.ranks && <small> rank</small>}</span>
             {onLevel ? <LevelBox game={game} level={level} label={`${game.ranks ? 'Rank' : 'Level'} in ${name(game)}`} onSave={(l) => onLevel(game, l)} /> : <span className="ofc-lv">{level ? showLevel(game, level) : '—'}</span>}
             <span className="ofc-bar">
-              <span style={{ width: `${((level ?? 0) / best) * 100}%` }} />
+              <span style={{ width: `${by === 'weighted' ? progress(game, level) : ((level ?? 0) / best) * 100}%` }} />
             </span>
           </li>
         ))}
@@ -231,8 +231,9 @@ const hourNow = (): Hour => {
   const h = new Date().getHours();
   return h < 5 || h >= 21 ? 'night' : h < 10 ? 'dawn' : h < 17 ? 'day' : 'dusk';
 };
-const VIEW_KEY = 'officers-view';
-const SORT_KEY = 'officers-sort';
+const VIEW_KEY = 'officers-look';
+const SORT_KEY = 'officers-sort-by';
+const UNIT: Record<SortBy, string> = { total: 'Lv', average: 'Avg', weighted: 'Score' };
 
 export default function OfficersView({ data: recorded, games, editable, onChange }: Props) {
   const [faction, setFaction] = useState<Faction | 'all'>('all');
@@ -240,12 +241,15 @@ export default function OfficersView({ data: recorded, games, editable, onChange
   const [search, setSearch] = useState('');
   /** Only people past the starting level in at least this many games; 0 is everyone. */
   const [raised, setRaised] = useState(0);
-  const [by, setBy] = useState<SortBy>(() => (localStorage.getItem(SORT_KEY) === 'average' ? 'average' : 'total'));
+  const [by, setBy] = useState<SortBy>(() => {
+    const saved = localStorage.getItem(SORT_KEY);
+    return saved === 'total' || saved === 'average' ? saved : 'weighted';
+  });
   const [open, setOpen] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [hour, setHour] = useState<Hour>(hourNow);
   const [reset, setReset] = useState(0);
-  const [view, setView] = useState<'field' | 'wall'>(() => (localStorage.getItem(VIEW_KEY) === 'wall' ? 'wall' : 'field'));
+  const [view, setView] = useState<'field' | 'wall'>(() => (localStorage.getItem(VIEW_KEY) === 'field' ? 'field' : 'wall'));
   const page = useRef<HTMLElement>(null);
   const show = (v: 'field' | 'wall') => (setView(v), localStorage.setItem(VIEW_KEY, v));
 
@@ -315,7 +319,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
     <section className={`ofc-page ${view} ${opened ? 'opened' : ''}`} ref={page}>
       {view === 'field' && (
         <Suspense fallback={null}>
-          <OfficersField banners={banners} open={opened?.officer.id ?? null} hour={hour} reset={reset} onOpen={setOpen} onFail={fail} />
+          <OfficersField banners={banners} unit={UNIT[by]} open={opened?.officer.id ?? null} hour={hour} reset={reset} onOpen={setOpen} onFail={fail} />
         </Suspense>
       )}
 
@@ -340,9 +344,18 @@ export default function OfficersView({ data: recorded, games, editable, onChange
             ))}
           </select>
           <select className="ofc-sort" aria-label="Sort by" value={by} onChange={(e) => (setBy(e.target.value as SortBy), localStorage.setItem(SORT_KEY, e.target.value))}>
+            <option value="weighted">Weighted score</option>
             <option value="total">Total level</option>
             <option value="average">Average level</option>
           </select>
+          <button className="ofc-help" aria-label="How the weighted score works" aria-describedby="ofc-formula">?</button>
+          <div className="ofc-formula" id="ofc-formula" role="tooltip">
+            <b>Weighted score</b>
+            <p>Each game gives 0 to 100 points, from its starting level to its highest:</p>
+            <code>points = (level − 1) ÷ (max − 1) × 100</code>
+            <p>The points are added up, plus {EXTRA_GAME * 100}% for every levelled game after the first:</p>
+            <code>score = sum of points × (1 + {EXTRA_GAME} × (games − 1))</code>
+          </div>
           {editable && <button onClick={() => setEditing(true)}>Enter levels</button>}
         </div>
         <div className="ofc-factions" role="group" aria-label="Faction">
@@ -364,7 +377,7 @@ export default function OfficersView({ data: recorded, games, editable, onChange
               <button className={`ofc-card f-${s.officer.faction} ${s.total ? '' : 'none'}`} aria-pressed={open === s.officer.id} onClick={() => setOpen(s.officer.id)}>
                 <Banner officer={s.officer} total={s.total} />
                 <span className="ofc-name">{s.officer.name}</span>
-                <span className="ofc-level">{s.total ? <><small>{by === 'average' ? 'Avg' : 'Lv'}</small> {s[by]}</> : '—'}</span>
+                <span className="ofc-level">{s.total ? <><small>{UNIT[by]}</small> {s[by]}</> : '—'}</span>
                 <span className="ofc-bar">
                   <span style={{ width: `${(s[by] / top) * 100}%` }} />
                 </span>
@@ -379,8 +392,8 @@ export default function OfficersView({ data: recorded, games, editable, onChange
 
       <div className="ofc-corner">
         <span role="group" aria-label="View">
-          <button aria-pressed={view === 'field'} onClick={() => show('field')}>Field</button>
           <button aria-pressed={view === 'wall'} onClick={() => show('wall')}>Wall</button>
+          <button aria-pressed={view === 'field'} onClick={() => show('field')}>Field</button>
         </span>
         {view === 'field' && (
           <>

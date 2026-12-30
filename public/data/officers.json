@@ -353,6 +353,7 @@
   "games": [
    567
   ],
+  "max": 50,
   "roster": [
    "cao-cao",
    "cao-pi",
@@ -1312,6 +1313,7 @@
   "games": [
    659
   ],
+  "max": 100,
   "roster": [
    "cai-wenji",
    "cao-cao",

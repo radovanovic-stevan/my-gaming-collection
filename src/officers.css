@@ -64,6 +64,16 @@
 .ofc-bar-top select { max-width: 330px; }
 .ofc-bar-top .ofc-sort { flex: none; width: 150px; }
 .ofc-bar-top .ofc-raised { flex: none; width: 215px; }
+.ofc-bar-top { position: relative; }
+.ofc-page .ofc-help { width: 36px; padding: 7px 0; font-weight: 700; }
+.ofc-page .ofc-formula {
+  position: absolute; z-index: 4; top: calc(100% + 8px); right: 0; width: min(410px, 100%); padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  font-size: 14px; line-height: 1.45; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; pointer-events: none;
+}
+.ofc-help:hover + .ofc-formula, .ofc-help:focus + .ofc-formula { opacity: 1; visibility: visible; }
+.ofc-formula p { margin: 6px 0; color: var(--fg-muted); }
+.ofc-formula code { display: block; font-size: 13px; color: #f0d594; }
 .ofc-factions { display: flex; flex-wrap: wrap; gap: 6px; }
 .ofc-page .ofc-factions button[class][aria-pressed='true'] { background: var(--c); border-color: var(--lit); color: #fff; }
 .ofc-factions i { font-style: normal; opacity: 0.75; font-size: 12px; }
