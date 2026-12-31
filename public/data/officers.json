@@ -685,6 +685,7 @@
    629,
    630
   ],
+  "max": 20,
   "roster": [
    "goemon-ishikawa",
    "hanzo-hattori",
@@ -706,7 +707,27 @@
    "yoshimoto-imagawa",
    "yukimura-sanada"
   ],
-  "levels": {}
+  "levels": {
+   "yukimura-sanada": 12,
+   "goemon-ishikawa": 11,
+   "hanzo-hattori": 11,
+   "hideyoshi-toyotomi": 13,
+   "ina": 12,
+   "keiji-maeda": 10,
+   "kenshin-uesugi": 13,
+   "kunoichi": 12,
+   "magoichi-saika": 8,
+   "masamune-date": 10,
+   "mitsuhide-akechi": 11,
+   "nobunaga-oda": 12,
+   "no": 12,
+   "oichi": 13,
+   "okuni": 11,
+   "ranmaru-mori": 12,
+   "shingen-takeda": 12,
+   "tadakatsu-honda": 12,
+   "yoshimoto-imagawa": 13
+  }
  },
  {
   "games": [
@@ -753,6 +774,7 @@
   "games": [
    633
   ],
+  "max": 20,
   "roster": [
    "hanzo-hattori",
    "hideyoshi-toyotomi",
@@ -783,7 +805,36 @@
    "sakon-shima",
    "yoshihiro-shimazu"
   ],
-  "levels": {}
+  "levels": {
+   "hanzo-hattori": 9,
+   "mitsuhide-akechi": 4,
+   "nagamasa-azai": 15,
+   "masamune-date": 5,
+   "kotaro-fuma": 11,
+   "tadakatsu-honda": 10,
+   "ina": 11,
+   "mitsunari-ishida": 10,
+   "keiji-maeda": 8,
+   "musashi-miyamoto": 7,
+   "ranmaru-mori": 4,
+   "nene": 6,
+   "no": 5,
+   "nobunaga-oda": 13,
+   "oichi": 14,
+   "okuni": 10,
+   "magoichi-saika": 12,
+   "yukimura-sanada": 11,
+   "kojiro-sasaki": 7,
+   "katsuie-shibata": 10,
+   "sakon-shima": 10,
+   "yoshihiro-shimazu": 16,
+   "ginchiyo-tachibana": 16,
+   "shingen-takeda": 7,
+   "ieyasu-tokugawa": 10,
+   "hideyoshi-toyotomi": 6,
+   "kenshin-uesugi": 13,
+   "kanetsugu-naoe": 15
+  }
  },
  {
   "games": [

@@ -23,7 +23,7 @@ export function progress(g: OfficerGame, level: number | null): number {
   return max && level ? Math.min(100, ((level - 1) / (max - 1)) * 100) : 0;
 }
 /** What each levelled game after the first adds to the weighted score. */
-export const EXTRA_GAME = 0.25;
+export const EXTRA_GAME = 0.1;
 
 /** A level as its game shows it: the number, or the rank it stands for. */
 export const showLevel = (g: OfficerGame, level: number) => (!g.ranks ? String(level) : level === g.ranks ? 'MAX' : String(g.ranks + 1 - level));
