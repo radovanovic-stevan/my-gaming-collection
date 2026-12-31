@@ -734,6 +734,7 @@
    631,
    632
   ],
+  "max": 50,
   "roster": [
    "hanzo-hattori",
    "hideyoshi-toyotomi",
@@ -768,7 +769,34 @@
    "toshiie-maeda",
    "yoshihiro-shimazu"
   ],
-  "levels": {}
+  "levels": {
+   "mitsuhide-akechi": 22,
+   "kenshin-uesugi": 20,
+   "oichi": 20,
+   "magoichi-saika": 21,
+   "shingen-takeda": 22,
+   "masamune-date": 21,
+   "no": 21,
+   "hanzo-hattori": 22,
+   "hideyoshi-toyotomi": 22,
+   "tadakatsu-honda": 23,
+   "ina": 22,
+   "ieyasu-tokugawa": 22,
+   "mitsunari-ishida": 23,
+   "nagamasa-azai": 22,
+   "sakon-shima": 21,
+   "yoshihiro-shimazu": 23,
+   "ginchiyo-tachibana": 26,
+   "kanetsugu-naoe": 22,
+   "nene": 19,
+   "kotaro-fuma": 24,
+   "musashi-miyamoto": 27,
+   "yukimura-sanada": 23,
+   "keiji-maeda": 21,
+   "nobunaga-oda": 22,
+   "ranmaru-mori": 1,
+   "okuni": 1
+  }
  },
  {
   "games": [
