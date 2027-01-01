@@ -40,6 +40,7 @@
    194,
    635
   ],
+  "ranks": 16,
   "roster": [
    "cao-cao",
    "dian-wei",
@@ -83,7 +84,31 @@
    "fu-xi",
    "nuwa"
   ],
-  "levels": {}
+  "levels": {
+   "guan-yu": 15,
+   "zhurong": 1,
+   "zhao-yun": 1,
+   "meng-huo": 16,
+   "zhang-jiao": 16,
+   "diaochan": 1,
+   "xiaoqiao": 1,
+   "huang-gai": 1,
+   "sun-shangxiang": 1,
+   "zhang-fei": 1,
+   "zhuge-liang": 1,
+   "lu-xun": 5,
+   "zhou-yu": 16,
+   "zhenji": 1,
+   "zhang-he": 16,
+   "daqiao": 1,
+   "sima-yi": 1,
+   "zhang-liao": 1,
+   "xu-zhu": 4,
+   "dian-wei": 1,
+   "xiahou-dun": 1,
+   "wei-yan": 1,
+   "ma-chao": 1
+  }
  },
  {
   "games": [
